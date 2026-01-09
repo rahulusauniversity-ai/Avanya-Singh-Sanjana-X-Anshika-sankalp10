@@ -22,10 +22,10 @@ import {
   Users,
 } from "lucide-react";
 import psychologistImg from "@assets/generated_images/female_psychologist_portrait.png";
-import therapySessionImg from "@assets/generated_images/therapy_session_scene.png";
+import therapySessionImg from "@assets/generated_images/avanya_about1.jpg";
 import heroBgImg from "@assets/generated_images/avanaya_updatedhero.png";
-import relaxedWomanImg from "@assets/generated_images/relaxed_happy_woman.png";
-import supportiveTherapyImg from "@assets/generated_images/supportive_therapy_moment.png";
+import relaxedWomanImg from "@assets/generated_images/ChatGPT Image Jan 9, 2026, 03_10_00 PM.png";
+import supportiveTherapyImg from "@assets/generated_images/avanaya2.png";
 import motherDaughterImg from "@assets/generated_images/mother_daughter_happiness.png";
 import womanWorkingImg from "@assets/generated_images/woman_working_happily.png";
 import happyCoupleImg from "@assets/generated_images/happy_couple_embracing.png";
@@ -244,7 +244,7 @@ function Hero() {
             <div className="w-2 h-2 rounded-full bg-brown"></div>
             <div className="w-12 h-[2px] bg-white/50"></div>
             <p className="text-white/80 font-medium tracking-wide uppercase text-sm">
-              Best Psychologist in NYC
+              Best Psychologist in Indore
             </p>
           </div>
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6 text-white">
@@ -415,14 +415,14 @@ function Stats() {
 
 function About() {
   return (
-    <section id="about" className="py-20 bg-white">
+    <section id="about" className="py-10 bg-white">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="relative">
             <img
               src={therapySessionImg}
               alt="Therapy session"
-              className="rounded-2xl w-full h-auto shadow-lg"
+              className="rounded-2xl w-full h-full shadow-lg"
               data-testid="img-about"
             />
             <div className="absolute -bottom-6 -right-6 bg-brown text-white p-6 rounded-2xl max-w-[200px]">
@@ -494,52 +494,64 @@ function About() {
 }
 
 function Services() {
-  const services = [
-    {
-      title: "Personal & Individual therapy sessions.",
-      description:
-        "One-on-one therapy sessions tailored to your unique needs and goals.",
-      image: relaxedWomanImg,
-    },
-    {
-      title: "Get 30 Minutes Complimentary Consultation.",
-      description:
-        "Start your journey with a free consultation to discuss your needs.",
-      image: supportiveTherapyImg,
-    },
+  const mentalHealthConditions = [
+    "Depression",
+    "Anxiety & Overthinking",
+    "Emotional Outbursts",
+    "Stress Management",
+    "Trauma & Past Experiences",
+    "Relationship Issues",
+    "Postpartum Depression & Psychosis",
+    "Self-harm Recovery Support",
+  ];
+
+  const counsellingServices = [
+    "Psychological Counselling",
+    "Psychology Counselling",
+    "Individual Therapy",
+    "Emotional Support Therapy",
+    "Hypnotherapy (as applicable)",
+    "Youth & Adult Counselling",
+    "LGBTQ+ Affirmative Therapy",
   ];
 
   return (
-    <section id="services" className="py-20 bg-cream">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-8">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-shadow"
-              data-testid={`service-card-${index}`}
-            >
-              <div className="aspect-[16/10] overflow-hidden">
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
+    <section id="services" className="py-12 bg-cream">
+      <div className="max-w-5xl mx-auto px-4">
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+          <div className="bg-white rounded-xl p-5 lg:p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-9 h-9 rounded-full bg-brown/10 flex items-center justify-center">
+                <Heart className="w-4 h-4 text-brown" />
               </div>
-              <div className="p-8">
-                <h3 className="font-display text-2xl mb-3">{service.title}</h3>
-                <p className="text-muted-foreground mb-6">
-                  {service.description}
-                </p>
-                <a
-                  href="#"
-                  className="text-brown font-medium inline-flex items-center gap-2 hover:gap-3 transition-all"
-                >
-                  Read More <ChevronRight size={18} />
-                </a>
-              </div>
+              <h3 className="font-display text-lg lg:text-xl">Mental Health Conditions</h3>
             </div>
-          ))}
+            <ul className="space-y-2.5">
+              {mentalHealthConditions.map((condition, index) => (
+                <li key={index} className="flex items-center gap-3 group cursor-pointer" data-testid={`condition-${index}`}>
+                  <div className="w-1.5 h-1.5 rounded-full bg-brown group-hover:scale-150 transition-transform"></div>
+                  <span className="text-foreground/80 text-sm group-hover:text-brown transition-colors">{condition}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          
+          <div className="bg-white rounded-xl p-5 lg:p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-9 h-9 rounded-full bg-brown/10 flex items-center justify-center">
+                <Users className="w-4 h-4 text-brown" />
+              </div>
+              <h3 className="font-display text-lg lg:text-xl">Counselling & Therapy Services</h3>
+            </div>
+            <ul className="space-y-2.5">
+              {counsellingServices.map((service, index) => (
+                <li key={index} className="flex items-center gap-3 group cursor-pointer" data-testid={`therapy-${index}`}>
+                  <div className="w-1.5 h-1.5 rounded-full bg-brown group-hover:scale-150 transition-transform"></div>
+                  <span className="text-foreground/80 text-sm group-hover:text-brown transition-colors">{service}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -911,9 +923,9 @@ function BookingSection() {
     <section className="bg-white">
       <div className="grid lg:grid-cols-2">
         <div className="relative min-h-[350px] lg:min-h-[450px]">
-          <img 
-            src={happyCoupleImg} 
-            alt="Happy couple" 
+          <img
+            src={happyCoupleImg}
+            alt="Happy couple"
             className="w-full h-full object-cover absolute inset-0"
             data-testid="img-booking"
           />
@@ -923,13 +935,15 @@ function BookingSection() {
               <Calendar className="w-6 h-6 text-white" />
             </div>
             <h3 className="font-display text-2xl lg:text-[28px] leading-snug">
-              Submit your details to<br />
-              book yourself an online<br />
+              Submit your details to
+              <br />
+              book yourself an online
+              <br />
               <span className="italic text-brown">consultation now.</span>
             </h3>
           </div>
         </div>
-        
+
         <div className="bg-white p-8 lg:p-12 flex flex-col justify-center">
           <form className="space-y-6">
             <div className="grid sm:grid-cols-2 gap-6">
@@ -956,7 +970,7 @@ function BookingSection() {
                 />
               </div>
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">
                 Pick a program
@@ -974,7 +988,7 @@ function BookingSection() {
                 <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
               </div>
             </div>
-            
+
             <div className="grid sm:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
@@ -1004,7 +1018,7 @@ function BookingSection() {
                 />
               </div>
             </div>
-            
+
             <button
               type="submit"
               className="w-full bg-brown text-white py-4 rounded-none font-medium hover:bg-brown-dark transition-all uppercase tracking-widest text-sm"
@@ -1022,20 +1036,46 @@ function BookingSection() {
             <div className="flex items-start gap-5">
               <div className="text-brown flex-shrink-0">
                 <svg viewBox="0 0 48 48" fill="none" className="w-12 h-12">
-                  <rect x="8" y="8" width="32" height="24" rx="2" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-                  <path d="M8 12L24 24L40 12" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-                  <circle cx="24" cy="20" r="4" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                  <rect
+                    x="8"
+                    y="8"
+                    width="32"
+                    height="24"
+                    rx="2"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    fill="none"
+                  />
+                  <path
+                    d="M8 12L24 24L40 12"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    fill="none"
+                  />
+                  <circle
+                    cx="24"
+                    cy="20"
+                    r="4"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    fill="none"
+                  />
                 </svg>
               </div>
               <div>
                 <h4 className="font-display text-xl mb-3">Let's Talk</h4>
                 <p className="text-muted-foreground text-sm mb-1">
-                  <span className="font-medium text-foreground">Phone:</span> +1 921-124-9220
+                  <span className="font-medium text-foreground">Phone:</span> +1
+                  921-124-9220
                 </p>
                 <p className="text-muted-foreground text-sm mb-4">
-                  <span className="font-medium text-foreground">Email:</span> hi@psychare.com
+                  <span className="font-medium text-foreground">Email:</span>{" "}
+                  hi@psychare.com
                 </p>
-                <a href="#" className="text-brown font-medium text-sm underline underline-offset-4 hover:no-underline">
+                <a
+                  href="#"
+                  className="text-brown font-medium text-sm underline underline-offset-4 hover:no-underline"
+                >
                   Request Quote
                 </a>
               </div>
@@ -1044,19 +1084,52 @@ function BookingSection() {
             <div className="flex items-start gap-5">
               <div className="text-brown flex-shrink-0">
                 <svg viewBox="0 0 48 48" fill="none" className="w-12 h-12">
-                  <circle cx="24" cy="24" r="16" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-                  <ellipse cx="24" cy="24" rx="6" ry="16" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-                  <line x1="8" y1="24" x2="40" y2="24" stroke="currentColor" strokeWidth="1.5"/>
-                  <line x1="24" y1="8" x2="24" y2="40" stroke="currentColor" strokeWidth="1.5"/>
+                  <circle
+                    cx="24"
+                    cy="24"
+                    r="16"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    fill="none"
+                  />
+                  <ellipse
+                    cx="24"
+                    cy="24"
+                    rx="6"
+                    ry="16"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    fill="none"
+                  />
+                  <line
+                    x1="8"
+                    y1="24"
+                    x2="40"
+                    y2="24"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <line
+                    x1="24"
+                    y1="8"
+                    x2="24"
+                    y2="40"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
                 </svg>
               </div>
               <div>
                 <h4 className="font-display text-xl mb-3">Visiting here?</h4>
                 <p className="text-muted-foreground text-sm mb-4">
-                  1870 Alpaca Way Irvine,<br />
+                  1870 Alpaca Way Irvine,
+                  <br />
                   New York, 92614. US
                 </p>
-                <a href="#" className="text-brown font-medium text-sm underline underline-offset-4 hover:no-underline">
+                <a
+                  href="#"
+                  className="text-brown font-medium text-sm underline underline-offset-4 hover:no-underline"
+                >
                   Get Direction
                 </a>
               </div>
@@ -1065,20 +1138,38 @@ function BookingSection() {
             <div className="flex items-start gap-5">
               <div className="text-brown flex-shrink-0">
                 <svg viewBox="0 0 48 48" fill="none" className="w-12 h-12">
-                  <circle cx="24" cy="24" r="16" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-                  <polyline points="24,14 24,24 32,28" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+                  <circle
+                    cx="24"
+                    cy="24"
+                    r="16"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    fill="none"
+                  />
+                  <polyline
+                    points="24,14 24,24 32,28"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </div>
               <div>
                 <h4 className="font-display text-xl mb-3">My Timings</h4>
                 <p className="text-muted-foreground text-sm">
-                  <span className="font-medium text-foreground">Mon – Fri:</span> (9 am to 6 pm)
+                  <span className="font-medium text-foreground">
+                    Mon – Fri:
+                  </span>{" "}
+                  (9 am to 6 pm)
                 </p>
                 <p className="text-muted-foreground text-sm">
-                  <span className="font-medium text-foreground">Sat:</span> (10 am to 5 pm)
+                  <span className="font-medium text-foreground">Sat:</span> (10
+                  am to 5 pm)
                 </p>
                 <p className="text-muted-foreground text-sm">
-                  <span className="font-medium text-foreground">Sunday:</span> (Closed)
+                  <span className="font-medium text-foreground">Sunday:</span>{" "}
+                  (Closed)
                 </p>
               </div>
             </div>
