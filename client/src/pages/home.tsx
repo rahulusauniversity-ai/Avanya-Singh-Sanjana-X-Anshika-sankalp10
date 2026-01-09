@@ -524,30 +524,46 @@ function Services() {
               <div className="w-9 h-9 rounded-full bg-brown/10 flex items-center justify-center">
                 <Heart className="w-4 h-4 text-brown" />
               </div>
-              <h3 className="font-display text-lg lg:text-xl">Mental Health Conditions</h3>
+              <h3 className="font-display text-lg lg:text-xl">
+                Mental Health Conditions
+              </h3>
             </div>
             <ul className="space-y-2.5">
               {mentalHealthConditions.map((condition, index) => (
-                <li key={index} className="flex items-center gap-3 group cursor-pointer" data-testid={`condition-${index}`}>
+                <li
+                  key={index}
+                  className="flex items-center gap-3 group cursor-pointer"
+                  data-testid={`condition-${index}`}
+                >
                   <div className="w-1.5 h-1.5 rounded-full bg-brown group-hover:scale-150 transition-transform"></div>
-                  <span className="text-foreground/80 text-sm group-hover:text-brown transition-colors">{condition}</span>
+                  <span className="text-foreground/80 text-sm group-hover:text-brown transition-colors">
+                    {condition}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
-          
+
           <div className="bg-white rounded-xl p-5 lg:p-6 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-center gap-3 mb-5">
               <div className="w-9 h-9 rounded-full bg-brown/10 flex items-center justify-center">
                 <Users className="w-4 h-4 text-brown" />
               </div>
-              <h3 className="font-display text-lg lg:text-xl">Counselling & Therapy Services</h3>
+              <h3 className="font-display text-lg lg:text-xl">
+                Counselling & Therapy Services
+              </h3>
             </div>
             <ul className="space-y-2.5">
               {counsellingServices.map((service, index) => (
-                <li key={index} className="flex items-center gap-3 group cursor-pointer" data-testid={`therapy-${index}`}>
+                <li
+                  key={index}
+                  className="flex items-center gap-3 group cursor-pointer"
+                  data-testid={`therapy-${index}`}
+                >
                   <div className="w-1.5 h-1.5 rounded-full bg-brown group-hover:scale-150 transition-transform"></div>
-                  <span className="text-foreground/80 text-sm group-hover:text-brown transition-colors">{service}</span>
+                  <span className="text-foreground/80 text-sm group-hover:text-brown transition-colors">
+                    {service}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -1065,8 +1081,8 @@ function BookingSection() {
               <div>
                 <h4 className="font-display text-xl mb-3">Let's Talk</h4>
                 <p className="text-muted-foreground text-sm mb-1">
-                  <span className="font-medium text-foreground">Phone:</span> +1
-                  921-124-9220
+                  <span className="font-medium text-foreground">Phone:</span>
+                  +91 70245 52084
                 </p>
                 <p className="text-muted-foreground text-sm mb-4">
                   <span className="font-medium text-foreground">Email:</span>{" "}
@@ -1122,9 +1138,10 @@ function BookingSection() {
               <div>
                 <h4 className="font-display text-xl mb-3">Visiting here?</h4>
                 <p className="text-muted-foreground text-sm mb-4">
-                  1870 Alpaca Way Irvine,
+                  Bajaj Mansion Building, Paraspar Nagar, Ring Road, Pre Conco
+                  Nagar, Sudama Nagar
                   <br />
-                  New York, 92614. US
+                  Indore, Madhya Pradesh – 452009, India
                 </p>
                 <a
                   href="#"
@@ -1368,22 +1385,18 @@ function Footer() {
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
-      <Header />
-      <main>
-        <Hero />
-        <Stats />
-        <About />
-        <Services />
-        <Inspiration />
-        <Appointment />
-        <Pricing />
-        <Testimonial />
-        <Blog />
-        <BookingSection />
-        <Newsletter />
-      </main>
-      <Footer />
+    <div>
+      <Hero />
+      <Stats />
+      <About />
+      <Services />
+      <Inspiration />
+      <Appointment />
+      <Pricing />
+      <Testimonial />
+      <Blog />
+      <BookingSection />
+      <Newsletter />
     </div>
   );
 }

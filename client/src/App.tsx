@@ -3,15 +3,30 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import Layout from "@/components/layout/Layout";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
+import AboutPage from "@/pages/about";
+import ServicesPage from "@/pages/services";
+import PricingPage from "@/pages/pricing";
+import BlogPage from "@/pages/blog";
+import ContactPage from "@/pages/contact";
+import BookPage from "@/pages/book";
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home}/>
-      <Route component={NotFound} />
-    </Switch>
+    <Layout>
+      <Switch>
+        <Route path="/" component={Home}/>
+        <Route path="/about" component={AboutPage}/>
+        <Route path="/services" component={ServicesPage}/>
+        <Route path="/pricing" component={PricingPage}/>
+        <Route path="/blog" component={BlogPage}/>
+        <Route path="/contact" component={ContactPage}/>
+        <Route path="/book" component={BookPage}/>
+        <Route component={NotFound} />
+      </Switch>
+    </Layout>
   );
 }
 
