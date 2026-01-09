@@ -1,0 +1,696 @@
+import { useState } from 'react';
+import { Phone, Mail, MapPin, Clock, ChevronRight, Play, Check, Star, ArrowRight, Facebook, Twitter, Instagram, Linkedin, Menu, X } from 'lucide-react';
+import psychologistImg from '@assets/generated_images/female_psychologist_portrait.png';
+import therapySessionImg from '@assets/generated_images/therapy_session_scene.png';
+import relaxedWomanImg from '@assets/generated_images/relaxed_happy_woman.png';
+import supportiveTherapyImg from '@assets/generated_images/supportive_therapy_moment.png';
+import motherDaughterImg from '@assets/generated_images/mother_daughter_happiness.png';
+import womanWorkingImg from '@assets/generated_images/woman_working_happily.png';
+
+function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  return (
+    <header className="absolute top-0 left-0 right-0 z-50">
+      <div className="bg-dark-brown text-white/80 text-sm py-2">
+        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
+          <div className="flex items-center gap-6">
+            <a href="tel:+1234567890" className="flex items-center gap-2 hover:text-white transition-colors" data-testid="link-phone">
+              <Phone size={14} />
+              <span>+1 234 567 890</span>
+            </a>
+            <a href="mailto:info@psychare.com" className="hidden sm:flex items-center gap-2 hover:text-white transition-colors" data-testid="link-email">
+              <Mail size={14} />
+              <span>info@psychare.com</span>
+            </a>
+          </div>
+          <div className="flex items-center gap-4">
+            <a href="#" className="hover:text-white transition-colors" data-testid="link-facebook"><Facebook size={14} /></a>
+            <a href="#" className="hover:text-white transition-colors" data-testid="link-twitter"><Twitter size={14} /></a>
+            <a href="#" className="hover:text-white transition-colors" data-testid="link-instagram"><Instagram size={14} /></a>
+            <a href="#" className="hover:text-white transition-colors" data-testid="link-linkedin"><Linkedin size={14} /></a>
+          </div>
+        </div>
+      </div>
+      <nav className="bg-white/95 backdrop-blur-sm shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+          <a href="/" className="flex items-center gap-2" data-testid="link-logo">
+            <div className="w-10 h-10 bg-brown rounded-full flex items-center justify-center">
+              <span className="text-white font-display text-xl">P</span>
+            </div>
+            <span className="font-display text-2xl text-foreground">Psychare</span>
+          </a>
+          <div className="hidden lg:flex items-center gap-8">
+            <a href="#" className="text-foreground hover:text-brown transition-colors font-medium" data-testid="link-home">Home</a>
+            <a href="#about" className="text-foreground hover:text-brown transition-colors font-medium" data-testid="link-about">About</a>
+            <a href="#services" className="text-foreground hover:text-brown transition-colors font-medium" data-testid="link-services">Services</a>
+            <a href="#pricing" className="text-foreground hover:text-brown transition-colors font-medium" data-testid="link-pricing">Pricing</a>
+            <a href="#blog" className="text-foreground hover:text-brown transition-colors font-medium" data-testid="link-blog">Blog</a>
+            <a href="#contact" className="text-foreground hover:text-brown transition-colors font-medium" data-testid="link-contact">Contact</a>
+          </div>
+          <div className="hidden lg:flex items-center gap-4">
+            <button className="bg-brown text-white px-6 py-3 rounded-full font-medium hover:bg-brown-dark transition-colors" data-testid="button-appointment">
+              Book Appointment
+            </button>
+          </div>
+          <button 
+            className="lg:hidden p-2" 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            data-testid="button-mobile-menu"
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-white border-t py-4 px-4">
+            <div className="flex flex-col gap-4">
+              <a href="#" className="text-foreground hover:text-brown transition-colors font-medium py-2">Home</a>
+              <a href="#about" className="text-foreground hover:text-brown transition-colors font-medium py-2">About</a>
+              <a href="#services" className="text-foreground hover:text-brown transition-colors font-medium py-2">Services</a>
+              <a href="#pricing" className="text-foreground hover:text-brown transition-colors font-medium py-2">Pricing</a>
+              <a href="#blog" className="text-foreground hover:text-brown transition-colors font-medium py-2">Blog</a>
+              <a href="#contact" className="text-foreground hover:text-brown transition-colors font-medium py-2">Contact</a>
+              <button className="bg-brown text-white px-6 py-3 rounded-full font-medium hover:bg-brown-dark transition-colors mt-2">
+                Book Appointment
+              </button>
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative bg-cream-dark pt-32 lg:pt-40 pb-16 lg:pb-0 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-8 items-end">
+          <div className="py-8 lg:py-20">
+            <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">Welcome to Psychare</p>
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight mb-6 text-foreground">
+              Better Advice for<br />
+              <span className="text-brown">Healthy & Happier</span><br />
+              Relationships.
+            </h1>
+            <p className="text-muted-foreground text-lg mb-8 max-w-md">
+              Providing professional psychological services to help you achieve emotional well-being and personal growth.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <button className="bg-brown text-white px-8 py-4 rounded-full font-medium hover:bg-brown-dark transition-all hover:shadow-lg" data-testid="button-get-started">
+                Get Started
+              </button>
+              <button className="flex items-center gap-3 text-foreground font-medium hover:text-brown transition-colors group" data-testid="button-how-it-works">
+                <span className="w-12 h-12 rounded-full border-2 border-brown flex items-center justify-center group-hover:bg-brown group-hover:text-white transition-all">
+                  <Play size={16} className="ml-1" />
+                </span>
+                How it Works
+              </button>
+            </div>
+            <div className="mt-12 flex items-center gap-8">
+              <div className="flex items-center gap-2">
+                <div className="flex -space-x-3">
+                  <div className="w-10 h-10 rounded-full bg-brown/20 border-2 border-white"></div>
+                  <div className="w-10 h-10 rounded-full bg-brown/30 border-2 border-white"></div>
+                  <div className="w-10 h-10 rounded-full bg-brown/40 border-2 border-white"></div>
+                </div>
+                <div className="text-sm">
+                  <p className="font-semibold">2500+</p>
+                  <p className="text-muted-foreground">Happy Clients</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
+                ))}
+                <span className="text-sm font-medium ml-2">4.9</span>
+              </div>
+            </div>
+          </div>
+          <div className="relative">
+            <img 
+              src={psychologistImg} 
+              alt="Dr. Susan Lopez - Expert Psychologist" 
+              className="w-full h-auto object-cover lg:max-h-[600px] object-top"
+              data-testid="img-hero-psychologist"
+            />
+            <div className="absolute bottom-8 left-4 right-4 lg:left-8 lg:right-auto bg-white rounded-2xl p-4 shadow-lg max-w-xs">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 bg-brown/10 rounded-full flex items-center justify-center">
+                  <Clock className="text-brown" size={24} />
+                </div>
+                <div>
+                  <p className="font-semibold text-sm">Online Consultation</p>
+                  <p className="text-muted-foreground text-sm">Mon - Fri: 9AM - 6PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Stats() {
+  const stats = [
+    { number: '1850', label: 'Therapy Sessions', suffix: '+' },
+    { number: '2500', label: 'Happy Clients', suffix: '+' },
+    { number: '950', label: 'Success Stories', suffix: '+' },
+  ];
+
+  return (
+    <section className="bg-dark py-16">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid md:grid-cols-3 gap-8 text-center">
+          {stats.map((stat, index) => (
+            <div key={index} className="text-white" data-testid={`stat-${index}`}>
+              <p className="font-display text-5xl lg:text-6xl mb-2">{stat.number}<span className="text-brown">{stat.suffix}</span></p>
+              <p className="text-white/70 uppercase tracking-wider text-sm">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="relative">
+            <img 
+              src={therapySessionImg} 
+              alt="Therapy session" 
+              className="rounded-2xl w-full h-auto shadow-lg"
+              data-testid="img-about"
+            />
+            <div className="absolute -bottom-6 -right-6 bg-brown text-white p-6 rounded-2xl max-w-[200px]">
+              <p className="font-display text-3xl mb-1">15+</p>
+              <p className="text-sm text-white/80">Years of Experience</p>
+            </div>
+          </div>
+          <div>
+            <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">About Us</p>
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6 text-foreground">
+              I'm Dr. Susan Lopez –<br />
+              <span className="text-brown">Expert Psychologist</span> from<br />
+              New York.
+            </h2>
+            <div className="relative pl-6 border-l-2 border-brown mb-8">
+              <p className="text-muted-foreground text-lg italic">
+                "Helping individuals and families overcome challenges and achieve emotional wellness through compassionate, evidence-based therapy."
+              </p>
+            </div>
+            <p className="text-muted-foreground mb-6">
+              With over 15 years of experience in clinical psychology, I specialize in helping individuals, couples, and families navigate life's challenges. My approach combines cognitive-behavioral therapy with mindfulness techniques to create lasting positive change.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-4 mb-8">
+              <div className="flex items-center gap-3">
+                <div className="w-6 h-6 rounded-full bg-brown/10 flex items-center justify-center">
+                  <Check size={14} className="text-brown" />
+                </div>
+                <span className="text-sm">Licensed Psychologist</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-6 h-6 rounded-full bg-brown/10 flex items-center justify-center">
+                  <Check size={14} className="text-brown" />
+                </div>
+                <span className="text-sm">Evidence-Based Therapy</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-6 h-6 rounded-full bg-brown/10 flex items-center justify-center">
+                  <Check size={14} className="text-brown" />
+                </div>
+                <span className="text-sm">Confidential Sessions</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-6 h-6 rounded-full bg-brown/10 flex items-center justify-center">
+                  <Check size={14} className="text-brown" />
+                </div>
+                <span className="text-sm">Online & In-Person</span>
+              </div>
+            </div>
+            <button className="bg-brown text-white px-8 py-4 rounded-full font-medium hover:bg-brown-dark transition-all hover:shadow-lg inline-flex items-center gap-2" data-testid="button-learn-more">
+              Learn More <ArrowRight size={18} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  const services = [
+    {
+      title: 'Personal & Individual therapy sessions.',
+      description: 'One-on-one therapy sessions tailored to your unique needs and goals.',
+      image: relaxedWomanImg,
+    },
+    {
+      title: 'Get 30 Minutes Complimentary Consultation.',
+      description: 'Start your journey with a free consultation to discuss your needs.',
+      image: supportiveTherapyImg,
+    },
+  ];
+
+  return (
+    <section id="services" className="py-20 bg-cream">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-8">
+          {services.map((service, index) => (
+            <div key={index} className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-shadow" data-testid={`service-card-${index}`}>
+              <div className="aspect-[16/10] overflow-hidden">
+                <img 
+                  src={service.image} 
+                  alt={service.title} 
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-8">
+                <h3 className="font-display text-2xl mb-3">{service.title}</h3>
+                <p className="text-muted-foreground mb-6">{service.description}</p>
+                <a href="#" className="text-brown font-medium inline-flex items-center gap-2 hover:gap-3 transition-all">
+                  Read More <ChevronRight size={18} />
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Inspiration() {
+  const lessons = [
+    {
+      icon: '🧠',
+      title: 'Cognitive Therapy',
+      description: 'Change negative thought patterns for better mental health.',
+    },
+    {
+      icon: '💬',
+      title: 'Talk Therapy',
+      description: 'Express yourself in a safe, non-judgmental environment.',
+    },
+    {
+      icon: '🤝',
+      title: 'Couples Counseling',
+      description: 'Strengthen your relationship through better communication.',
+    },
+    {
+      icon: '👨‍👩‍👧',
+      title: 'Family Therapy',
+      description: 'Build healthier family dynamics and resolve conflicts.',
+    },
+  ];
+
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="text-center mb-16">
+          <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">Our Approach</p>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight text-foreground">
+            Magical & Inspirational lessons<br />
+            <span className="text-brown">for people seeking help.</span>
+          </h2>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {lessons.map((lesson, index) => (
+            <div key={index} className="text-center p-6 rounded-2xl bg-cream hover:bg-cream-dark transition-colors group" data-testid={`lesson-card-${index}`}>
+              <div className="text-4xl mb-4">{lesson.icon}</div>
+              <h3 className="font-display text-xl mb-3">{lesson.title}</h3>
+              <p className="text-muted-foreground text-sm">{lesson.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Appointment() {
+  return (
+    <section className="py-20 bg-dark-brown">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="text-white">
+            <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">Open for Appointments</p>
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6">
+              Benefits of psychological<br />
+              therapy by an expert.
+            </h2>
+            <p className="text-white/70 mb-8">
+              Professional psychological therapy can help you overcome challenges, improve relationships, and achieve a more fulfilling life. Our evidence-based approach ensures lasting positive change.
+            </p>
+            <div className="space-y-4 mb-8">
+              {['Reduce anxiety and depression symptoms', 'Improve communication skills', 'Build healthy coping mechanisms', 'Enhance self-awareness and personal growth'].map((benefit, index) => (
+                <div key={index} className="flex items-center gap-3">
+                  <div className="w-6 h-6 rounded-full bg-brown flex items-center justify-center">
+                    <Check size={14} className="text-white" />
+                  </div>
+                  <span className="text-white/90">{benefit}</span>
+                </div>
+              ))}
+            </div>
+            <button className="bg-brown text-white px-8 py-4 rounded-full font-medium hover:bg-brown-dark transition-all hover:shadow-lg inline-flex items-center gap-2" data-testid="button-book-session">
+              Book a Session <ArrowRight size={18} />
+            </button>
+          </div>
+          <div className="relative">
+            <img 
+              src={motherDaughterImg} 
+              alt="Happy family" 
+              className="rounded-2xl w-full h-auto shadow-lg"
+              data-testid="img-appointment"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Pricing() {
+  const plans = [
+    {
+      name: 'Basic',
+      price: '$150',
+      period: 'per session',
+      description: 'Perfect for individuals starting their journey.',
+      features: ['50 minute session', 'Initial assessment', 'Personalized treatment plan', 'Email support'],
+      popular: false,
+    },
+    {
+      name: 'Standard',
+      price: '$200',
+      period: 'per session',
+      description: 'Our most popular option for comprehensive care.',
+      features: ['60 minute session', 'Initial assessment', 'Personalized treatment plan', 'Priority scheduling', 'Between-session support'],
+      popular: true,
+    },
+    {
+      name: 'Premium',
+      price: '$500',
+      period: 'monthly',
+      description: 'All-inclusive care for those needing intensive support.',
+      features: ['4 sessions per month', 'Unlimited messaging', 'Crisis support', 'Family session included', 'Progress reports'],
+      popular: false,
+    },
+  ];
+
+  return (
+    <section id="pricing" className="py-20 bg-cream">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="text-center mb-16">
+          <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">Pricing Plans</p>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight text-foreground">
+            Simple prices, flexible options,<br />
+            <span className="text-brown">a working budget.</span>
+          </h2>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {plans.map((plan, index) => (
+            <div 
+              key={index} 
+              className={`rounded-3xl p-8 ${plan.popular ? 'bg-dark-brown text-white' : 'bg-white'} relative overflow-hidden transition-transform hover:-translate-y-2`}
+              data-testid={`pricing-card-${index}`}
+            >
+              {plan.popular && (
+                <div className="absolute top-4 right-4 bg-brown text-white text-xs px-3 py-1 rounded-full">
+                  Popular
+                </div>
+              )}
+              <h3 className="font-display text-2xl mb-2">{plan.name}</h3>
+              <p className={`text-sm mb-6 ${plan.popular ? 'text-white/70' : 'text-muted-foreground'}`}>{plan.description}</p>
+              <div className="mb-6">
+                <span className="font-display text-5xl">{plan.price}</span>
+                <span className={`text-sm ${plan.popular ? 'text-white/70' : 'text-muted-foreground'}`}>/{plan.period}</span>
+              </div>
+              <ul className="space-y-3 mb-8">
+                {plan.features.map((feature, i) => (
+                  <li key={i} className="flex items-center gap-3">
+                    <div className={`w-5 h-5 rounded-full ${plan.popular ? 'bg-brown' : 'bg-brown/10'} flex items-center justify-center`}>
+                      <Check size={12} className={plan.popular ? 'text-white' : 'text-brown'} />
+                    </div>
+                    <span className={`text-sm ${plan.popular ? 'text-white/90' : 'text-foreground'}`}>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              <button className={`w-full py-4 rounded-full font-medium transition-all ${plan.popular ? 'bg-brown text-white hover:bg-brown-dark' : 'border-2 border-brown text-brown hover:bg-brown hover:text-white'}`}>
+                Get Started
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Testimonial() {
+  return (
+    <section className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="order-2 lg:order-1">
+            <div className="bg-cream rounded-3xl p-8 lg:p-12">
+              <div className="flex items-center gap-1 mb-6">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={20} className="fill-yellow-400 text-yellow-400" />
+                ))}
+              </div>
+              <p className="font-display text-2xl lg:text-3xl mb-8 leading-relaxed">
+                "Susan is a life changer - having<br />
+                magical skills for helping people<br />
+                with their problems."
+              </p>
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-full bg-brown/20"></div>
+                <div>
+                  <p className="font-semibold">Sarah Johnson</p>
+                  <p className="text-muted-foreground text-sm">Marketing Executive</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="order-1 lg:order-2">
+            <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">Testimonials</p>
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6 text-foreground">
+              An amazing tagline for<br />
+              <span className="text-brown">your greatness.</span>
+            </h2>
+            <p className="text-muted-foreground mb-8">
+              Hear from our clients who have experienced transformation through our therapy services. Their stories inspire us to continue our mission of helping others.
+            </p>
+            <button className="bg-brown text-white px-8 py-4 rounded-full font-medium hover:bg-brown-dark transition-all hover:shadow-lg inline-flex items-center gap-2" data-testid="button-view-testimonials">
+              View All Testimonials <ArrowRight size={18} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Blog() {
+  const posts = [
+    {
+      title: 'How to Handle Stress in Daily Life',
+      excerpt: 'Learn practical techniques to manage stress and maintain balance.',
+      date: 'Jan 15, 2024',
+      image: relaxedWomanImg,
+    },
+    {
+      title: 'Building Stronger Relationships',
+      excerpt: 'Tips for improving communication with your loved ones.',
+      date: 'Jan 10, 2024',
+      image: motherDaughterImg,
+    },
+    {
+      title: 'The Power of Mindfulness',
+      excerpt: 'Discover how mindfulness can transform your mental health.',
+      date: 'Jan 5, 2024',
+      image: womanWorkingImg,
+    },
+  ];
+
+  return (
+    <section id="blog" className="py-20 bg-cream">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="text-center mb-16">
+          <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">Our Blog</p>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight text-foreground">
+            Stay Motivated, read the<br />
+            <span className="text-brown">weekly blog articles.</span>
+          </h2>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {posts.map((post, index) => (
+            <article key={index} className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-shadow group" data-testid={`blog-card-${index}`}>
+              <div className="aspect-[16/10] overflow-hidden">
+                <img 
+                  src={post.image} 
+                  alt={post.title} 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-6">
+                <p className="text-brown text-sm mb-2">{post.date}</p>
+                <h3 className="font-display text-xl mb-3">{post.title}</h3>
+                <p className="text-muted-foreground text-sm mb-4">{post.excerpt}</p>
+                <a href="#" className="text-brown font-medium inline-flex items-center gap-2 hover:gap-3 transition-all text-sm">
+                  Read More <ChevronRight size={16} />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Newsletter() {
+  return (
+    <section className="py-20 bg-dark-brown">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">Newsletter</p>
+            <h2 className="font-display text-3xl md:text-4xl text-white leading-tight">
+              Get a daily dose of motivation,<br />
+              straight to your inbox.
+            </h2>
+          </div>
+          <div>
+            <form className="flex flex-col sm:flex-row gap-4">
+              <input 
+                type="email" 
+                placeholder="Enter your email address" 
+                className="flex-1 px-6 py-4 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:border-brown"
+                data-testid="input-email-newsletter"
+              />
+              <button 
+                type="submit" 
+                className="bg-brown text-white px-8 py-4 rounded-full font-medium hover:bg-brown-dark transition-all whitespace-nowrap"
+                data-testid="button-subscribe"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer id="contact" className="bg-dark pt-20 pb-8">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          <div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-10 h-10 bg-brown rounded-full flex items-center justify-center">
+                <span className="text-white font-display text-xl">P</span>
+              </div>
+              <span className="font-display text-2xl text-white">Psychare</span>
+            </div>
+            <p className="text-white/60 mb-6">
+              Professional psychological services to help you achieve emotional well-being and personal growth.
+            </p>
+            <div className="flex items-center gap-4">
+              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brown transition-colors" data-testid="footer-link-facebook">
+                <Facebook size={18} />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brown transition-colors" data-testid="footer-link-twitter">
+                <Twitter size={18} />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brown transition-colors" data-testid="footer-link-instagram">
+                <Instagram size={18} />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brown transition-colors" data-testid="footer-link-linkedin">
+                <Linkedin size={18} />
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4 className="font-display text-xl text-white mb-6">Quick Links</h4>
+            <ul className="space-y-3">
+              {['Home', 'About Us', 'Services', 'Pricing', 'Blog', 'Contact'].map((link) => (
+                <li key={link}>
+                  <a href="#" className="text-white/60 hover:text-brown transition-colors">{link}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-display text-xl text-white mb-6">Our Services</h4>
+            <ul className="space-y-3">
+              {['Individual Therapy', 'Couples Counseling', 'Family Therapy', 'Group Sessions', 'Online Therapy', 'Crisis Support'].map((link) => (
+                <li key={link}>
+                  <a href="#" className="text-white/60 hover:text-brown transition-colors">{link}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-display text-xl text-white mb-6">Contact Info</h4>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <MapPin size={20} className="text-brown mt-1 flex-shrink-0" />
+                <span className="text-white/60">123 Therapy Lane, New York, NY 10001</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone size={20} className="text-brown flex-shrink-0" />
+                <span className="text-white/60">+1 234 567 890</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail size={20} className="text-brown flex-shrink-0" />
+                <span className="text-white/60">info@psychare.com</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Clock size={20} className="text-brown flex-shrink-0" />
+                <span className="text-white/60">Mon - Fri: 9AM - 6PM</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-white/40 text-sm">© 2024 Psychare. All rights reserved.</p>
+          <div className="flex items-center gap-6">
+            <a href="#" className="text-white/40 hover:text-white text-sm transition-colors">Privacy Policy</a>
+            <a href="#" className="text-white/40 hover:text-white text-sm transition-colors">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function Home() {
+  return (
+    <div className="min-h-screen">
+      <Header />
+      <main>
+        <Hero />
+        <Stats />
+        <About />
+        <Services />
+        <Inspiration />
+        <Appointment />
+        <Pricing />
+        <Testimonial />
+        <Blog />
+        <Newsletter />
+      </main>
+      <Footer />
+    </div>
+  );
+}
