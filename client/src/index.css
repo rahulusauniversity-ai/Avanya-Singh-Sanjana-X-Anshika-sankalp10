@@ -123,10 +123,12 @@
 
   --color-cream: #F5F0E8;
   --color-cream-dark: #EDE6DA;
-  --color-brown: #A67C52;
-  --color-brown-dark: #8B6544;
+  --color-brown: #17773c;
+  --color-brown-dark: #125e30;
   --color-dark: #1A1A1A;
   --color-dark-brown: #2e8a56;
+  --color-primary-green: #17773c;
+  --color-secondary-white: #ffffff;
 }
 
 @layer base {
