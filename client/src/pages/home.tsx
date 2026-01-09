@@ -910,83 +910,60 @@ function BookingSection() {
   return (
     <section className="bg-white">
       <div className="grid lg:grid-cols-2">
-        {/* <div className="relative">
+        <div className="relative min-h-[350px] lg:min-h-[450px]">
           <img 
             src={happyCoupleImg} 
             alt="Happy couple" 
-            className="w-full h-full object-cover min-h-[300px] lg:min-h-[380px]"
+            className="w-full h-full object-cover absolute inset-0"
             data-testid="img-booking"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
-          <div className="absolute bottom-6 left-6 right-6 text-white">
-            <div className="w-12 h-12 rounded-full bg-brown/80 flex items-center justify-center mb-4">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
-              </svg>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20"></div>
+          <div className="absolute bottom-8 left-8 right-8 text-white">
+            <div className="w-14 h-14 rounded-full bg-brown flex items-center justify-center mb-6">
+              <Calendar className="w-6 h-6 text-white" />
             </div>
-            <h3 className="font-display text-xl lg:text-2xl leading-tight">
+            <h3 className="font-display text-2xl lg:text-[28px] leading-snug">
               Submit your details to<br />
               book yourself an online<br />
               <span className="italic text-brown">consultation now.</span>
             </h3>
           </div>
-        </div> */}
-
-        <div className="bg-gradient-to-br from-white via-cream/30 to-white p-6 sm:p-8 lg:p-10 rounded-2xl shadow-xl border border-gray-100/50 mx-4 sm:mx-8 lg:mx-auto max-w-2xl my-12 lg:my-16 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-brown/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-          <div className="absolute bottom-0 left-0 w-24 h-24 bg-brown/5 rounded-full translate-y-1/2 -translate-x-1/2"></div>
-          
-          <div className="text-center mb-8 relative z-10">
-            <div className="inline-flex items-center justify-center w-14 h-14 bg-brown/10 rounded-full mb-4">
-              <Calendar className="w-7 h-7 text-brown" />
-            </div>
-            <h3 className="font-display text-2xl sm:text-3xl mb-2">Book Your Session</h3>
-            <p className="text-muted-foreground text-sm">Fill in the details below to schedule your consultation</p>
-          </div>
-          
-          <form className="space-y-5 relative z-10">
-            <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
-              <div className="group">
-                <label className="block text-xs font-semibold text-foreground/80 mb-2 uppercase tracking-wider">
+        </div>
+        
+        <div className="bg-white p-8 lg:p-12 flex flex-col justify-center">
+          <form className="space-y-6">
+            <div className="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Full Name*
                 </label>
-                <div className="relative">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-brown transition-colors" />
-                  <input
-                    type="text"
-                    placeholder="Enter Full Name"
-                    className="w-full pl-11 pr-4 py-3.5 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all bg-white/80 hover:border-gray-300"
-                    data-testid="input-booking-name"
-                  />
-                </div>
+                <input
+                  type="text"
+                  placeholder="Enter Full Name"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:border-brown text-sm bg-white"
+                  data-testid="input-booking-name"
+                />
               </div>
-              <div className="group">
-                <label className="block text-xs font-semibold text-foreground/80 mb-2 uppercase tracking-wider">
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Phone Number*
                 </label>
-                <div className="relative">
-                  <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-brown transition-colors" />
-                  <input
-                    type="tel"
-                    placeholder="+1 (___) - ____"
-                    className="w-full pl-11 pr-4 py-3.5 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all bg-white/80 hover:border-gray-300"
-                    data-testid="input-booking-phone"
-                  />
-                </div>
+                <input
+                  type="tel"
+                  placeholder="+64 ( __ ) ____ - ____"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:border-brown text-sm bg-white"
+                  data-testid="input-booking-phone"
+                />
               </div>
             </div>
             
-            <div className="group">
-              <label className="block text-xs font-semibold text-foreground/80 mb-2 uppercase tracking-wider">
-                Pick a Program
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-2">
+                Pick a program
               </label>
               <div className="relative">
-                <Heart className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-brown transition-colors" />
                 <select
-                  className="w-full pl-11 pr-10 py-3.5 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 bg-white/80 text-sm appearance-none cursor-pointer transition-all hover:border-gray-300"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:border-brown bg-white text-sm appearance-none cursor-pointer pr-10"
                   data-testid="select-booking-program"
                 >
                   <option>Dating & Relationships</option>
@@ -994,156 +971,114 @@ function BookingSection() {
                   <option>Family Therapy</option>
                   <option>Personal Growth</option>
                 </select>
-                <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
               </div>
             </div>
             
-            <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
-              <div className="group">
-                <label className="block text-xs font-semibold text-foreground/80 mb-2 uppercase tracking-wider">
+            <div className="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Booking For
                 </label>
                 <div className="relative">
-                  <Users className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-brown transition-colors" />
                   <select
-                    className="w-full pl-11 pr-10 py-3.5 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 bg-white/80 text-sm appearance-none cursor-pointer transition-all hover:border-gray-300"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:border-brown bg-white text-sm appearance-none cursor-pointer pr-10"
                     data-testid="select-booking-type"
                   >
                     <option>Individual - $250</option>
                     <option>Couple - $350</option>
                     <option>Family - $450</option>
                   </select>
-                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
                 </div>
               </div>
-              <div className="group">
-                <label className="block text-xs font-semibold text-foreground/80 mb-2 uppercase tracking-wider">
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Pick a Date*
                 </label>
-                <div className="relative">
-                  <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within:text-brown transition-colors" />
-                  <input
-                    type="date"
-                    className="w-full pl-11 pr-4 py-3.5 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all bg-white/80 hover:border-gray-300"
-                    data-testid="input-booking-date"
-                  />
-                </div>
+                <input
+                  type="date"
+                  placeholder="mm/dd/yyyy"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:border-brown text-sm bg-white"
+                  data-testid="input-booking-date"
+                />
               </div>
             </div>
             
             <button
               type="submit"
-              className="w-full bg-gradient-to-r from-brown to-brown-dark text-white py-4 rounded-xl font-semibold hover:shadow-lg hover:shadow-brown/25 hover:-translate-y-0.5 transition-all uppercase tracking-wider text-sm flex items-center justify-center gap-2 group"
+              className="w-full bg-brown text-white py-4 rounded-none font-medium hover:bg-brown-dark transition-all uppercase tracking-widest text-sm"
               data-testid="button-book-online"
             >
-              <span>Book Online Now</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              Book Online Now
             </button>
-            
-            <p className="text-center text-xs text-muted-foreground mt-4">
-              By booking, you agree to our <a href="#" className="text-brown hover:underline">Terms</a> & <a href="#" className="text-brown hover:underline">Privacy Policy</a>
-            </p>
           </form>
         </div>
       </div>
 
-      <div className="bg-cream py-12 lg:py-16 relative overflow-hidden">
-        <div className="absolute right-0 top-0 bottom-0 w-32 opacity-10">
-          <svg
-            viewBox="0 0 100 200"
-            className="w-full h-full text-brown transform rotate-180"
-          >
-            <path
-              d="M-20,100 Q30,50 20,0 Q60,50 40,100 Q60,150 20,200 Q30,150 -20,100"
-              fill="currentColor"
-            />
-          </svg>
-        </div>
-        <div className="max-w-7xl mx-auto px-4 relative z-10">
-          <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
-            <div className="flex items-start gap-4">
+      <div className="bg-cream py-16 lg:py-20">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="grid md:grid-cols-3 gap-12 lg:gap-16">
+            <div className="flex items-start gap-5">
               <div className="text-brown flex-shrink-0">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  className="w-12 h-12"
-                >
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                <svg viewBox="0 0 48 48" fill="none" className="w-12 h-12">
+                  <rect x="8" y="8" width="32" height="24" rx="2" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                  <path d="M8 12L24 24L40 12" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                  <circle cx="24" cy="20" r="4" stroke="currentColor" strokeWidth="1.5" fill="none"/>
                 </svg>
               </div>
-              <div className="relative">
-                <div className="hidden md:block absolute -left-6 top-0 w-1.5 h-1.5 rounded-full bg-brown"></div>
-                <h4 className="font-display text-xl mb-2">Let's Talk</h4>
+              <div>
+                <h4 className="font-display text-xl mb-3">Let's Talk</h4>
                 <p className="text-muted-foreground text-sm mb-1">
-                  <span className="font-medium">Phone:</span> +1 921-124-9220
+                  <span className="font-medium text-foreground">Phone:</span> +1 921-124-9220
                 </p>
-                <p className="text-muted-foreground text-sm mb-3">
-                  <span className="font-medium">Email:</span> hi@psychare.com
+                <p className="text-muted-foreground text-sm mb-4">
+                  <span className="font-medium text-foreground">Email:</span> hi@psychare.com
                 </p>
-                <a
-                  href="#"
-                  className="text-brown font-medium text-sm underline hover:no-underline"
-                >
+                <a href="#" className="text-brown font-medium text-sm underline underline-offset-4 hover:no-underline">
                   Request Quote
                 </a>
               </div>
             </div>
 
-            <div className="flex items-start gap-4">
+            <div className="flex items-start gap-5">
               <div className="text-brown flex-shrink-0">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  className="w-12 h-12"
-                >
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
+                <svg viewBox="0 0 48 48" fill="none" className="w-12 h-12">
+                  <circle cx="24" cy="24" r="16" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                  <ellipse cx="24" cy="24" rx="6" ry="16" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                  <line x1="8" y1="24" x2="40" y2="24" stroke="currentColor" strokeWidth="1.5"/>
+                  <line x1="24" y1="8" x2="24" y2="40" stroke="currentColor" strokeWidth="1.5"/>
                 </svg>
               </div>
-              <div className="relative">
-                <div className="hidden md:block absolute -left-6 top-0 w-1.5 h-1.5 rounded-full bg-brown"></div>
-                <h4 className="font-display text-xl mb-2">Visiting here?</h4>
-                <p className="text-muted-foreground text-sm mb-3">
-                  1870 Alpaca Way Irvine,
-                  <br />
+              <div>
+                <h4 className="font-display text-xl mb-3">Visiting here?</h4>
+                <p className="text-muted-foreground text-sm mb-4">
+                  1870 Alpaca Way Irvine,<br />
                   New York, 92614. US
                 </p>
-                <a
-                  href="#"
-                  className="text-brown font-medium text-sm underline hover:no-underline"
-                >
+                <a href="#" className="text-brown font-medium text-sm underline underline-offset-4 hover:no-underline">
                   Get Direction
                 </a>
               </div>
             </div>
 
-            <div className="flex items-start gap-4">
+            <div className="flex items-start gap-5">
               <div className="text-brown flex-shrink-0">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  className="w-12 h-12"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
+                <svg viewBox="0 0 48 48" fill="none" className="w-12 h-12">
+                  <circle cx="24" cy="24" r="16" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                  <polyline points="24,14 24,24 32,28" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
                 </svg>
               </div>
               <div>
-                <h4 className="font-display text-xl mb-2">My Timings</h4>
+                <h4 className="font-display text-xl mb-3">My Timings</h4>
                 <p className="text-muted-foreground text-sm">
-                  <span className="font-medium">Mon – Fri:</span> (9 am to 6 pm)
+                  <span className="font-medium text-foreground">Mon – Fri:</span> (9 am to 6 pm)
                 </p>
                 <p className="text-muted-foreground text-sm">
-                  <span className="font-medium">Sat:</span> (10 am to 5 pm)
+                  <span className="font-medium text-foreground">Sat:</span> (10 am to 5 pm)
                 </p>
                 <p className="text-muted-foreground text-sm">
-                  <span className="font-medium">Sunday:</span> (Closed)
+                  <span className="font-medium text-foreground">Sunday:</span> (Closed)
                 </p>
               </div>
             </div>
