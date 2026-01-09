@@ -1,84 +1,80 @@
-import { Phone, Mail, MapPin, Clock, Send, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, MessageCircle, Sparkles } from "lucide-react";
 
 export default function ContactPage() {
   return (
     <div className="min-h-screen">
-      <section className="bg-cream py-20 lg:py-28">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-8">
-            <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">Contact Us</p>
+      <section className="relative py-24 lg:py-32 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-cream via-white to-brown/5"></div>
+        <div className="absolute top-20 right-20 w-72 h-72 bg-brown/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
+        <div className="max-w-6xl mx-auto px-4 relative z-10">
+          <div className="text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
+              <MessageCircle className="w-4 h-4 text-brown" />
+              <span className="text-brown font-medium text-sm">Contact Us</span>
+            </div>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-6">
               We're Here to
               <br />
-              <span className="text-brown italic">Help You</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brown to-[#17773c] italic">Help You</span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
               Have questions or ready to start your journey? Reach out to us today.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 bg-white">
+      <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid lg:grid-cols-2 gap-16">
             <div>
               <h2 className="font-display text-3xl md:text-4xl leading-tight mb-8">
-                Get in Touch
+                Get in <span className="text-brown italic">Touch</span>
               </h2>
               <form className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      First Name*
-                    </label>
+                  <div className="group">
+                    <label className="block text-sm font-medium text-foreground mb-2">First Name*</label>
                     <input
                       type="text"
                       placeholder="John"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brown text-sm"
+                      className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
                       data-testid="input-first-name"
                     />
                   </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">
-                      Last Name*
-                    </label>
+                  <div className="group">
+                    <label className="block text-sm font-medium text-foreground mb-2">Last Name*</label>
                     <input
                       type="text"
                       placeholder="Doe"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brown text-sm"
+                      className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
                       data-testid="input-last-name"
                     />
                   </div>
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Email Address*
-                  </label>
+                <div className="group">
+                  <label className="block text-sm font-medium text-foreground mb-2">Email Address*</label>
                   <input
                     type="email"
                     placeholder="john@example.com"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brown text-sm"
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
                     data-testid="input-email"
                   />
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Phone Number
-                  </label>
+                <div className="group">
+                  <label className="block text-sm font-medium text-foreground mb-2">Phone Number</label>
                   <input
                     type="tel"
                     placeholder="+1 (555) 000-0000"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brown text-sm"
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
                     data-testid="input-phone"
                   />
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Subject
-                  </label>
+                <div className="group">
+                  <label className="block text-sm font-medium text-foreground mb-2">Subject</label>
                   <select
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brown text-sm bg-white"
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm bg-white transition-all group-hover:border-gray-300"
                     data-testid="select-subject"
                   >
                     <option>General Inquiry</option>
@@ -88,86 +84,61 @@ export default function ContactPage() {
                     <option>Other</option>
                   </select>
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Message*
-                  </label>
+                <div className="group">
+                  <label className="block text-sm font-medium text-foreground mb-2">Message*</label>
                   <textarea
                     rows={5}
                     placeholder="How can we help you?"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brown text-sm resize-none"
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm resize-none transition-all group-hover:border-gray-300"
                     data-testid="textarea-message"
                   ></textarea>
                 </div>
                 <button
                   type="submit"
-                  className="bg-brown text-white px-8 py-4 rounded-full font-medium hover:bg-brown-dark transition-all hover:shadow-lg inline-flex items-center gap-2"
+                  className="group bg-gradient-to-r from-brown to-brown-dark text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl hover:shadow-brown/25 hover:-translate-y-1 transition-all inline-flex items-center gap-3"
                   data-testid="button-send-message"
                 >
-                  Send Message <Send size={18} />
+                  Send Message <Send size={18} className="group-hover:translate-x-1 transition-transform" />
                 </button>
               </form>
             </div>
 
             <div>
               <h2 className="font-display text-3xl md:text-4xl leading-tight mb-8">
-                Contact Information
+                Contact <span className="text-brown italic">Information</span>
               </h2>
               <div className="space-y-6 mb-12">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-brown/10 flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-5 h-5 text-brown" />
+                {[
+                  { icon: Phone, title: "Phone", lines: ["+1 921-124-9220", "+1 921-124-9221"], color: "from-rose-500 to-pink-600" },
+                  { icon: Mail, title: "Email", lines: ["hi@psychare.com", "support@psychare.com"], color: "from-blue-500 to-indigo-600" },
+                  { icon: MapPin, title: "Location", lines: ["1870 Alpaca Way Irvine,", "New York, 92614. US"], color: "from-emerald-500 to-teal-600" },
+                  { icon: Clock, title: "Office Hours", lines: ["Mon – Fri: 9 am to 6 pm", "Saturday: 10 am to 5 pm", "Sunday: Closed"], color: "from-amber-500 to-orange-600" },
+                ].map((item, index) => (
+                  <div key={index} className="group flex items-start gap-5 p-4 rounded-2xl hover:bg-cream transition-colors cursor-pointer">
+                    <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                      <item.icon className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-lg mb-1">{item.title}</h3>
+                      {item.lines.map((line, i) => (
+                        <p key={i} className="text-muted-foreground text-sm">{line}</p>
+                      ))}
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-display text-lg mb-1">Phone</h3>
-                    <p className="text-muted-foreground">+1 921-124-9220</p>
-                    <p className="text-muted-foreground">+1 921-124-9221</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-brown/10 flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5 text-brown" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-lg mb-1">Email</h3>
-                    <p className="text-muted-foreground">hi@psychare.com</p>
-                    <p className="text-muted-foreground">support@psychare.com</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-brown/10 flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-brown" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-lg mb-1">Location</h3>
-                    <p className="text-muted-foreground">1870 Alpaca Way Irvine,</p>
-                    <p className="text-muted-foreground">New York, 92614. US</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-brown/10 flex items-center justify-center flex-shrink-0">
-                    <Clock className="w-5 h-5 text-brown" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-lg mb-1">Office Hours</h3>
-                    <p className="text-muted-foreground">Mon – Fri: 9 am to 6 pm</p>
-                    <p className="text-muted-foreground">Saturday: 10 am to 5 pm</p>
-                    <p className="text-muted-foreground">Sunday: Closed</p>
-                  </div>
-                </div>
+                ))}
               </div>
 
-              <div className="bg-cream rounded-2xl p-6">
+              <div className="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-6 border border-red-100">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-full bg-brown/10 flex items-center justify-center flex-shrink-0">
-                    <MessageCircle className="w-5 h-5 text-brown" />
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <MessageCircle className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-display text-lg mb-2">Need Immediate Help?</h3>
-                    <p className="text-muted-foreground text-sm mb-4">
+                    <h3 className="font-display text-lg mb-2 text-red-900">Need Immediate Help?</h3>
+                    <p className="text-red-800/70 text-sm mb-4">
                       If you're experiencing a mental health crisis, please contact emergency services or a crisis hotline immediately.
                     </p>
-                    <p className="text-brown font-medium">Crisis Hotline: 988</p>
+                    <p className="font-bold text-red-700 text-lg">Crisis Hotline: 988</p>
                   </div>
                 </div>
               </div>
@@ -176,21 +147,26 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 bg-cream">
+      <section className="py-20 lg:py-28 bg-gradient-to-b from-cream to-white relative overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-brown/20 to-transparent"></div>
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-display text-3xl md:text-4xl leading-tight mb-4">
-              Find Us Here
+              Find Us <span className="text-brown italic">Here</span>
             </h2>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground text-lg">
               Visit our office for in-person consultations
             </p>
           </div>
-          <div className="bg-gray-200 rounded-2xl h-[400px] flex items-center justify-center">
-            <div className="text-center">
-              <MapPin className="w-12 h-12 text-brown mx-auto mb-4" />
-              <p className="text-muted-foreground">Interactive map would be displayed here</p>
-              <p className="text-muted-foreground text-sm">1870 Alpaca Way Irvine, New York, 92614</p>
+          <div className="relative rounded-3xl overflow-hidden h-[400px] shadow-2xl">
+            <div className="absolute inset-0 bg-gradient-to-br from-cream to-gray-100 flex items-center justify-center">
+              <div className="text-center">
+                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-brown to-brown-dark flex items-center justify-center mx-auto mb-6 shadow-xl">
+                  <MapPin className="w-10 h-10 text-white" />
+                </div>
+                <p className="text-foreground font-display text-xl mb-2">Interactive Map</p>
+                <p className="text-muted-foreground">1870 Alpaca Way Irvine, New York, 92614</p>
+              </div>
             </div>
           </div>
         </div>
