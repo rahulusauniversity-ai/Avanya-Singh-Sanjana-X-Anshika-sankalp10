@@ -155,19 +155,81 @@ function Hero() {
 
 function Stats() {
   const stats = [
-    { number: '1850', label: 'Therapy Sessions', suffix: '+' },
-    { number: '2500', label: 'Happy Clients', suffix: '+' },
-    { number: '950', label: 'Success Stories', suffix: '+' },
+    { 
+      number: '960', 
+      label: 'Sessions Per Year',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-10 h-10">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17a1 1 0 001 1h6a1 1 0 001-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7z"/>
+          <path d="M9 21h6M10 17v4M14 17v4"/>
+        </svg>
+      )
+    },
+    { 
+      number: '25', 
+      label: 'Years of Experience',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-10 h-10">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      )
+    },
+    { 
+      number: '131', 
+      label: 'Business Sessions',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-10 h-10">
+          <path d="M7 11v6a2 2 0 002 2h6a2 2 0 002-2v-6"/>
+          <path d="M9 9V5a2 2 0 012-2h2a2 2 0 012 2v4"/>
+          <path d="M12 12v4"/>
+          <path d="M3 11h18"/>
+        </svg>
+      )
+    },
+    { 
+      number: '19+', 
+      label: 'Global Awards Won',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-10 h-10">
+          <path d="M8 21h8M12 17v4"/>
+          <path d="M7 4h10v5a5 5 0 01-10 0V4z"/>
+          <path d="M5 4h2M17 4h2"/>
+          <path d="M5 4v3a2 2 0 002 2M19 4v3a2 2 0 01-2 2"/>
+        </svg>
+      )
+    },
   ];
 
   return (
-    <section className="bg-dark py-16">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="grid md:grid-cols-3 gap-8 text-center">
+    <section className="bg-cream py-12 lg:py-16 relative overflow-hidden">
+      <div className="absolute left-0 top-0 bottom-0 w-32 opacity-10">
+        <svg viewBox="0 0 100 200" className="w-full h-full text-brown">
+          <path d="M-20,100 Q30,50 20,0 Q60,50 40,100 Q60,150 20,200 Q30,150 -20,100" fill="currentColor"/>
+        </svg>
+      </div>
+      <div className="absolute right-0 top-0 bottom-0 w-32 opacity-10">
+        <svg viewBox="0 0 100 200" className="w-full h-full text-brown transform rotate-180">
+          <path d="M-20,100 Q30,50 20,0 Q60,50 40,100 Q60,150 20,200 Q30,150 -20,100" fill="currentColor"/>
+        </svg>
+      </div>
+      <div className="max-w-7xl mx-auto px-4 relative z-10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0">
           {stats.map((stat, index) => (
-            <div key={index} className="text-white" data-testid={`stat-${index}`}>
-              <p className="font-display text-5xl lg:text-6xl mb-2">{stat.number}<span className="text-brown">{stat.suffix}</span></p>
-              <p className="text-white/70 uppercase tracking-wider text-sm">{stat.label}</p>
+            <div 
+              key={index} 
+              className={`flex items-center gap-4 lg:gap-6 py-4 lg:py-0 ${index < stats.length - 1 ? 'lg:border-r lg:border-brown/20' : ''} ${index < 2 ? 'border-b lg:border-b-0 border-brown/20' : ''} lg:px-8 first:lg:pl-0 last:lg:pr-0`}
+              data-testid={`stat-${index}`}
+            >
+              <div className="text-brown flex-shrink-0">
+                {stat.icon}
+              </div>
+              <div className="relative">
+                {index > 0 && (
+                  <div className="hidden lg:block absolute -left-8 top-0 w-1.5 h-1.5 rounded-full bg-brown"></div>
+                )}
+                <p className="font-display text-3xl lg:text-4xl xl:text-5xl text-brown">{stat.number}</p>
+                <p className="text-brown/70 uppercase tracking-wider text-xs lg:text-sm">{stat.label}</p>
+              </div>
             </div>
           ))}
         </div>
