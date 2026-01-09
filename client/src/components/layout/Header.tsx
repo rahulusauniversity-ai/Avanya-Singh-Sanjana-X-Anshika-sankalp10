@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, Mail, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -16,46 +16,76 @@ export default function Header() {
   ];
 
   return (
-    <header className="bg-white border-b border-gray-100 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center justify-between h-20">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-brown rounded-full flex items-center justify-center">
-              <span className="text-white font-display text-lg">P</span>
+    <header className="sticky top-0 z-50">
+      <div className="bg-[#17773c] text-white text-sm py-2">
+        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
+          <div className="flex items-center gap-6">
+            <a
+              href="tel:+917024552084"
+              className="flex items-center gap-2 hover:text-white/80 transition-colors"
+              data-testid="link-phone"
+            >
+              <Phone size={14} />
+              <span>+91 70245 52084</span>
+            </a>
+            <a
+              href="mailto:info@psychare.com"
+              className="hidden sm:flex items-center gap-2 hover:text-white/80 transition-colors"
+              data-testid="link-email"
+            >
+              <Mail size={14} />
+              <span>info@psychare.com</span>
+            </a>
+          </div>
+          <div className="flex items-center gap-4">
+            <a href="#" className="hover:text-white/80 transition-colors" data-testid="link-facebook">
+              <Facebook size={14} />
+            </a>
+            <a href="#" className="hover:text-white/80 transition-colors" data-testid="link-twitter">
+              <Twitter size={14} />
+            </a>
+            <a href="#" className="hover:text-white/80 transition-colors" data-testid="link-instagram">
+              <Instagram size={14} />
+            </a>
+            <a href="#" className="hover:text-white/80 transition-colors" data-testid="link-linkedin">
+              <Linkedin size={14} />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <nav className="bg-white border-b border-gray-100 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+          <Link href="/" className="flex items-center gap-2" data-testid="link-logo">
+            <div className="w-10 h-10 bg-[#17773c] rounded-full flex items-center justify-center">
+              <span className="text-white font-display text-xl">A</span>
             </div>
             <span className="font-display text-2xl text-foreground">
-              Psychare
+              Avanya Singh
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-brown ${
-                  location === link.href ? "text-brown" : "text-foreground"
+                className={`text-sm font-medium transition-colors hover:text-[#17773c] ${
+                  location === link.href ? "text-[#17773c]" : "text-foreground"
                 }`}
               >
                 {link.name}
               </Link>
             ))}
-          </nav>
+          </div>
 
-          <div className="hidden lg:flex items-center gap-4">
-            <a
-              href="tel:+19211249220"
-              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-brown transition-colors"
-            >
-              <Phone size={16} />
-              +1 921-124-9220
-            </a>
+          <div className="hidden lg:block">
             <Link
               href="/book"
-              className="bg-brown text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-brown-dark transition-colors"
-              data-testid="link-book-now"
+              className="bg-[#17773c] text-white px-6 py-2.5 rounded-md text-sm font-medium hover:bg-[#145f30] transition-colors"
+              data-testid="link-book-appointment"
             >
-              Book Now
+              Book Appointment
             </Link>
           </div>
 
@@ -69,14 +99,14 @@ export default function Header() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden pb-6">
-            <nav className="flex flex-col gap-4">
+          <div className="lg:hidden pb-6 px-4 border-t border-gray-100">
+            <nav className="flex flex-col gap-4 pt-4">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-brown ${
-                    location === link.href ? "text-brown" : "text-foreground"
+                  className={`text-sm font-medium transition-colors hover:text-[#17773c] ${
+                    location === link.href ? "text-[#17773c]" : "text-foreground"
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -85,15 +115,15 @@ export default function Header() {
               ))}
               <Link
                 href="/book"
-                className="bg-brown text-white px-6 py-2.5 rounded-full text-sm font-medium text-center hover:bg-brown-dark transition-colors"
+                className="bg-[#17773c] text-white px-6 py-2.5 rounded-md text-sm font-medium text-center hover:bg-[#145f30] transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Book Now
+                Book Appointment
               </Link>
             </nav>
           </div>
         )}
-      </div>
+      </nav>
     </header>
   );
 }
