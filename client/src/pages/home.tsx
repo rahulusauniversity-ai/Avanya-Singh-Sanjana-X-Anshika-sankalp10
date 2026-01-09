@@ -909,12 +909,12 @@ function BookingSection() {
           <img 
             src={happyCoupleImg} 
             alt="Happy couple" 
-            className="w-full h-full object-cover min-h-[400px] lg:min-h-[500px]"
+            className="w-full h-full object-cover min-h-[300px] lg:min-h-[380px]"
             data-testid="img-booking"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-          <div className="absolute bottom-8 left-8 right-8 text-white">
-            <div className="w-14 h-14 rounded-full bg-brown/80 flex items-center justify-center mb-6">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+          <div className="absolute bottom-6 left-6 right-6 text-white">
+            <div className="w-12 h-12 rounded-full bg-brown/80 flex items-center justify-center mb-4">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-7 h-7">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
                 <line x1="16" y1="2" x2="16" y2="6"/>
@@ -922,7 +922,7 @@ function BookingSection() {
                 <line x1="3" y1="10" x2="21" y2="10"/>
               </svg>
             </div>
-            <h3 className="font-display text-2xl lg:text-3xl leading-tight">
+            <h3 className="font-display text-xl lg:text-2xl leading-tight">
               Submit your details to<br />
               book yourself an online<br />
               <span className="italic text-brown">consultation now.</span>
@@ -930,32 +930,32 @@ function BookingSection() {
           </div>
         </div>
         
-        <div className="bg-white p-8 lg:p-12">
-          <form className="space-y-6">
-            <div className="grid sm:grid-cols-2 gap-6">
+        <div className="bg-white p-6 lg:p-8">
+          <form className="space-y-4">
+            <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2 uppercase tracking-wide">Full Name*</label>
+                <label className="block text-xs font-medium text-foreground mb-1.5 uppercase tracking-wide">Full Name*</label>
                 <input 
                   type="text" 
                   placeholder="Enter Full Name" 
-                  className="w-full px-4 py-3 border border-gray-200 rounded-sm focus:outline-none focus:border-brown"
+                  className="w-full px-3 py-2.5 border border-gray-200 rounded-sm focus:outline-none focus:border-brown text-sm"
                   data-testid="input-booking-name"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2 uppercase tracking-wide">Phone Number*</label>
+                <label className="block text-xs font-medium text-foreground mb-1.5 uppercase tracking-wide">Phone Number*</label>
                 <input 
                   type="tel" 
                   placeholder="+64 (___) - ____" 
-                  className="w-full px-4 py-3 border border-gray-200 rounded-sm focus:outline-none focus:border-brown"
+                  className="w-full px-3 py-2.5 border border-gray-200 rounded-sm focus:outline-none focus:border-brown text-sm"
                   data-testid="input-booking-phone"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-foreground mb-2 uppercase tracking-wide">Pick a program</label>
+              <label className="block text-xs font-medium text-foreground mb-1.5 uppercase tracking-wide">Pick a program</label>
               <select 
-                className="w-full px-4 py-3 border border-gray-200 rounded-sm focus:outline-none focus:border-brown bg-white"
+                className="w-full px-3 py-2.5 border border-gray-200 rounded-sm focus:outline-none focus:border-brown bg-white text-sm"
                 data-testid="select-booking-program"
               >
                 <option>Dating & Relationships</option>
@@ -964,11 +964,11 @@ function BookingSection() {
                 <option>Personal Growth</option>
               </select>
             </div>
-            <div className="grid sm:grid-cols-2 gap-6">
+            <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2 uppercase tracking-wide">Booking For</label>
+                <label className="block text-xs font-medium text-foreground mb-1.5 uppercase tracking-wide">Booking For</label>
                 <select 
-                  className="w-full px-4 py-3 border border-gray-200 rounded-sm focus:outline-none focus:border-brown bg-white"
+                  className="w-full px-3 py-2.5 border border-gray-200 rounded-sm focus:outline-none focus:border-brown bg-white text-sm"
                   data-testid="select-booking-type"
                 >
                   <option>Individual - $250</option>
@@ -977,17 +977,17 @@ function BookingSection() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2 uppercase tracking-wide">Pick a Date*</label>
+                <label className="block text-xs font-medium text-foreground mb-1.5 uppercase tracking-wide">Pick a Date*</label>
                 <input 
                   type="date" 
-                  className="w-full px-4 py-3 border border-gray-200 rounded-sm focus:outline-none focus:border-brown"
+                  className="w-full px-3 py-2.5 border border-gray-200 rounded-sm focus:outline-none focus:border-brown text-sm"
                   data-testid="input-booking-date"
                 />
               </div>
             </div>
             <button 
               type="submit" 
-              className="w-full bg-brown text-white py-4 rounded-sm font-medium hover:bg-brown-dark transition-all uppercase tracking-wide"
+              className="w-full bg-brown text-white py-3 rounded-sm font-medium hover:bg-brown-dark transition-all uppercase tracking-wide text-sm"
               data-testid="button-book-online"
             >
               Book Online Now
