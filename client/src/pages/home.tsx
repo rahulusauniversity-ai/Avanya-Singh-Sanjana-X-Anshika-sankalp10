@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, ChevronRight, Play, Check, Star, ArrowRight, Facebook, Twitter, Instagram, Linkedin, Menu, X } from 'lucide-react';
 import psychologistImg from '@assets/generated_images/female_psychologist_portrait.png';
 import therapySessionImg from '@assets/generated_images/therapy_session_scene.png';
+import heroBgImg from '@assets/generated_images/therapy_session_background.png';
 import relaxedWomanImg from '@assets/generated_images/relaxed_happy_woman.png';
 import supportiveTherapyImg from '@assets/generated_images/supportive_therapy_moment.png';
 import motherDaughterImg from '@assets/generated_images/mother_daughter_happiness.png';
@@ -82,70 +83,70 @@ function Header() {
 }
 
 function Hero() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
   return (
-    <section className="relative bg-cream-dark pt-32 lg:pt-40 pb-16 lg:pb-0 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-8 items-end">
-          <div className="py-8 lg:py-20">
-            <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">Welcome to Psychare</p>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight mb-6 text-foreground">
-              Better Advice for<br />
-              <span className="text-brown">Healthy & Happier</span><br />
-              Relationships.
-            </h1>
-            <p className="text-muted-foreground text-lg mb-8 max-w-md">
-              Providing professional psychological services to help you achieve emotional well-being and personal growth.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <button className="bg-brown text-white px-8 py-4 rounded-full font-medium hover:bg-brown-dark transition-all hover:shadow-lg" data-testid="button-get-started">
-                Get Started
-              </button>
-              <button className="flex items-center gap-3 text-foreground font-medium hover:text-brown transition-colors group" data-testid="button-how-it-works">
-                <span className="w-12 h-12 rounded-full border-2 border-brown flex items-center justify-center group-hover:bg-brown group-hover:text-white transition-all">
-                  <Play size={16} className="ml-1" />
-                </span>
-                How it Works
-              </button>
-            </div>
-            <div className="mt-12 flex items-center gap-8">
-              <div className="flex items-center gap-2">
-                <div className="flex -space-x-3">
-                  <div className="w-10 h-10 rounded-full bg-brown/20 border-2 border-white"></div>
-                  <div className="w-10 h-10 rounded-full bg-brown/30 border-2 border-white"></div>
-                  <div className="w-10 h-10 rounded-full bg-brown/40 border-2 border-white"></div>
-                </div>
-                <div className="text-sm">
-                  <p className="font-semibold">2500+</p>
-                  <p className="text-muted-foreground">Happy Clients</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
-                ))}
-                <span className="text-sm font-medium ml-2">4.9</span>
-              </div>
-            </div>
+    <section className="relative min-h-screen flex items-center overflow-hidden">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${heroBgImg})` }}
+      >
+        <div className="absolute inset-0 bg-black/50"></div>
+      </div>
+      
+      <button 
+        className="absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+        onClick={() => setCurrentSlide(prev => prev === 0 ? 2 : prev - 1)}
+        data-testid="button-hero-prev"
+      >
+        <ChevronRight size={20} className="rotate-180" />
+      </button>
+      <button 
+        className="absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+        onClick={() => setCurrentSlide(prev => prev === 2 ? 0 : prev + 1)}
+        data-testid="button-hero-next"
+      >
+        <ChevronRight size={20} />
+      </button>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 py-32 lg:py-40 w-full">
+        <div className="max-w-2xl">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-2 h-2 rounded-full bg-brown"></div>
+            <div className="w-12 h-[2px] bg-white/50"></div>
+            <p className="text-white/80 font-medium tracking-wide uppercase text-sm">Best Psychologist in NYC</p>
           </div>
-          <div className="relative">
-            <img 
-              src={psychologistImg} 
-              alt="Dr. Susan Lopez - Expert Psychologist" 
-              className="w-full h-auto object-cover lg:max-h-[600px] object-top"
-              data-testid="img-hero-psychologist"
-            />
-            <div className="absolute bottom-8 left-4 right-4 lg:left-8 lg:right-auto bg-white rounded-2xl p-4 shadow-lg max-w-xs">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-brown/10 rounded-full flex items-center justify-center">
-                  <Clock className="text-brown" size={24} />
-                </div>
-                <div>
-                  <p className="font-semibold text-sm">Online Consultation</p>
-                  <p className="text-muted-foreground text-sm">Mon - Fri: 9AM - 6PM</p>
-                </div>
-              </div>
-            </div>
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6 text-white">
+            Transform your<br />
+            <span className="italic text-brown">Mindset & Achieve</span><br />
+            your Goals.
+          </h1>
+          <p className="text-white/70 text-lg mb-10 max-w-md">
+            Amazing therapies and advice to help you achieve your goals and taking important decisions of your life.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <button className="bg-brown text-white px-8 py-4 rounded-sm font-medium hover:bg-brown-dark transition-all hover:shadow-lg uppercase tracking-wide text-sm" data-testid="button-book-session-hero">
+              Book Session
+            </button>
+            <button className="border border-white text-white px-8 py-4 rounded-sm font-medium hover:bg-white hover:text-foreground transition-all uppercase tracking-wide text-sm" data-testid="button-about-me">
+              About Me
+            </button>
           </div>
+        </div>
+
+        <div className="absolute bottom-8 left-4 lg:left-auto flex items-center gap-3">
+          <button 
+            className={`w-3 h-3 rounded-full transition-colors ${currentSlide === 0 ? 'bg-white' : 'bg-white/30'}`}
+            onClick={() => setCurrentSlide(0)}
+          ></button>
+          <button 
+            className={`w-3 h-3 rounded-full transition-colors ${currentSlide === 1 ? 'bg-white' : 'bg-white/30'}`}
+            onClick={() => setCurrentSlide(1)}
+          ></button>
+          <button 
+            className={`w-3 h-3 rounded-full transition-colors ${currentSlide === 2 ? 'bg-white' : 'bg-white/30'}`}
+            onClick={() => setCurrentSlide(2)}
+          ></button>
         </div>
       </div>
     </section>
