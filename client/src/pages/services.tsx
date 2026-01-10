@@ -139,7 +139,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-4 lg:py-4 bg-white relative overflow-hidden">
+      <section className="py-4 lg:py-10 bg-white relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-4">
@@ -162,7 +162,7 @@ export default function ServicesPage() {
               >
                 <div className="absolute top-0 right-0 w-24 h-24 bg-brown/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
                 <div className="relative z-10">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-brown to-brown-dark flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                  <div className="w-12 h-12 rounded-xl bg-[#17773c] items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg  flex items-center justify-center">
                     <condition.icon className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="font-display text-lg mb-2 group-hover:text-brown transition-colors">
@@ -178,7 +178,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-gradient-to-b from-cream to-white relative overflow-hidden">
+      <section className="py-20 lg:py-6 bg-gradient-to-b from-cream to-white relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-brown/20 to-transparent"></div>
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16">
@@ -219,12 +219,12 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
+      <section className="py-20 lg:py-2 bg-white relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
-                <span className="text-brown font-medium text-sm">
+              <div className="inline-flex items-center gap-2 px-2 py-2 bg-brown/10 rounded-full -mb-4">
+                <span className="text-brown font-medium text-lg">
                   Our Approach
                 </span>
               </div>
@@ -244,7 +244,7 @@ export default function ServicesPage() {
                     data-testid={`approach-${index}`}
                   >
                     <div
-                      className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${approach.color} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                      className={`w-14 h-14 rounded-2xl bg-[#17773c] flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}
                     >
                       <approach.icon className="w-7 h-7 text-white" />
                     </div>
