@@ -64,7 +64,7 @@ export default function PricingPage() {
 
   return (
     <div className="min-h-screen">
-      <section className="relative py-24 lg:py-32 overflow-hidden">
+      <section className="relative py-14 lg:py-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-cream via-white to-brown/5"></div>
         <div className="absolute top-20 right-20 w-72 h-72 bg-brown/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
@@ -72,14 +72,14 @@ export default function PricingPage() {
           <div className="text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
               <Sparkles className="w-4 h-4 text-brown" />
-              <span className="text-brown font-medium text-sm">Pricing Plans</span>
+              <span className="text-brown font-medium text-lg">Pricing Plans</span>
             </div>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-6">
               Simple Prices, Flexible
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brown to-[#17773c] italic">Options</span>
+              <span className="text-transparent bg-clip-text bg-[#17773c] italic">Options</span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
               Transparent pricing with no hidden fees. Choose the plan that works best for your needs.
             </p>
           </div>

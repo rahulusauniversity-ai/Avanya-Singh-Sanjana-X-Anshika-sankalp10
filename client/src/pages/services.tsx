@@ -32,20 +32,20 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen">
-      <section className="relative py-24 lg:py-32 overflow-hidden">
+      <section className="relative py-14 lg:py-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-cream via-white to-brown/5"></div>
         <div className="absolute top-10 right-10 w-80 h-80 bg-brown/10 rounded-full blur-3xl animate-pulse"></div>
         <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <div className="text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
-              <Sparkles className="w-4 h-4 text-brown" />
-              <span className="text-brown font-medium text-sm">Our Services</span>
+              <Sparkles className="w-4 h-10 text-brown" />
+              <span className="text-brown font-medium text-lg">Our Services</span>
             </div>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-6">
               Comprehensive Mental
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brown to-[#17773c] italic">Health Care</span>
+              <span className="text-transparent bg-clip-text bg-[#17773c] italic">Health Care</span>
             </h1>
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
               We offer a wide range of evidence-based therapeutic services to support your mental health journey.

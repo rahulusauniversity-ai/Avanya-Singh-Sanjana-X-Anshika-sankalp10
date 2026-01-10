@@ -1,4 +1,13 @@
-import { ArrowRight, Check, Heart, Users, Award, Clock, Quote, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Heart,
+  Users,
+  Award,
+  Clock,
+  Quote,
+  Sparkles,
+} from "lucide-react";
 
 import therapistImg from "@assets/image_1767950762197.png";
 import relaxedWomanImg from "@assets/generated_images/relaxed_happy_woman.png";
@@ -6,29 +15,33 @@ import relaxedWomanImg from "@assets/generated_images/relaxed_happy_woman.png";
 export default function AboutPage() {
   return (
     <div className="min-h-screen">
-      <section className="relative py-24 lg:py-32 overflow-hidden">
+      <section className="relative py-14 lg:py-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-cream via-white to-brown/5"></div>
         <div className="absolute top-20 right-20 w-72 h-72 bg-brown/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 px-4  bg-brown/10 rounded-full mb-6">
               <Sparkles className="w-4 h-4 text-brown" />
-              <span className="text-brown font-medium text-sm">About Us</span>
+              <span className="text-brown font-medium text-lg">About Us</span>
             </div>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-6">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-2">
               Your Mental Health is
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brown to-[#17773c] italic">Our Priority</span>
+              <span className="text-transparent bg-clip-text bg-[#17773c] italic">
+                Our Priority
+              </span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
-              We're dedicated to providing compassionate, evidence-based therapy to help you navigate life's challenges and achieve lasting well-being.
+            <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
+              We're dedicated to providing compassionate, evidence-based therapy
+              to help you navigate life's challenges and achieve lasting
+              well-being.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
+      <section className="py-4 lg:py-4 bg-white relative overflow-hidden">
         <div className="absolute -right-40 top-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-brown/5 to-transparent rounded-full"></div>
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -41,24 +54,31 @@ export default function AboutPage() {
                   className="rounded-3xl w-full shadow-2xl"
                   data-testid="img-therapist-about"
                 />
-                <div className="absolute -bottom-8 -right-8 bg-gradient-to-br from-brown to-brown-dark text-white p-8 rounded-3xl shadow-xl hidden md:block">
-                  <p className="font-display text-4xl">15+</p>
+                <div className="absolute -bottom-14 -right-8 bg-[#17773c] text-white p-8 rounded-3xl shadow-xl hidden md:block">
+                  <p className="font-display text-4xl">6+</p>
                   <p className="text-sm text-white/80">Years Experience</p>
                 </div>
               </div>
             </div>
             <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
-                <span className="text-brown font-medium text-sm">Meet Our Founder</span>
+              <div className="inline-flex items-center gap-2 px-4 py-1 bg-brown/10 rounded-full mb-1">
+                <span className="text-brown font-medium text-lg">
+                  Meet Our Founder
+                </span>
               </div>
               <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6">
                 Dr. Avanya Sharma
               </h2>
               <p className="text-muted-foreground mb-6 text-lg leading-relaxed">
-                Dr. Avanya is a licensed clinical psychologist with over 15 years of experience in helping individuals, couples, and families overcome mental health challenges.
+                Dr. Avanya is a licensed clinical psychologist with over 15
+                years of experience in helping individuals, couples, and
+                families overcome mental health challenges.
               </p>
               <p className="text-muted-foreground mb-8 leading-relaxed">
-                Her approach combines cognitive-behavioral therapy, mindfulness practices, and person-centered care to create a warm, supportive environment where clients feel safe to explore their thoughts and emotions.
+                Her approach combines cognitive-behavioral therapy, mindfulness
+                practices, and person-centered care to create a warm, supportive
+                environment where clients feel safe to explore their thoughts
+                and emotions.
               </p>
               <div className="grid grid-cols-2 gap-4 mb-8">
                 {[
@@ -67,7 +87,10 @@ export default function AboutPage() {
                   "Certified Trauma Specialist",
                   "APA Member",
                 ].map((credential, index) => (
-                  <div key={index} className="flex items-center gap-3 p-3 bg-cream rounded-xl group hover:bg-brown/10 transition-colors">
+                  <div
+                    key={index}
+                    className="flex items-center gap-3 p-3 bg-cream rounded-xl group hover:bg-brown/10 transition-colors"
+                  >
                     <div className="w-6 h-6 rounded-full bg-gradient-to-br from-brown to-brown-dark flex items-center justify-center flex-shrink-0">
                       <Check size={12} className="text-white" />
                     </div>
@@ -80,7 +103,11 @@ export default function AboutPage() {
                 className="group bg-gradient-to-r from-brown to-brown-dark text-white px-8 py-4 rounded-full font-medium hover:shadow-xl hover:shadow-brown/25 hover:-translate-y-1 transition-all inline-flex items-center gap-2"
                 data-testid="link-book-session"
               >
-                Book a Session <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                Book a Session{" "}
+                <ArrowRight
+                  size={18}
+                  className="group-hover:translate-x-1 transition-transform"
+                />
               </a>
             </div>
           </div>
@@ -92,7 +119,10 @@ export default function AboutPage() {
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-4">
-              Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-brown to-[#17773c]">Values</span>
+              Our{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brown to-[#17773c]">
+                Values
+              </span>
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
               These core values guide everything we do at Psychare.
@@ -100,21 +130,45 @@ export default function AboutPage() {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Heart, title: "Compassion", desc: "We approach every client with empathy and understanding.", color: "from-rose-500 to-pink-600" },
-              { icon: Users, title: "Inclusivity", desc: "We welcome clients from all backgrounds and identities.", color: "from-blue-500 to-indigo-600" },
-              { icon: Award, title: "Excellence", desc: "We maintain the highest standards in clinical practice.", color: "from-amber-500 to-orange-600" },
-              { icon: Clock, title: "Commitment", desc: "We're dedicated to your long-term mental wellness.", color: "from-emerald-500 to-teal-600" },
+              {
+                icon: Heart,
+                title: "Compassion",
+                desc: "We approach every client with empathy and understanding.",
+                color: "from-rose-500 to-pink-600",
+              },
+              {
+                icon: Users,
+                title: "Inclusivity",
+                desc: "We welcome clients from all backgrounds and identities.",
+                color: "from-blue-500 to-indigo-600",
+              },
+              {
+                icon: Award,
+                title: "Excellence",
+                desc: "We maintain the highest standards in clinical practice.",
+                color: "from-amber-500 to-orange-600",
+              },
+              {
+                icon: Clock,
+                title: "Commitment",
+                desc: "We're dedicated to your long-term mental wellness.",
+                color: "from-emerald-500 to-teal-600",
+              },
             ].map((value, index) => (
-              <div 
-                key={index} 
+              <div
+                key={index}
                 className="group bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-gray-100"
                 data-testid={`value-card-${index}`}
               >
-                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${value.color} flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
+                <div
+                  className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${value.color} flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}
+                >
                   <value.icon className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="font-display text-xl mb-3">{value.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{value.desc}</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {value.desc}
+                </p>
               </div>
             ))}
           </div>
@@ -126,22 +180,28 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
-                <span className="text-brown font-medium text-sm">Our Story</span>
+                <span className="text-brown font-medium text-sm">
+                  Our Story
+                </span>
               </div>
               <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6">
                 A Journey of <span className="text-brown italic">Healing</span>
               </h2>
               <div className="space-y-6 text-muted-foreground leading-relaxed">
                 <p>
-                  Psychare was founded in 2010 with a simple mission: to make quality mental health care accessible to everyone.
+                  Psychare was founded in 2010 with a simple mission: to make
+                  quality mental health care accessible to everyone.
                 </p>
                 <p>
-                  What started as a small private practice has grown into a comprehensive mental wellness center serving thousands of clients across the globe.
+                  What started as a small private practice has grown into a
+                  comprehensive mental wellness center serving thousands of
+                  clients across the globe.
                 </p>
                 <div className="bg-cream rounded-2xl p-6 border-l-4 border-brown">
                   <Quote className="w-8 h-8 text-brown/30 mb-3" />
                   <p className="font-display text-xl text-foreground italic">
-                    "We've helped over 5,000 individuals and families navigate their mental health journeys."
+                    "We've helped over 5,000 individuals and families navigate
+                    their mental health journeys."
                   </p>
                 </div>
               </div>
@@ -170,14 +230,19 @@ export default function AboutPage() {
             Ready to Start Your Journey?
           </h2>
           <p className="text-white/80 mb-10 max-w-2xl mx-auto text-lg leading-relaxed">
-            Take the first step towards better mental health. Schedule a free consultation to discuss your needs and learn how we can help.
+            Take the first step towards better mental health. Schedule a free
+            consultation to discuss your needs and learn how we can help.
           </p>
           <a
             href="/book"
             className="group bg-white text-brown px-10 py-5 rounded-full font-semibold hover:shadow-2xl hover:-translate-y-1 transition-all inline-flex items-center gap-3"
             data-testid="link-cta-book"
           >
-            Book Free Consultation <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            Book Free Consultation{" "}
+            <ArrowRight
+              size={20}
+              className="group-hover:translate-x-1 transition-transform"
+            />
           </a>
         </div>
       </section>
