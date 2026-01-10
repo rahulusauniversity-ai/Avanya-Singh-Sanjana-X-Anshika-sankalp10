@@ -1,12 +1,52 @@
-import { Calendar, Clock, Check, ChevronDown, ArrowRight, Phone, Mail, Sparkles, User, Heart } from "lucide-react";
+import { Calendar, Clock, Check, ArrowRight, Phone, Mail, Sparkles, User, Heart } from "lucide-react";
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useLocation } from "wouter";
+
+type BookingFormData = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  message: string;
+};
 
 export default function BookPage() {
+  const [, setLocation] = useLocation();
   const [step, setStep] = useState(1);
   const [selectedService, setSelectedService] = useState("");
   const [selectedType, setSelectedType] = useState("");
   const [selectedDate, setSelectedDate] = useState<number | null>(null);
   const [selectedTime, setSelectedTime] = useState<number | null>(null);
+  const [formData, setFormData] = useState<BookingFormData>({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  const createAppointmentMutation = useMutation({
+    mutationFn: async (appointmentData: any) => {
+      const response = await fetch("/api/appointments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(appointmentData),
+      });
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || "Failed to create appointment");
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      setShowSuccess(true);
+      setTimeout(() => {
+        setLocation("/");
+      }, 3000);
+    },
+  });
 
   const services = [
     { name: "Individual Therapy", icon: "🧠" },
@@ -20,12 +60,52 @@ export default function BookPage() {
   ];
 
   const sessionTypes = [
-    { type: "Individual", price: "$250", duration: "50 min", icon: User },
-    { type: "Couple", price: "$350", duration: "75 min", icon: Heart },
-    { type: "Family", price: "$450", duration: "90 min", icon: Heart },
+    { type: "Individual", price: 250, duration: "50 min", icon: User },
+    { type: "Couple", price: 350, duration: "75 min", icon: Heart },
+    { type: "Family", price: 450, duration: "90 min", icon: Heart },
   ];
 
   const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const selectedSession = sessionTypes.find(s => s.type === selectedType);
+    if (!selectedSession) return;
+
+    const appointmentData = {
+      serviceType: selectedService,
+      sessionType: selectedType,
+      sessionPrice: selectedSession.price,
+      appointmentDate: `January ${(selectedDate || 0) + 1}, 2024`,
+      appointmentTime: timeSlots[selectedTime || 0],
+      firstName: formData.firstName,
+      lastName: formData.lastName,
+      email: formData.email,
+      phone: formData.phone,
+      message: formData.message,
+      status: "pending",
+    };
+
+    createAppointmentMutation.mutate(appointmentData);
+  };
+
+  if (showSuccess) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cream via-white to-brown/5">
+        <div className="max-w-md mx-auto px-4 text-center">
+          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center mx-auto mb-6 shadow-xl animate-bounce">
+            <Check className="w-10 h-10 text-white" />
+          </div>
+          <h2 className="font-display text-3xl mb-4">Booking Confirmed!</h2>
+          <p className="text-muted-foreground mb-6">
+            Your appointment has been successfully booked. We'll send you a confirmation email shortly.
+          </p>
+          <p className="text-sm text-muted-foreground">Redirecting to home page...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen">
@@ -106,7 +186,7 @@ export default function BookPage() {
                   >
                     <p className="font-display text-xl mb-2">{session.type}</p>
                     <p className={`text-3xl font-bold mb-1 ${selectedType === session.type ? "text-white" : "text-transparent bg-clip-text bg-gradient-to-r from-brown to-[#17773c]"}`}>
-                      {session.price}
+                      ${session.price}
                     </p>
                     <p className={`text-sm ${selectedType === session.type ? "text-white/70" : "text-muted-foreground"}`}>
                       {session.duration}
@@ -215,15 +295,18 @@ export default function BookPage() {
             <div className="bg-gradient-to-br from-cream to-white rounded-3xl p-8 lg:p-12 shadow-sm border border-gray-100">
               <h2 className="font-display text-2xl md:text-3xl mb-10 text-center">Your <span className="text-brown italic">Information</span></h2>
               
-              <form className="space-y-6 max-w-lg mx-auto mb-10">
+              <form onSubmit={handleSubmit} className="space-y-6 max-w-lg mx-auto mb-10">
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="group">
                     <label className="block text-sm font-medium text-foreground mb-2">First Name*</label>
                     <input
                       type="text"
                       placeholder="John"
+                      value={formData.firstName}
+                      onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                       className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all"
                       data-testid="input-first-name"
+                      required
                     />
                   </div>
                   <div className="group">
@@ -231,8 +314,11 @@ export default function BookPage() {
                     <input
                       type="text"
                       placeholder="Doe"
+                      value={formData.lastName}
+                      onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                       className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all"
                       data-testid="input-last-name"
+                      required
                     />
                   </div>
                 </div>
@@ -241,8 +327,11 @@ export default function BookPage() {
                   <input
                     type="email"
                     placeholder="john@example.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all"
                     data-testid="input-email"
+                    required
                   />
                 </div>
                 <div className="group">
@@ -250,8 +339,11 @@ export default function BookPage() {
                   <input
                     type="tel"
                     placeholder="+1 (555) 000-0000"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all"
                     data-testid="input-phone"
+                    required
                   />
                 </div>
                 <div className="group">
@@ -259,57 +351,67 @@ export default function BookPage() {
                   <textarea
                     rows={4}
                     placeholder="Any additional information you'd like us to know..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm resize-none transition-all"
                     data-testid="textarea-notes"
                   ></textarea>
                 </div>
-              </form>
 
-              <div className="bg-white rounded-2xl p-6 max-w-lg mx-auto mb-10 shadow-sm border border-gray-100">
-                <h3 className="font-display text-lg mb-4 flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-brown" /> Booking Summary
-                </h3>
-                <div className="space-y-3 text-sm">
-                  <div className="flex justify-between py-2 border-b border-gray-100">
-                    <span className="text-muted-foreground">Service:</span>
-                    <span className="font-medium">{selectedService || "Individual Therapy"}</span>
-                  </div>
-                  <div className="flex justify-between py-2 border-b border-gray-100">
-                    <span className="text-muted-foreground">Session Type:</span>
-                    <span className="font-medium">{selectedType || "Individual"}</span>
-                  </div>
-                  <div className="flex justify-between py-2 border-b border-gray-100">
-                    <span className="text-muted-foreground">Date:</span>
-                    <span className="font-medium">January {(selectedDate || 14) + 1}, 2024</span>
-                  </div>
-                  <div className="flex justify-between py-2 border-b border-gray-100">
-                    <span className="text-muted-foreground">Time:</span>
-                    <span className="font-medium">{timeSlots[selectedTime || 0]}</span>
-                  </div>
-                  <div className="flex justify-between pt-4">
-                    <span className="font-semibold text-lg">Total:</span>
-                    <span className="font-display text-2xl text-transparent bg-clip-text bg-gradient-to-r from-brown to-[#17773c]">
-                      {selectedType === "Couple" ? "$350" : selectedType === "Family" ? "$450" : "$250"}
-                    </span>
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                  <h3 className="font-display text-lg mb-4 flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-brown" /> Booking Summary
+                  </h3>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex justify-between py-2 border-b border-gray-100">
+                      <span className="text-muted-foreground">Service:</span>
+                      <span className="font-medium">{selectedService || "Individual Therapy"}</span>
+                    </div>
+                    <div className="flex justify-between py-2 border-b border-gray-100">
+                      <span className="text-muted-foreground">Session Type:</span>
+                      <span className="font-medium">{selectedType || "Individual"}</span>
+                    </div>
+                    <div className="flex justify-between py-2 border-b border-gray-100">
+                      <span className="text-muted-foreground">Date:</span>
+                      <span className="font-medium">January {(selectedDate || 14) + 1}, 2024</span>
+                    </div>
+                    <div className="flex justify-between py-2 border-b border-gray-100">
+                      <span className="text-muted-foreground">Time:</span>
+                      <span className="font-medium">{timeSlots[selectedTime || 0]}</span>
+                    </div>
+                    <div className="flex justify-between pt-4">
+                      <span className="font-semibold text-lg">Total:</span>
+                      <span className="font-display text-2xl text-transparent bg-clip-text bg-gradient-to-r from-brown to-[#17773c]">
+                        ${sessionTypes.find(s => s.type === selectedType)?.price || 250}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="flex justify-between max-w-lg mx-auto">
-                <button
-                  onClick={() => setStep(2)}
-                  className="text-brown font-medium px-8 py-4 rounded-full border-2 border-brown hover:bg-brown hover:text-white transition-all"
-                  data-testid="button-back-2"
-                >
-                  Back
-                </button>
-                <button
-                  className="group bg-gradient-to-r from-brown to-brown-dark text-white px-10 py-5 rounded-full font-semibold hover:shadow-xl hover:shadow-brown/25 hover:-translate-y-1 transition-all inline-flex items-center gap-3"
-                  data-testid="button-confirm-booking"
-                >
-                  Confirm Booking <Check size={20} className="group-hover:scale-110 transition-transform" />
-                </button>
-              </div>
+                <div className="flex justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setStep(2)}
+                    className="text-brown font-medium px-8 py-4 rounded-full border-2 border-brown hover:bg-brown hover:text-white transition-all"
+                    data-testid="button-back-2"
+                  >
+                    Back
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={createAppointmentMutation.isPending}
+                    className="group bg-gradient-to-r from-brown to-brown-dark text-white px-10 py-5 rounded-full font-semibold hover:shadow-xl hover:shadow-brown/25 hover:-translate-y-1 transition-all inline-flex items-center gap-3 disabled:opacity-50"
+                    data-testid="button-confirm-booking"
+                  >
+                    {createAppointmentMutation.isPending ? "Booking..." : "Confirm Booking"} <Check size={20} className="group-hover:scale-110 transition-transform" />
+                  </button>
+                </div>
+                {createAppointmentMutation.isError && (
+                  <p className="text-red-500 text-sm text-center">
+                    {createAppointmentMutation.error.message}
+                  </p>
+                )}
+              </form>
             </div>
           )}
         </div>

@@ -1,6 +1,69 @@
-import { Phone, Mail, MapPin, Clock, Send, MessageCircle, Sparkles } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, MessageCircle } from "lucide-react";
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+
+type ContactFormData = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  subject: string;
+  message: string;
+};
 
 export default function ContactPage() {
+  const [formData, setFormData] = useState<ContactFormData>({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    subject: "General Inquiry",
+    message: "",
+  });
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  const createContactMutation = useMutation({
+    mutationFn: async (contactData: any) => {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(contactData),
+      });
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || "Failed to send message");
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      setShowSuccess(true);
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        subject: "General Inquiry",
+        message: "",
+      });
+      setTimeout(() => setShowSuccess(false), 5000);
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const contactData = {
+      name: `${formData.firstName} ${formData.lastName}`,
+      email: formData.email,
+      phone: formData.phone,
+      subject: formData.subject,
+      message: formData.message,
+      status: "new",
+    };
+
+    createContactMutation.mutate(contactData);
+  };
+
   return (
     <div className="min-h-screen">
       <section className="relative py-24 lg:py-32 overflow-hidden">
@@ -32,15 +95,27 @@ export default function ContactPage() {
               <h2 className="font-display text-3xl md:text-4xl leading-tight mb-8">
                 Get in <span className="text-brown italic">Touch</span>
               </h2>
-              <form className="space-y-6">
+              
+              {showSuccess && (
+                <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl">
+                  <p className="text-green-800 font-medium">
+                    Thank you! We've received your message and will get back to you soon.
+                  </p>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="group">
                     <label className="block text-sm font-medium text-foreground mb-2">First Name*</label>
                     <input
                       type="text"
                       placeholder="John"
+                      value={formData.firstName}
+                      onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                       className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
                       data-testid="input-first-name"
+                      required
                     />
                   </div>
                   <div className="group">
@@ -48,8 +123,11 @@ export default function ContactPage() {
                     <input
                       type="text"
                       placeholder="Doe"
+                      value={formData.lastName}
+                      onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                       className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
                       data-testid="input-last-name"
+                      required
                     />
                   </div>
                 </div>
@@ -58,8 +136,11 @@ export default function ContactPage() {
                   <input
                     type="email"
                     placeholder="john@example.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
                     data-testid="input-email"
+                    required
                   />
                 </div>
                 <div className="group">
@@ -67,15 +148,20 @@ export default function ContactPage() {
                   <input
                     type="tel"
                     placeholder="+1 (555) 000-0000"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
                     data-testid="input-phone"
                   />
                 </div>
                 <div className="group">
-                  <label className="block text-sm font-medium text-foreground mb-2">Subject</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">Subject*</label>
                   <select
+                    value={formData.subject}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm bg-white transition-all group-hover:border-gray-300"
                     data-testid="select-subject"
+                    required
                   >
                     <option>General Inquiry</option>
                     <option>Appointment Request</option>
@@ -89,17 +175,26 @@ export default function ContactPage() {
                   <textarea
                     rows={5}
                     placeholder="How can we help you?"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm resize-none transition-all group-hover:border-gray-300"
                     data-testid="textarea-message"
+                    required
                   ></textarea>
                 </div>
                 <button
                   type="submit"
-                  className="group bg-gradient-to-r from-brown to-brown-dark text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl hover:shadow-brown/25 hover:-translate-y-1 transition-all inline-flex items-center gap-3"
+                  disabled={createContactMutation.isPending}
+                  className="group bg-gradient-to-r from-brown to-brown-dark text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl hover:shadow-brown/25 hover:-translate-y-1 transition-all inline-flex items-center gap-3 disabled:opacity-50"
                   data-testid="button-send-message"
                 >
-                  Send Message <Send size={18} className="group-hover:translate-x-1 transition-transform" />
+                  {createContactMutation.isPending ? "Sending..." : "Send Message"} <Send size={18} className="group-hover:translate-x-1 transition-transform" />
                 </button>
+                {createContactMutation.isError && (
+                  <p className="text-red-500 text-sm">
+                    {createContactMutation.error.message}
+                  </p>
+                )}
               </form>
             </div>
 
