@@ -39,19 +39,19 @@ export default function BlogPage() {
               <BookOpen className="w-4 h-4 text-brown" />
               <span className="text-brown font-medium text-lg">Our Blog</span>
             </div>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-6">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-1">
               Insights & Inspiration for
               <br />
               <span className="text-transparent bg-clip-text bg-[#17773c] italic">Your Mental Wellness</span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
               Expert articles, tips, and resources to support your mental health journey.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-white">
+      <section className="py-4 lg:py-4 bg-white">
         <div className="max-w-6xl mx-auto px-4">
           <div className="group grid lg:grid-cols-2 gap-8 mb-20 p-4 lg:p-8 rounded-3xl bg-gradient-to-br from-cream to-white border border-gray-100 hover:shadow-2xl transition-all duration-500">
             <div className="relative rounded-2xl overflow-hidden">

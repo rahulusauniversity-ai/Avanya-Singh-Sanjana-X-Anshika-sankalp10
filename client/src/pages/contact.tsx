@@ -76,19 +76,19 @@ export default function ContactPage() {
               <MessageCircle className="w-4 h-4 text-brown" />
               <span className="text-brown font-medium text-lg">Contact Us</span>
             </div>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-6">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-1">
               We're Here to
               <br />
               <span className="text-transparent bg-clip-text bg-[#17773c] italic">Help You</span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
               Have questions or ready to start your journey? Reach out to us today.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
+      <section className="py-4 lg:py-4 bg-white relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16">
             <div>

@@ -1,33 +1,113 @@
-import { ArrowRight, Heart, Brain, Users, Sparkles, Zap, Shield, Leaf, Sun } from "lucide-react";
+import {
+  ArrowRight,
+  Heart,
+  Brain,
+  Users,
+  Sparkles,
+  Zap,
+  Shield,
+  Leaf,
+  Sun,
+} from "lucide-react";
 
 import therapyImg from "@assets/image_1767950762197.png";
 
 export default function ServicesPage() {
   const mentalHealthConditions = [
-    { name: "Depression", desc: "Comprehensive treatment for mood disorders and depressive episodes.", icon: Heart },
-    { name: "Anxiety & Overthinking", desc: "Techniques to manage worry, panic, and anxious thoughts.", icon: Brain },
-    { name: "Emotional Outbursts", desc: "Learn to regulate emotions and respond calmly to triggers.", icon: Zap },
-    { name: "Stress Management", desc: "Build resilience and healthy coping mechanisms for daily stress.", icon: Shield },
-    { name: "Trauma & Past Experiences", desc: "Process and heal from traumatic events with specialized care.", icon: Leaf },
-    { name: "Relationship Issues", desc: "Navigate challenges in romantic, family, and social relationships.", icon: Users },
-    { name: "Postpartum Depression", desc: "Support for new parents experiencing mental health challenges.", icon: Sun },
-    { name: "Self-harm Recovery", desc: "Safe, compassionate care for those struggling with self-harm.", icon: Heart },
+    {
+      name: "Depression",
+      desc: "Comprehensive treatment for mood disorders and depressive episodes.",
+      icon: Heart,
+    },
+    {
+      name: "Anxiety & Overthinking",
+      desc: "Techniques to manage worry, panic, and anxious thoughts.",
+      icon: Brain,
+    },
+    {
+      name: "Emotional Outbursts",
+      desc: "Learn to regulate emotions and respond calmly to triggers.",
+      icon: Zap,
+    },
+    {
+      name: "Stress Management",
+      desc: "Build resilience and healthy coping mechanisms for daily stress.",
+      icon: Shield,
+    },
+    {
+      name: "Trauma & Past Experiences",
+      desc: "Process and heal from traumatic events with specialized care.",
+      icon: Leaf,
+    },
+    {
+      name: "Relationship Issues",
+      desc: "Navigate challenges in romantic, family, and social relationships.",
+      icon: Users,
+    },
+    {
+      name: "Postpartum Depression",
+      desc: "Support for new parents experiencing mental health challenges.",
+      icon: Sun,
+    },
+    {
+      name: "Self-harm Recovery",
+      desc: "Safe, compassionate care for those struggling with self-harm.",
+      icon: Heart,
+    },
   ];
 
   const counsellingServices = [
-    { name: "Psychological Counselling", desc: "Professional guidance for mental and emotional well-being." },
-    { name: "Individual Therapy", desc: "One-on-one sessions tailored to your unique needs and goals." },
-    { name: "Emotional Support Therapy", desc: "A safe space to express and process difficult emotions." },
-    { name: "Hypnotherapy", desc: "Therapeutic hypnosis for habit change and trauma resolution." },
-    { name: "Youth & Adult Counselling", desc: "Age-appropriate therapy for teens, young adults, and adults." },
-    { name: "LGBTQ+ Affirmative Therapy", desc: "Inclusive, affirming care for the LGBTQ+ community." },
+    {
+      name: "Psychological Counselling",
+      desc: "Professional guidance for mental and emotional well-being.",
+    },
+    {
+      name: "Individual Therapy",
+      desc: "One-on-one sessions tailored to your unique needs and goals.",
+    },
+    {
+      name: "Emotional Support Therapy",
+      desc: "A safe space to express and process difficult emotions.",
+    },
+    {
+      name: "Hypnotherapy",
+      desc: "Therapeutic hypnosis for habit change and trauma resolution.",
+    },
+    {
+      name: "Youth & Adult Counselling",
+      desc: "Age-appropriate therapy for teens, young adults, and adults.",
+    },
+    {
+      name: "LGBTQ+ Affirmative Therapy",
+      desc: "Inclusive, affirming care for the LGBTQ+ community.",
+    },
   ];
 
   const therapyApproaches = [
-    { icon: Brain, title: "Cognitive Behavioral Therapy", desc: "Change negative thought patterns through structured techniques.", color: "from-violet-500 to-purple-600" },
-    { icon: Heart, title: "Mindfulness-Based Therapy", desc: "Cultivate present-moment awareness to reduce stress.", color: "from-rose-500 to-pink-600" },
-    { icon: Users, title: "Family Systems Therapy", desc: "Address family dynamics and improve communication.", color: "from-blue-500 to-cyan-600" },
-    { icon: Sparkles, title: "EMDR Therapy", desc: "Process trauma using eye movement desensitization.", color: "from-amber-500 to-orange-600" },
+    {
+      icon: Brain,
+      title: "Cognitive Behavioral Therapy",
+      desc: "Change negative thought patterns through structured techniques.",
+      color: "from-violet-500 to-purple-600",
+    },
+    {
+      icon: Heart,
+      title: "Mindfulness-Based Therapy",
+      desc: "Cultivate present-moment awareness to reduce stress.",
+      color: "from-rose-500 to-pink-600",
+    },
+    {
+      icon: Users,
+      title: "Family Systems Therapy",
+      desc: "Address family dynamics and improve communication.",
+      color: "from-blue-500 to-cyan-600",
+    },
+    {
+      icon: Sparkles,
+      title: "EMDR Therapy",
+      desc: "Process trauma using eye movement desensitization.",
+      color: "from-amber-500 to-orange-600",
+    },
   ];
 
   return (
@@ -38,30 +118,39 @@ export default function ServicesPage() {
         <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-1">
               <Sparkles className="w-4 h-10 text-brown" />
-              <span className="text-brown font-medium text-lg">Our Services</span>
+              <span className="text-brown font-medium text-lg">
+                Our Services
+              </span>
             </div>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-6">
               Comprehensive Mental
               <br />
-              <span className="text-transparent bg-clip-text bg-[#17773c] italic">Health Care</span>
+              <span className="text-transparent bg-clip-text bg-[#17773c] italic">
+                Health Care
+              </span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
-              We offer a wide range of evidence-based therapeutic services to support your mental health journey.
+            <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
+              We offer a wide range of evidence-based therapeutic services to
+              support your mental health journey.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
+      <section className="py-4 lg:py-4 bg-white relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-4">
-              Mental Health <span className="text-transparent bg-clip-text bg-gradient-to-r from-brown to-[#17773c]">Conditions We Treat</span>
+              Mental Health{" "}
+              <span className="text-transparent bg-clip-text bg-[#17773c]">
+                Conditions We Treat
+              </span>
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-              Our experienced therapists are trained to help with a wide range of mental health challenges.
+            <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
+              Our experienced therapists are trained to help with a wide range
+              of mental health challenges.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -76,8 +165,12 @@ export default function ServicesPage() {
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-brown to-brown-dark flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg">
                     <condition.icon className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="font-display text-lg mb-2 group-hover:text-brown transition-colors">{condition.name}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{condition.desc}</p>
+                  <h3 className="font-display text-lg mb-2 group-hover:text-brown transition-colors">
+                    {condition.name}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {condition.desc}
+                  </p>
                 </div>
               </div>
             ))}
@@ -90,10 +183,14 @@ export default function ServicesPage() {
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-4">
-              Counselling & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#17773c] to-brown">Therapy Services</span>
+              Counselling &{" "}
+              <span className="text-transparent bg-clip-text bg-[#17773c] to-brown">
+                Therapy Services
+              </span>
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-              Our therapeutic services are designed to meet you where you are in your mental health journey.
+            <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
+              Our therapeutic services are designed to meet you where you are in
+              your mental health journey.
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -108,8 +205,12 @@ export default function ServicesPage() {
                     <Users className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-display text-xl mb-2 group-hover:text-[#17773c] transition-colors">{service.name}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{service.desc}</p>
+                    <h3 className="font-display text-xl mb-2 group-hover:text-[#17773c] transition-colors">
+                      {service.name}
+                    </h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {service.desc}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -123,27 +224,37 @@ export default function ServicesPage() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
-                <span className="text-brown font-medium text-sm">Our Approach</span>
+                <span className="text-brown font-medium text-sm">
+                  Our Approach
+                </span>
               </div>
               <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6">
-                Evidence-Based <span className="text-brown italic">Methods</span>
+                Evidence-Based{" "}
+                <span className="text-brown italic">Methods</span>
               </h2>
               <p className="text-muted-foreground mb-10 text-lg leading-relaxed">
-                We use scientifically-proven therapeutic approaches tailored to your specific needs and goals.
+                We use scientifically-proven therapeutic approaches tailored to
+                your specific needs and goals.
               </p>
               <div className="space-y-4">
                 {therapyApproaches.map((approach, index) => (
-                  <div 
-                    key={index} 
+                  <div
+                    key={index}
                     className="group flex items-start gap-5 p-4 rounded-2xl hover:bg-cream transition-colors cursor-pointer"
                     data-testid={`approach-${index}`}
                   >
-                    <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${approach.color} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                    <div
+                      className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${approach.color} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                    >
                       <approach.icon className="w-7 h-7 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-display text-lg mb-1">{approach.title}</h3>
-                      <p className="text-muted-foreground text-sm">{approach.desc}</p>
+                      <h3 className="font-display text-lg mb-1">
+                        {approach.title}
+                      </h3>
+                      <p className="text-muted-foreground text-sm">
+                        {approach.desc}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -172,14 +283,19 @@ export default function ServicesPage() {
             Not Sure Which Service Is Right?
           </h2>
           <p className="text-white/80 mb-10 max-w-2xl mx-auto text-lg leading-relaxed">
-            Schedule a free 30-minute consultation and our team will help you find the best approach for your needs.
+            Schedule a free 30-minute consultation and our team will help you
+            find the best approach for your needs.
           </p>
           <a
             href="/book"
             className="group bg-white text-[#17773c] px-10 py-5 rounded-full font-semibold hover:shadow-2xl hover:-translate-y-1 transition-all inline-flex items-center gap-3"
             data-testid="link-cta-consultation"
           >
-            Book Free Consultation <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            Book Free Consultation{" "}
+            <ArrowRight
+              size={20}
+              className="group-hover:translate-x-1 transition-transform"
+            />
           </a>
         </div>
       </section>

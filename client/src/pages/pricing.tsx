@@ -74,7 +74,7 @@ export default function PricingPage() {
               <Sparkles className="w-4 h-4 text-brown" />
               <span className="text-brown font-medium text-lg">Pricing Plans</span>
             </div>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-6">
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-1">
               Simple Prices, Flexible
               <br />
               <span className="text-transparent bg-clip-text bg-[#17773c] italic">Options</span>
@@ -86,7 +86,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
+      <section className="py-4 lg:py-4 bg-white relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-8 lg:gap-6">
             {plans.map((plan, index) => (
