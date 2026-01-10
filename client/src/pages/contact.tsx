@@ -51,7 +51,7 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     const contactData = {
       name: `${formData.firstName} ${formData.lastName}`,
       email: formData.email,
@@ -79,10 +79,13 @@ export default function ContactPage() {
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-1">
               We're Here to
               <br />
-              <span className="text-transparent bg-clip-text bg-[#17773c] italic">Help You</span>
+              <span className="text-transparent bg-clip-text bg-[#17773c] italic">
+                Help You
+              </span>
             </h1>
             <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
-              Have questions or ready to start your journey? Reach out to us today.
+              Have questions or ready to start your journey? Reach out to us
+              today.
             </p>
           </div>
         </div>
@@ -95,11 +98,12 @@ export default function ContactPage() {
               <h2 className="font-display text-3xl md:text-4xl leading-tight mb-8">
                 Get in <span className="text-brown italic">Touch</span>
               </h2>
-              
+
               {showSuccess && (
                 <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl">
                   <p className="text-green-800 font-medium">
-                    Thank you! We've received your message and will get back to you soon.
+                    Thank you! We've received your message and will get back to
+                    you soon.
                   </p>
                 </div>
               )}
@@ -107,24 +111,32 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="group">
-                    <label className="block text-sm font-medium text-foreground mb-2">First Name*</label>
+                    <label className="block text-sm font-medium text-foreground mb-2">
+                      First Name*
+                    </label>
                     <input
                       type="text"
                       placeholder="John"
                       value={formData.firstName}
-                      onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, firstName: e.target.value })
+                      }
                       className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
                       data-testid="input-first-name"
                       required
                     />
                   </div>
                   <div className="group">
-                    <label className="block text-sm font-medium text-foreground mb-2">Last Name*</label>
+                    <label className="block text-sm font-medium text-foreground mb-2">
+                      Last Name*
+                    </label>
                     <input
                       type="text"
                       placeholder="Doe"
                       value={formData.lastName}
-                      onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({ ...formData, lastName: e.target.value })
+                      }
                       className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
                       data-testid="input-last-name"
                       required
@@ -132,33 +144,45 @@ export default function ContactPage() {
                   </div>
                 </div>
                 <div className="group">
-                  <label className="block text-sm font-medium text-foreground mb-2">Email Address*</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">
+                    Email Address*
+                  </label>
                   <input
                     type="email"
                     placeholder="john@example.com"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
                     className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
                     data-testid="input-email"
                     required
                   />
                 </div>
                 <div className="group">
-                  <label className="block text-sm font-medium text-foreground mb-2">Phone Number</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">
+                    Phone Number
+                  </label>
                   <input
                     type="tel"
                     placeholder="+1 (555) 000-0000"
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, phone: e.target.value })
+                    }
                     className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
                     data-testid="input-phone"
                   />
                 </div>
                 <div className="group">
-                  <label className="block text-sm font-medium text-foreground mb-2">Subject*</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">
+                    Subject*
+                  </label>
                   <select
                     value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, subject: e.target.value })
+                    }
                     className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm bg-white transition-all group-hover:border-gray-300"
                     data-testid="select-subject"
                     required
@@ -171,12 +195,16 @@ export default function ContactPage() {
                   </select>
                 </div>
                 <div className="group">
-                  <label className="block text-sm font-medium text-foreground mb-2">Message*</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">
+                    Message*
+                  </label>
                   <textarea
                     rows={5}
                     placeholder="How can we help you?"
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
                     className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm resize-none transition-all group-hover:border-gray-300"
                     data-testid="textarea-message"
                     required
@@ -188,7 +216,13 @@ export default function ContactPage() {
                   className="group bg-gradient-to-r from-brown to-brown-dark text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl hover:shadow-brown/25 hover:-translate-y-1 transition-all inline-flex items-center gap-3 disabled:opacity-50"
                   data-testid="button-send-message"
                 >
-                  {createContactMutation.isPending ? "Sending..." : "Send Message"} <Send size={18} className="group-hover:translate-x-1 transition-transform" />
+                  {createContactMutation.isPending
+                    ? "Sending..."
+                    : "Send Message"}{" "}
+                  <Send
+                    size={18}
+                    className="group-hover:translate-x-1 transition-transform"
+                  />
                 </button>
                 {createContactMutation.isError && (
                   <p className="text-red-500 text-sm">
@@ -204,19 +238,52 @@ export default function ContactPage() {
               </h2>
               <div className="space-y-6 mb-12">
                 {[
-                  { icon: Phone, title: "Phone", lines: ["+1 921-124-9220", "+1 921-124-9221"], color: "from-rose-500 to-pink-600" },
-                  { icon: Mail, title: "Email", lines: ["hi@psychare.com", "support@psychare.com"], color: "from-blue-500 to-indigo-600" },
-                  { icon: MapPin, title: "Location", lines: ["1870 Alpaca Way Irvine,", "New York, 92614. US"], color: "from-emerald-500 to-teal-600" },
-                  { icon: Clock, title: "Office Hours", lines: ["Mon – Fri: 9 am to 6 pm", "Saturday: 10 am to 5 pm", "Sunday: Closed"], color: "from-amber-500 to-orange-600" },
+                  {
+                    icon: Phone,
+                    title: "Phone",
+                    lines: ["+1 921-124-9220", "+1 921-124-9221"],
+                    color: "from-emerald-500 to-teal-600",
+                  },
+                  {
+                    icon: Mail,
+                    title: "Email",
+                    lines: ["hi@psychare.com", "support@psychare.com"],
+                    color: "from-emerald-500 to-teal-600",
+                  },
+                  {
+                    icon: MapPin,
+                    title: "Location",
+                    lines: ["1870 Alpaca Way Irvine,", "New York, 92614. US"],
+                    color: "from-emerald-500 to-teal-600",
+                  },
+                  {
+                    icon: Clock,
+                    title: "Office Hours",
+                    lines: [
+                      "Mon – Fri: 9 am to 6 pm",
+                      "Saturday: 10 am to 5 pm",
+                      "Sunday: Closed",
+                    ],
+                    color: "from-emerald-500 to-teal-600",
+                  },
                 ].map((item, index) => (
-                  <div key={index} className="group flex items-start gap-5 p-4 rounded-2xl hover:bg-cream transition-colors cursor-pointer">
-                    <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                  <div
+                    key={index}
+                    className="group flex items-start gap-5 p-4 rounded-2xl hover:bg-cream transition-colors cursor-pointer"
+                  >
+                    <div
+                      className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                    >
                       <item.icon className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-display text-lg mb-1">{item.title}</h3>
+                      <h3 className="font-display text-lg mb-1">
+                        {item.title}
+                      </h3>
                       {item.lines.map((line, i) => (
-                        <p key={i} className="text-muted-foreground text-sm">{line}</p>
+                        <p key={i} className="text-muted-foreground text-sm">
+                          {line}
+                        </p>
                       ))}
                     </div>
                   </div>
@@ -229,11 +296,17 @@ export default function ContactPage() {
                     <MessageCircle className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-display text-lg mb-2 text-red-900">Need Immediate Help?</h3>
+                    <h3 className="font-display text-lg mb-2 text-red-900">
+                      Need Immediate Help?
+                    </h3>
                     <p className="text-red-800/70 text-sm mb-4">
-                      If you're experiencing a mental health crisis, please contact emergency services or a crisis hotline immediately.
+                      If you're experiencing a mental health crisis, please
+                      contact emergency services or a crisis hotline
+                      immediately.
                     </p>
-                    <p className="font-bold text-red-700 text-lg">Crisis Hotline: 988</p>
+                    <p className="font-bold text-red-700 text-lg">
+                      Crisis Hotline: 988
+                    </p>
                   </div>
                 </div>
               </div>
@@ -259,8 +332,12 @@ export default function ContactPage() {
                 <div className="w-20 h-20 rounded-full bg-gradient-to-br from-brown to-brown-dark flex items-center justify-center mx-auto mb-6 shadow-xl">
                   <MapPin className="w-10 h-10 text-white" />
                 </div>
-                <p className="text-foreground font-display text-xl mb-2">Interactive Map</p>
-                <p className="text-muted-foreground">1870 Alpaca Way Irvine, New York, 92614</p>
+                <p className="text-foreground font-display text-xl mb-2">
+                  Interactive Map
+                </p>
+                <p className="text-muted-foreground">
+                  1870 Alpaca Way Irvine, New York, 92614
+                </p>
               </div>
             </div>
           </div>

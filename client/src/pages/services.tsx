@@ -273,7 +273,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-gradient-to-br from-[#17773c] via-[#17773c] to-[#0d5a2a] relative overflow-hidden">
+      <section className="py-14 lg:py-6 bg-gradient-to-br from-[#17773c] via-[#17773c] to-[#0d5a2a] relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-20 w-40 h-40 border border-white rounded-full"></div>
           <div className="absolute bottom-20 right-20 w-60 h-60 border border-white rounded-full"></div>

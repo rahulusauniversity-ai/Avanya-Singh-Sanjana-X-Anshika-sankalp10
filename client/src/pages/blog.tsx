@@ -85,7 +85,7 @@ export default function BlogPage() {
                 className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
                   index === 0
                     ? "bg-gradient-to-r from-brown to-brown-dark text-white shadow-lg shadow-brown/25"
-                    : "bg-cream text-foreground hover:bg-brown hover:text-white hover:shadow-lg"
+                    : "bg-cream text-foreground hover:bg-brown hover:text-bg-brown hover:shadow-lg"
                 }`}
                 data-testid={`category-${index}`}
               >
@@ -126,7 +126,7 @@ export default function BlogPage() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-gradient-to-br from-cream via-white to-cream relative overflow-hidden">
+      {/* <section className="py-20 lg:py-28 bg-gradient-to-br from-cream via-white to-cream relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-brown/20 to-transparent"></div>
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6">
@@ -151,7 +151,7 @@ export default function BlogPage() {
             </button>
           </form>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 }
