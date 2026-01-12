@@ -1,6 +1,5 @@
 import { Phone, Mail, MapPin, Clock, Send, MessageCircle } from "lucide-react";
 import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
 
 type ContactFormData = {
   firstName: string;
@@ -20,48 +19,24 @@ export default function ContactPage() {
     subject: "General Inquiry",
     message: "",
   });
-  const [showSuccess, setShowSuccess] = useState(false);
-
-  const createContactMutation = useMutation({
-    mutationFn: async (contactData: any) => {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(contactData),
-      });
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error || "Failed to send message");
-      }
-      return response.json();
-    },
-    onSuccess: () => {
-      setShowSuccess(true);
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-        subject: "General Inquiry",
-        message: "",
-      });
-      setTimeout(() => setShowSuccess(false), 5000);
-    },
-  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const contactData = {
-      name: `${formData.firstName} ${formData.lastName}`,
-      email: formData.email,
-      phone: formData.phone,
-      subject: formData.subject,
-      message: formData.message,
-      status: "new",
-    };
+    const message = `Hi! I would like to get in touch.
 
-    createContactMutation.mutate(contactData);
+*Contact Details:*
+- Name: ${formData.firstName} ${formData.lastName}
+- Email: ${formData.email || 'Not provided'}
+- Phone: ${formData.phone || 'Not provided'}
+- Subject: ${formData.subject}
+- Message: ${formData.message || 'No message provided'}
+
+Looking forward to hearing from you. Thank you!`;
+
+    const phoneNumber = "917024552084";
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
   };
 
   return (
@@ -98,15 +73,6 @@ export default function ContactPage() {
               <h2 className="font-display text-2xl sm:text-3xl md:text-4xl leading-tight mb-6 sm:mb-8">
                 Get in <span className="text-[#17773c] italic">Touch</span>
               </h2>
-
-              {showSuccess && (
-                <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl">
-                  <p className="text-green-800 font-medium">
-                    Thank you! We've received your message and will get back to
-                    you soon.
-                  </p>
-                </div>
-              )}
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-6">
@@ -212,23 +178,15 @@ export default function ContactPage() {
                 </div>
                 <button
                   type="submit"
-                  disabled={createContactMutation.isPending}
-                  className="group bg-[#17773c] to-[#17773c]-dark text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl hover:shadow-[#17773c]/25 hover:-translate-y-1 transition-all inline-flex items-center gap-3 disabled:opacity-50"
+                  className="group bg-[#17773c] to-[#17773c]-dark text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl hover:shadow-[#17773c]/25 hover:-translate-y-1 transition-all inline-flex items-center gap-3"
                   data-testid="button-send-message"
                 >
-                  {createContactMutation.isPending
-                    ? "Sending..."
-                    : "Send Message"}{" "}
+                  Send Message{" "}
                   <Send
                     size={18}
                     className="group-hover:translate-x-1 transition-transform"
                   />
                 </button>
-                {createContactMutation.isError && (
-                  <p className="text-red-500 text-sm">
-                    {createContactMutation.error.message}
-                  </p>
-                )}
               </form>
             </div>
 
