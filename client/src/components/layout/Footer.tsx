@@ -78,24 +78,26 @@ export default function Footer() {
             <h4 className="font-display text-lg mb-6">Contact Info</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <Phone size={18} className="text-white mt-0.5" />
+                <Phone size={18} className="text-white mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-white/80 text-sm">+91 70245 52084</p>
+                  <p className="text-white/80 text-sm">070245 52084</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Mail size={18} className="text-white mt-0.5" />
+                <Mail size={18} className="text-white mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-white/80 text-sm">info@psychare.com</p>
+                  <p className="text-white/80 text-sm">info@avanyasingh.com</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin size={18} className="text-white mt-0.5" />
+                <MapPin size={18} className="text-white mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-white/80 text-sm">
-                    Bajaj Mansion Building, Ring Road,
+                    Bajaj Mansion Building, Paraspar Nagar,
                     <br />
-                    Indore, Madhya Pradesh – 452009
+                    Ring Rd, Pre Conco Nagar, Sudama Nagar,
+                    <br />
+                    Indore, Madhya Pradesh 452009
                   </p>
                 </div>
               </li>

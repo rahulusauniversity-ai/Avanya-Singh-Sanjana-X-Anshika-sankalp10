@@ -432,7 +432,7 @@ export default function BookPage() {
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#17773c] to-[#0d5a2a] flex items-center justify-center">
                 <Mail className="w-5 h-5 text-white" />
               </div>
-              <span className="font-medium">hi@psychare.com</span>
+              <span className="font-medium">info@avanyasingh.com</span>
             </div>
           </div>
         </div>

@@ -26,10 +26,10 @@ export default function Header() {
               data-testid="link-phone"
             >
               <Phone size={14} />
-              <span>+91 70245 52084</span>
+              <span>070245 52084</span>
             </a>
             <a
-              href="mailto:info@psychare.com"
+              href="mailto:info@avanyasingh.com"
               className="hidden sm:flex items-center gap-2 hover:text-white/80 transition-colors"
               data-testid="link-email"
             >

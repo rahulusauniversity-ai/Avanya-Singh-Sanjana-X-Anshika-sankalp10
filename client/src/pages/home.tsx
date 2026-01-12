@@ -45,15 +45,15 @@ function Header() {
               data-testid="link-phone"
             >
               <Phone size={14} />
-              <span>+91 70245 52084</span>
+              <span>070245 52084</span>
             </a>
             <a
-              href="mailto:info@psychare.com"
+              href="mailto:info@avanyasingh.com"
               className="hidden sm:flex items-center gap-2 hover:text-white transition-colors"
               data-testid="link-email"
             >
               <Mail size={14} />
-              <span>info@psychare.com</span>
+              <span>info@avanyasingh.com</span>
             </a>
           </div>
           <div className="flex items-center gap-4">
@@ -221,10 +221,10 @@ function Hero() {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700"
         style={{ backgroundImage: `url(${heroBgImg})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-[#17773c]/90 via-[#17773c]/70 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/70 to-black/40"></div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 py-32 lg:py-40 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 lg:py-40 w-full">
         <motion.div 
           className="max-w-2xl"
           initial={{ opacity: 0, y: 30 }}
@@ -237,9 +237,9 @@ function Hero() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <div className="w-3 h-3 rounded-full bg-white animate-pulse"></div>
-            <div className="w-16 h-[2px] bg-white/60"></div>
-            <p className="text-white font-semibold tracking-wide uppercase text-sm">
+            <div className="w-3 h-3 rounded-full bg-[#17773c] animate-pulse"></div>
+            <div className="w-16 h-[2px] bg-[#17773c]"></div>
+            <p className="text-[#17773c] font-semibold tracking-wide uppercase text-sm">
               Best Psychologist in Indore
             </p>
           </motion.div>
@@ -251,12 +251,12 @@ function Hero() {
           >
             Transform Your
             <br />
-            <span className="italic text-white/95">Mindset & Achieve</span>
+            <span className="italic text-[#17773c]">Mindset & Achieve</span>
             <br />
             Your Goals.
           </motion.h1>
           <motion.p 
-            className="text-white/90 text-lg md:text-xl mb-10 max-w-lg leading-relaxed drop-shadow"
+            className="text-white/90 text-lg md:text-xl mb-10 max-w-lg leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -265,13 +265,13 @@ function Hero() {
             build resilience, and live your best life.
           </motion.p>
           <motion.div 
-            className="flex flex-wrap gap-4"
+            className="flex flex-col sm:flex-row flex-wrap gap-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
           >
             <motion.button
-              className="bg-white text-[#17773c] px-8 py-4 rounded-full font-semibold hover:bg-white/90 transition-all hover:shadow-xl hover:-translate-y-1 uppercase tracking-wide text-sm"
+              className="bg-[#17773c] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#125e30] transition-all hover:shadow-xl hover:-translate-y-1 uppercase tracking-wide text-sm"
               data-testid="button-book-session-hero"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -380,25 +380,25 @@ function Stats() {
   ];
 
   return (
-    <section className="bg-[#17773c] py-12 lg:py-16 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 relative z-10">
+    <section className="bg-gray-50 py-12 lg:py-16 relative overflow-hidden border-b border-gray-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0">
           {stats.map((stat, index) => (
             <motion.div
               key={index}
-              className={`flex items-center gap-4 lg:gap-6 py-4 lg:py-0 ${index < stats.length - 1 ? "lg:border-r lg:border-white/20" : ""} ${index < 2 ? "border-b lg:border-b-0 border-white/20" : ""} lg:px-8 first:lg:pl-0 last:lg:pr-0`}
+              className={`flex items-center gap-4 lg:gap-6 py-4 lg:py-0 ${index < stats.length - 1 ? "lg:border-r lg:border-gray-200" : ""} ${index < 2 ? "border-b lg:border-b-0 border-gray-200" : ""} lg:px-8 first:lg:pl-0 last:lg:pr-0`}
               data-testid={`stat-${index}`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <div className="text-white flex-shrink-0">{stat.icon}</div>
+              <div className="text-[#17773c] flex-shrink-0">{stat.icon}</div>
               <div className="relative">
-                <p className="font-display text-3xl lg:text-4xl xl:text-5xl text-white">
+                <p className="font-display text-3xl lg:text-4xl xl:text-5xl text-[#17773c]">
                   {stat.number}
                 </p>
-                <p className="text-white/80 uppercase tracking-wider text-xs lg:text-sm">
+                <p className="text-gray-600 uppercase tracking-wider text-xs lg:text-sm">
                   {stat.label}
                 </p>
               </div>
@@ -1213,11 +1213,11 @@ function BookingSection() {
                 <h4 className="font-display text-xl mb-3">Let's Talk</h4>
                 <p className="text-muted-foreground text-sm mb-1">
                   <span className="font-medium text-foreground">Phone:</span>
-                  +91 70245 52084
+                  070245 52084
                 </p>
                 <p className="text-muted-foreground text-sm mb-4">
                   <span className="font-medium text-foreground">Email:</span>{" "}
-                  hi@psychare.com
+                  info@avanyasingh.com
                 </p>
                 <a
                   href="#"
@@ -1489,11 +1489,11 @@ function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={20} className="text-white flex-shrink-0" />
-                <span className="text-white/60">+91 70245 52084</span>
+                <span className="text-white/60">070245 52084</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={20} className="text-white flex-shrink-0" />
-                <span className="text-white/60">info@psychare.com</span>
+                <span className="text-white/60">info@avanyasingh.com</span>
               </li>
               <li className="flex items-center gap-3">
                 <Clock size={20} className="text-white flex-shrink-0" />

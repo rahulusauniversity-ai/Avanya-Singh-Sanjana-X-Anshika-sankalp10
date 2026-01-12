@@ -247,7 +247,7 @@ export default function ContactPage() {
                   {
                     icon: Mail,
                     title: "Email",
-                    lines: ["hi@psychare.com", "support@psychare.com"],
+                    lines: ["info@avanyasingh.com", "info@avanyasingh.com"],
                     color: "from-emerald-500 to-teal-600",
                   },
                   {

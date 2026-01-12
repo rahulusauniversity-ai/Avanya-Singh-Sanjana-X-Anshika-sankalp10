@@ -1,6 +1,17 @@
 import { useParams } from "wouter";
-import { ArrowRight, Check, Heart, Users, User, ArrowLeft, Phone, Mail } from "lucide-react";
+import { ArrowRight, Check, Heart, Users, User, ArrowLeft, Phone, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
+
+const WHATSAPP_NUMBER = "917024552084";
+
+const whatsappMessages: Record<string, string> = {
+  depression: "Hi! I'm interested in Depression Therapy services. Could you please provide more information about your approach and availability?",
+  anxiety: "Hi! I'm struggling with anxiety and would like to learn more about your Anxiety Treatment services. Can we schedule a consultation?",
+  trauma: "Hi! I'm looking for help with trauma and PTSD. Could you tell me more about your trauma therapy approach?",
+  relationship: "Hi! I'm interested in Relationship Counseling. Could you share details about couples/relationship therapy sessions?",
+  individual: "Hi! I'd like to book an Individual Therapy session. Please share your availability and session details.",
+  family: "Hi! I'm interested in Family Therapy services. Could you provide information about family counseling sessions?",
+};
 
 const serviceData: Record<string, {
   name: string;
@@ -298,18 +309,28 @@ export default function ServiceDetailPage() {
             <p className="text-white/80 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
               Take the first step toward better mental health. Book a session today and let us help you achieve your goals.
             </p>
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-4">
               <motion.a
                 href="/book"
-                className="bg-white text-[#17773c] px-8 py-4 rounded-full font-semibold hover:bg-white/90 transition-all hover:shadow-xl inline-flex items-center gap-2"
+                className="bg-white text-[#17773c] px-8 py-4 rounded-full font-semibold hover:bg-white/90 transition-all hover:shadow-xl inline-flex items-center justify-center gap-2"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
                 Book a Session <ArrowRight size={18} />
               </motion.a>
               <motion.a
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(id ? whatsappMessages[id] || whatsappMessages.individual : whatsappMessages.individual)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#25D366] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#20bd5a] transition-all hover:shadow-xl inline-flex items-center justify-center gap-2"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <MessageCircle size={18} /> WhatsApp Us
+              </motion.a>
+              <motion.a
                 href="tel:+917024552084"
-                className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-[#17773c] transition-all inline-flex items-center gap-2"
+                className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-[#17773c] transition-all inline-flex items-center justify-center gap-2"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
