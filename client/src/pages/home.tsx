@@ -125,11 +125,11 @@ function Header() {
               Services
             </a>
             <a
-              href="/pricing"
+              href="/packages"
               className="text-foreground hover:text-[#17773c] transition-colors font-medium"
               data-testid="link-pricing"
             >
-              Pricing
+              Packages
             </a>
             <a
               href="/blog"
@@ -186,10 +186,10 @@ function Header() {
                 Services
               </a>
               <a
-                href="/pricing"
+                href="/packages"
                 className="text-foreground hover:text-[#17773c] transition-colors font-medium py-2"
               >
-                Pricing
+                Packages
               </a>
               <a
                 href="/blog"
@@ -1144,9 +1144,9 @@ function BookingSection() {
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] bg-white text-sm appearance-none cursor-pointer pr-10"
                     data-testid="select-booking-type"
                   >
-                    <option>Individual - $250</option>
-                    <option>Couple - $350</option>
-                    <option>Family - $450</option>
+                    <option>Individual Session</option>
+                    <option>Couple Session</option>
+                    <option>Family Session</option>
                   </select>
                   <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
                 </div>
@@ -1436,7 +1436,7 @@ function Footer() {
                 "Home",
                 "About Us",
                 "Services",
-                "Pricing",
+                "Packages",
                 "Blog",
                 "Contact",
               ].map((link) => (

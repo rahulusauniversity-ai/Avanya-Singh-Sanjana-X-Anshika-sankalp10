@@ -36,7 +36,7 @@ export default function Footer() {
               {[
                 { name: "About Us", href: "/about" },
                 { name: "Our Services", href: "/services" },
-                { name: "Pricing Plans", href: "/pricing" },
+                { name: "Packages", href: "/packages" },
                 { name: "Blog", href: "/blog" },
                 { name: "Contact Us", href: "/contact" },
               ].map((link) => (

@@ -60,9 +60,9 @@ export default function BookPage() {
   ];
 
   const sessionTypes = [
-    { type: "Individual", price: 250, duration: "50 min", icon: User },
-    { type: "Couple", price: 350, duration: "75 min", icon: Heart },
-    { type: "Family", price: 450, duration: "90 min", icon: Heart },
+    { type: "Individual", duration: "50 min", icon: User },
+    { type: "Couple", duration: "75 min", icon: Heart },
+    { type: "Family", duration: "90 min", icon: Heart },
   ];
 
   const timeSlots = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
@@ -76,7 +76,6 @@ export default function BookPage() {
     const appointmentData = {
       serviceType: selectedService,
       sessionType: selectedType,
-      sessionPrice: selectedSession.price,
       appointmentDate: `January ${(selectedDate || 0) + 1}, 2024`,
       appointmentTime: timeSlots[selectedTime || 0],
       firstName: formData.firstName,
@@ -185,9 +184,6 @@ export default function BookPage() {
                     data-testid={`session-type-${index}`}
                   >
                     <p className="font-display text-xl mb-2">{session.type}</p>
-                    <p className={`text-3xl font-bold mb-1 ${selectedType === session.type ? "text-white" : "text-transparent bg-clip-text bg-gradient-to-r from-[#17773c] to-[#17773c]"}`}>
-                      ${session.price}
-                    </p>
                     <p className={`text-sm ${selectedType === session.type ? "text-white/70" : "text-muted-foreground"}`}>
                       {session.duration}
                     </p>
@@ -380,9 +376,9 @@ export default function BookPage() {
                       <span className="font-medium">{timeSlots[selectedTime || 0]}</span>
                     </div>
                     <div className="flex justify-between pt-4">
-                      <span className="font-semibold text-lg">Total:</span>
-                      <span className="font-display text-2xl text-transparent bg-clip-text bg-gradient-to-r from-[#17773c] to-[#17773c]">
-                        ${sessionTypes.find(s => s.type === selectedType)?.price || 250}
+                      <span className="font-semibold text-lg">Duration:</span>
+                      <span className="font-display text-xl text-[#17773c]">
+                        {sessionTypes.find(s => s.type === selectedType)?.duration || "50 min"}
                       </span>
                     </div>
                   </div>

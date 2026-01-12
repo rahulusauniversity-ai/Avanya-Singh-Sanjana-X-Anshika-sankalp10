@@ -22,7 +22,7 @@ function Router() {
         <Route path="/about" component={AboutPage}/>
         <Route path="/services" component={ServicesPage}/>
         <Route path="/services/:id" component={ServiceDetailPage}/>
-        <Route path="/pricing" component={PricingPage}/>
+        <Route path="/packages" component={PricingPage}/>
         <Route path="/blog" component={BlogPage}/>
         <Route path="/contact" component={ContactPage}/>
         <Route path="/book" component={BookPage}/>
