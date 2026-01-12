@@ -285,19 +285,17 @@ Looking forward to hearing from you. Thank you!`;
             </p>
           </div>
           <div className="relative rounded-3xl overflow-hidden h-[400px] shadow-2xl">
-            <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
-              <div className="text-center">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#17773c] to-[#17773c]-dark flex items-center justify-center mx-auto mb-6 shadow-xl">
-                  <MapPin className="w-10 h-10 text-white" />
-                </div>
-                <p className="text-foreground font-display text-xl mb-2">
-                  Interactive Map
-                </p>
-                <p className="text-muted-foreground text-sm sm:text-base">
-                  Bajaj Mansion Building, Paraspar Nagar, Ring Rd, Sudama Nagar, Indore 452009
-                </p>
-              </div>
-            </div>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3680.6089044066726!2d75.86548507596!3d22.69399427941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fd0c8a3b3e7b%3A0x3c8b5a0f9b8e1f3c!2sBajaj%20Mansion%2C%20Paraspar%20Nagar%2C%20Ring%20Rd%2C%20Sudama%20Nagar%2C%20Indore%2C%20Madhya%20Pradesh%20452009!5e0!3m2!1sen!2sin!4v1705000000000!5m2!1sen!2sin"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Avanya Singh - Office Location"
+              className="absolute inset-0"
+            ></iframe>
           </div>
         </div>
       </section>
