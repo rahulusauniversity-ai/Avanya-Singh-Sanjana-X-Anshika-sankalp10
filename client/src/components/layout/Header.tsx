@@ -44,7 +44,7 @@ export default function Header() {
               data-testid="link-email"
             >
               <Mail size={14} />
-              <span>Avanyasinghclinic@gmail</span>
+              <span>avanyasinghclinic@gmail.com</span>
             </a>
           </div>
           <div className="flex items-center gap-4">
