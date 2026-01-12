@@ -1662,7 +1662,7 @@ function Footer() {
                 <Instagram size={18} />
               </a>
               <a
-                href="#"
+                href="https://www.linkedin.com/in/avanya-singh-367391376?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-[#17773c] transition-colors"
                 data-testid="footer-link-linkedin"
               >
