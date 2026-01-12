@@ -1037,11 +1037,12 @@ function Testimonial() {
 
 function Blog() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  
+
   const posts = [
     {
       title: "How to Handle Stress in Daily Life",
-      excerpt: "Learn practical techniques to manage stress and maintain balance.",
+      excerpt:
+        "Learn practical techniques to manage stress and maintain balance.",
       date: "Jan 15, 2024",
       image: relaxedWomanImg,
       slug: "how-to-handle-stress-in-daily-life",
@@ -1065,7 +1066,8 @@ function Blog() {
     },
     {
       title: "Overcoming Depression: First Steps",
-      excerpt: "A compassionate guide to understanding and taking the first steps.",
+      excerpt:
+        "A compassionate guide to understanding and taking the first steps.",
       date: "Dec 28, 2023",
       image: happyCoupleImg,
       slug: "overcoming-depression-first-steps",
@@ -1073,7 +1075,8 @@ function Blog() {
     },
     {
       title: "Self-Care Isn't Selfish",
-      excerpt: "Why prioritizing self-care is essential for your mental health.",
+      excerpt:
+        "Why prioritizing self-care is essential for your mental health.",
       date: "Dec 20, 2023",
       image: relaxedWomanImg,
       slug: "self-care-isnt-selfish",
@@ -1081,7 +1084,8 @@ function Blog() {
     },
     {
       title: "Navigating Work-Life Balance",
-      excerpt: "Practical strategies for maintaining boundaries and preventing burnout.",
+      excerpt:
+        "Practical strategies for maintaining boundaries and preventing burnout.",
       date: "Dec 15, 2023",
       image: motherDaughterImg,
       slug: "navigating-work-life-balance",
@@ -1089,7 +1093,8 @@ function Blog() {
     },
     {
       title: "Understanding Anxiety: A Complete Guide",
-      excerpt: "Learn about the causes, symptoms, and effective strategies for managing anxiety.",
+      excerpt:
+        "Learn about the causes, symptoms, and effective strategies for managing anxiety.",
       date: "Dec 10, 2023",
       image: womanWorkingImg,
       slug: "understanding-anxiety",
@@ -1097,7 +1102,8 @@ function Blog() {
     },
     {
       title: "Healing from Trauma: A Journey of Recovery",
-      excerpt: "Understanding trauma and finding pathways to healing and resilience.",
+      excerpt:
+        "Understanding trauma and finding pathways to healing and resilience.",
       date: "Dec 5, 2023",
       image: happyCoupleImg,
       slug: "healing-from-trauma",
@@ -1107,11 +1113,11 @@ function Blog() {
 
   const postsPerSlide = 3;
   const totalSlides = Math.ceil(posts.length / postsPerSlide);
-  
+
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
   };
-  
+
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
   };
@@ -1125,28 +1131,28 @@ function Blog() {
 
   const visiblePosts = posts.slice(
     currentSlide * postsPerSlide,
-    currentSlide * postsPerSlide + postsPerSlide
+    currentSlide * postsPerSlide + postsPerSlide,
   );
 
-  const handleShare = (platform: string, post: typeof posts[0]) => {
+  const handleShare = (platform: string, post: (typeof posts)[0]) => {
     const shareUrl = `${window.location.origin}/blog/${post.slug}`;
     const shareText = `${post.title} - Avanya Singh Psychologist`;
-    let url = '';
+    let url = "";
     switch (platform) {
-      case 'facebook':
+      case "facebook":
         url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
         break;
-      case 'twitter':
+      case "twitter":
         url = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
         break;
-      case 'linkedin':
+      case "linkedin":
         url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
         break;
-      case 'whatsapp':
-        url = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+      case "whatsapp":
+        url = `https://wa.me/?text=${encodeURIComponent(shareText + " " + shareUrl)}`;
         break;
     }
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -1168,7 +1174,7 @@ function Blog() {
             <span className="text-[#17773c]">Weekly Blog Articles</span>
           </h2>
         </motion.div>
-        
+
         <div className="relative">
           <div className="grid md:grid-cols-3 gap-8">
             {visiblePosts.map((post, index) => (
@@ -1214,21 +1220,30 @@ function Blog() {
                     </a>
                     <div className="flex items-center gap-2">
                       <button
-                        onClick={(e) => { e.preventDefault(); handleShare('facebook', post); }}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleShare("facebook", post);
+                        }}
                         className="w-8 h-8 rounded-full bg-[#1877f2]/10 text-[#1877f2] flex items-center justify-center hover:bg-[#1877f2] hover:text-white transition-all"
                         data-testid={`share-facebook-${index}`}
                       >
                         <Facebook size={14} />
                       </button>
                       <button
-                        onClick={(e) => { e.preventDefault(); handleShare('twitter', post); }}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleShare("twitter", post);
+                        }}
                         className="w-8 h-8 rounded-full bg-[#1da1f2]/10 text-[#1da1f2] flex items-center justify-center hover:bg-[#1da1f2] hover:text-white transition-all"
                         data-testid={`share-twitter-${index}`}
                       >
                         <Twitter size={14} />
                       </button>
                       <button
-                        onClick={(e) => { e.preventDefault(); handleShare('linkedin', post); }}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleShare("linkedin", post);
+                        }}
                         className="w-8 h-8 rounded-full bg-[#0077b5]/10 text-[#0077b5] flex items-center justify-center hover:bg-[#0077b5] hover:text-white transition-all"
                         data-testid={`share-linkedin-${index}`}
                       >
@@ -1240,7 +1255,7 @@ function Blog() {
               </motion.article>
             ))}
           </div>
-          
+
           {totalSlides > 1 && (
             <div className="flex justify-center items-center gap-4 mt-10">
               <motion.button
@@ -1252,7 +1267,7 @@ function Blog() {
               >
                 <ChevronRight size={24} className="rotate-180" />
               </motion.button>
-              
+
               <div className="flex gap-2">
                 {Array.from({ length: totalSlides }).map((_, index) => (
                   <button
@@ -1267,7 +1282,7 @@ function Blog() {
                   />
                 ))}
               </div>
-              
+
               <motion.button
                 onClick={nextSlide}
                 className="w-12 h-12 rounded-full bg-[#17773c] hover:bg-[#125e30] flex items-center justify-center text-white transition-colors shadow-lg"
@@ -1280,7 +1295,7 @@ function Blog() {
             </div>
           )}
         </div>
-        
+
         <div className="text-center mt-10">
           <a
             href="/blog"
@@ -1444,18 +1459,18 @@ function BookingSection() {
                 <h4 className="font-display text-xl mb-3">Let's Talk</h4>
                 <p className="text-muted-foreground text-sm mb-1">
                   <span className="font-medium text-foreground">Phone:</span>
-                  070245 52084
+                  +91 7024552084
                 </p>
                 <p className="text-muted-foreground text-sm mb-4">
                   <span className="font-medium text-foreground">Email:</span>{" "}
-                  info@avanyasingh.com
+                  avanyasinghclinic@gmail.com
                 </p>
-                <a
+                {/* <a
                   href="#"
                   className="text-[#17773c] font-medium text-sm underline underline-offset-4 hover:no-underline"
                 >
                   Request Quote
-                </a>
+                </a> */}
               </div>
             </div>
 
@@ -1505,12 +1520,12 @@ function BookingSection() {
                   <br />
                   Indore, Madhya Pradesh – 452009, India
                 </p>
-                <a
+                {/* <a
                   href="#"
                   className="text-[#17773c] font-medium text-sm underline underline-offset-4 hover:no-underline"
                 >
                   Get Direction
-                </a>
+                </a> */}
               </div>
             </div>
 
@@ -1538,14 +1553,11 @@ function BookingSection() {
                 <h4 className="font-display text-xl mb-3">My Timings</h4>
                 <p className="text-muted-foreground text-sm">
                   <span className="font-medium text-foreground">
-                    Mon – Fri:
+                    Mon – Sat:
                   </span>{" "}
-                  (9 am to 6 pm)
+                  (12 pm to 8 pm)
                 </p>
-                <p className="text-muted-foreground text-sm">
-                  <span className="font-medium text-foreground">Sat:</span> (10
-                  am to 5 pm)
-                </p>
+
                 <p className="text-muted-foreground text-sm">
                   <span className="font-medium text-foreground">Sunday:</span>{" "}
                   (Closed)
@@ -1559,55 +1571,55 @@ function BookingSection() {
   );
 }
 
-function Newsletter() {
-  return (
-    <section className="py-20 bg-[#17773c]">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <p className="text-white/80 font-medium mb-4 tracking-wide uppercase text-sm">
-              Newsletter
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl text-white leading-tight">
-              Get a daily dose of motivation,
-              <br />
-              straight to your inbox.
-            </h2>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <form className="flex flex-col sm:flex-row gap-4">
-              <input
-                type="email"
-                placeholder="Enter your email address"
-                className="flex-1 px-6 py-4 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:border-white"
-                data-testid="input-email-newsletter"
-              />
-              <motion.button
-                type="submit"
-                className="bg-white text-[#17773c] px-8 py-4 rounded-full font-medium hover:bg-white/90 transition-all whitespace-nowrap"
-                data-testid="button-subscribe"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Subscribe
-              </motion.button>
-            </form>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
+// function Newsletter() {
+//   return (
+//     <section className="py-20 bg-[#17773c]">
+//       <div className="max-w-7xl mx-auto px-4">
+//         <div className="grid lg:grid-cols-2 gap-12 items-center">
+//           <motion.div
+//             initial={{ opacity: 0, x: -30 }}
+//             whileInView={{ opacity: 1, x: 0 }}
+//             transition={{ duration: 0.6 }}
+//             viewport={{ once: true }}
+//           >
+//             <p className="text-white/80 font-medium mb-4 tracking-wide uppercase text-sm">
+//               Newsletter
+//             </p>
+//             <h2 className="font-display text-3xl md:text-4xl text-white leading-tight">
+//               Get a daily dose of motivation,
+//               <br />
+//               straight to your inbox.
+//             </h2>
+//           </motion.div>
+//           <motion.div
+//             initial={{ opacity: 0, x: 30 }}
+//             whileInView={{ opacity: 1, x: 0 }}
+//             transition={{ duration: 0.6 }}
+//             viewport={{ once: true }}
+//           >
+//             <form className="flex flex-col sm:flex-row gap-4">
+//               <input
+//                 type="email"
+//                 placeholder="Enter your email address"
+//                 className="flex-1 px-6 py-4 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:border-white"
+//                 data-testid="input-email-newsletter"
+//               />
+//               <motion.button
+//                 type="submit"
+//                 className="bg-white text-[#17773c] px-8 py-4 rounded-full font-medium hover:bg-white/90 transition-all whitespace-nowrap"
+//                 data-testid="button-subscribe"
+//                 whileHover={{ scale: 1.05 }}
+//                 whileTap={{ scale: 0.95 }}
+//               >
+//                 Subscribe
+//               </motion.button>
+//             </form>
+//           </motion.div>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
 
 function Footer() {
   return (
@@ -1770,7 +1782,6 @@ export default function Home() {
       <Testimonial />
       <Blog />
       <BookingSection />
-      <Newsletter />
     </div>
   );
 }

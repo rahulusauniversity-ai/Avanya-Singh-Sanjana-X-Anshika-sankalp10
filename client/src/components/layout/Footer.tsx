@@ -88,7 +88,7 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Mail size={18} className="text-white mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-white/80 text-sm">info@avanyasingh.com</p>
+                  <p className="text-white/80 text-sm">avanyasinghclinic@gmail.com</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
