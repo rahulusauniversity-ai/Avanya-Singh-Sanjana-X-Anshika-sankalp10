@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import logoImg from "@assets/Avanya_Singh_Psychologist_logo_updated-removebg-preview_1768200982530.png";
 
 export default function Footer() {
   return (
@@ -7,11 +8,12 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div>
-            <Link href="/" className="flex items-center gap-2 mb-6">
-              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-                <span className="text-[#17773c] font-display text-lg">A</span>
-              </div>
-              <span className="font-display text-2xl text-white">Avanya Singh</span>
+            <Link href="/" className="flex items-center mb-6">
+              <img 
+                src={logoImg} 
+                alt="Avanya Singh Psychologist" 
+                className="h-12 w-auto brightness-0 invert"
+              />
             </Link>
             <p className="text-white/80 text-sm mb-6">
               Professional psychological therapy to help you overcome challenges

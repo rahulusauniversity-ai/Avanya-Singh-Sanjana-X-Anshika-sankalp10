@@ -23,7 +23,9 @@ export default function AboutPage() {
           <div className="text-center">
             <div className="inline-flex items-center gap-2 px-4  bg-[#17773c]/10 rounded-full mb-6">
               <Sparkles className="w-4 h-4 text-[#17773c]" />
-              <span className="text-[#17773c] font-medium text-lg">About Us</span>
+              <span className="text-[#17773c] font-medium text-lg">
+                About Us
+              </span>
             </div>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-2">
               Your Mental Health is
@@ -134,19 +136,19 @@ export default function AboutPage() {
                 icon: Heart,
                 title: "Compassion",
                 desc: "We approach every client with empathy and understanding.",
-                color: "from-rose-500 to-pink-600",
+                color: "from-emerald-500 to-teal-600",
               },
               {
                 icon: Users,
                 title: "Inclusivity",
                 desc: "We welcome clients from all backgrounds and identities.",
-                color: "from-blue-500 to-indigo-600",
+                color: "from-emerald-500 to-teal-600",
               },
               {
                 icon: Award,
                 title: "Excellence",
                 desc: "We maintain the highest standards in clinical practice.",
-                color: "from-amber-500 to-orange-600",
+                color: "from-emerald-500 to-teal-600",
               },
               {
                 icon: Clock,
@@ -175,7 +177,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
+      <section className="py-14 lg:py-4 bg-white relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -185,7 +187,8 @@ export default function AboutPage() {
                 </span>
               </div>
               <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6">
-                A Journey of <span className="text-[#17773c] italic">Healing</span>
+                A Journey of{" "}
+                <span className="text-[#17773c] italic">Healing</span>
               </h2>
               <div className="space-y-6 text-muted-foreground leading-relaxed">
                 <p>

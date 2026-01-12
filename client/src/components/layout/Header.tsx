@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, Phone, Mail, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import logoImg from "@assets/Avanya_Singh_Psychologist_logo_updated-removebg-preview_1768200982530.png";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -56,13 +57,12 @@ export default function Header() {
 
       <nav className="bg-white border-b border-gray-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-          <Link href="/" className="flex items-center gap-2" data-testid="link-logo">
-            <div className="w-10 h-10 bg-[#17773c] rounded-full flex items-center justify-center">
-              <span className="text-white font-display text-xl">A</span>
-            </div>
-            <span className="font-display text-2xl text-foreground">
-              Avanya Singh
-            </span>
+          <Link href="/" className="flex items-center" data-testid="link-logo">
+            <img 
+              src={logoImg} 
+              alt="Avanya Singh Psychologist" 
+              className="h-10 sm:h-12 w-auto"
+            />
           </Link>
 
           <div className="hidden lg:flex items-center gap-8">
