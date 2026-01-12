@@ -241,19 +241,19 @@ export default function ContactPage() {
                   {
                     icon: Phone,
                     title: "Phone",
-                    lines: ["+1 921-124-9220", "+1 921-124-9221"],
+                    lines: ["070245 52084"],
                     color: "from-emerald-500 to-teal-600",
                   },
                   {
                     icon: Mail,
                     title: "Email",
-                    lines: ["info@avanyasingh.com", "info@avanyasingh.com"],
+                    lines: ["info@avanyasingh.com"],
                     color: "from-emerald-500 to-teal-600",
                   },
                   {
                     icon: MapPin,
                     title: "Location",
-                    lines: ["1870 Alpaca Way Irvine,", "New York, 92614. US"],
+                    lines: ["Bajaj Mansion Building, Paraspar Nagar,", "Ring Rd, Pre Conco Nagar, Sudama Nagar,", "Indore, Madhya Pradesh 452009"],
                     color: "from-emerald-500 to-teal-600",
                   },
                   {
@@ -335,8 +335,8 @@ export default function ContactPage() {
                 <p className="text-foreground font-display text-xl mb-2">
                   Interactive Map
                 </p>
-                <p className="text-muted-foreground">
-                  1870 Alpaca Way Irvine, New York, 92614
+                <p className="text-muted-foreground text-sm sm:text-base">
+                  Bajaj Mansion Building, Paraspar Nagar, Ring Rd, Sudama Nagar, Indore 452009
                 </p>
               </div>
             </div>

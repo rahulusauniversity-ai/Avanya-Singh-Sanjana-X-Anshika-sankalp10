@@ -67,12 +67,12 @@ export default function AboutPage() {
                 </span>
               </div>
               <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6">
-                Dr. Avanya Sharma
+                Avanya Singh
               </h2>
               <p className="text-muted-foreground mb-6 text-lg leading-relaxed">
-                Dr. Avanya is a licensed clinical psychologist with over 15
+                Avanya Singh is a licensed clinical psychologist with over 6
                 years of experience in helping individuals, couples, and
-                families overcome mental health challenges.
+                families overcome mental health challenges in Indore.
               </p>
               <p className="text-muted-foreground mb-8 leading-relaxed">
                 Her approach combines cognitive-behavioral therapy, mindfulness

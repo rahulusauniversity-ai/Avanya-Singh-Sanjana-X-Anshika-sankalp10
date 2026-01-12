@@ -426,7 +426,7 @@ export default function BookPage() {
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#17773c] to-[#17773c]-dark flex items-center justify-center">
                 <Phone className="w-5 h-5 text-white" />
               </div>
-              <span className="font-medium">+1 921-124-9220</span>
+              <span className="font-medium">070245 52084</span>
             </div>
             <div className="flex items-center gap-3 px-6 py-3 bg-white rounded-full shadow-sm">
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#17773c] to-[#0d5a2a] flex items-center justify-center">
