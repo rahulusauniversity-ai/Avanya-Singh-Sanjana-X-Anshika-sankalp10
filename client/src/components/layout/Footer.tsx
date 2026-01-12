@@ -56,7 +56,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display text-base sm:text-lg mb-4 sm:mb-6">Quick Links</h4>
+            <h4 className="font-display text-base sm:text-lg mb-4 sm:mb-6">
+              Quick Links
+            </h4>
             <ul className="space-y-2 sm:space-y-3">
               {[
                 { name: "About Us", href: "/about" },
@@ -78,7 +80,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display text-base sm:text-lg mb-4 sm:mb-6">Our Services</h4>
+            <h4 className="font-display text-base sm:text-lg mb-4 sm:mb-6">
+              Our Services
+            </h4>
             <ul className="space-y-2 sm:space-y-3">
               {[
                 "Individual Therapy",
@@ -100,7 +104,9 @@ export default function Footer() {
           </div>
 
           <div className="sm:col-span-2 lg:col-span-1">
-            <h4 className="font-display text-base sm:text-lg mb-4 sm:mb-6">Contact Info</h4>
+            <h4 className="font-display text-base sm:text-lg mb-4 sm:mb-6">
+              Contact Info
+            </h4>
             <ul className="space-y-3 sm:space-y-4">
               <li className="flex items-start gap-3">
                 <Phone size={18} className="text-white mt-0.5 flex-shrink-0" />
@@ -139,20 +145,7 @@ export default function Footer() {
             <p className="text-white/70 text-sm">
               © 2025 Avanya Singh. All rights reserved.
             </p>
-            <div className="flex gap-6">
-              <a
-                href="#"
-                className="text-white/70 text-sm hover:text-white transition-colors"
-              >
-                Privacy Policy
-              </a>
-              <a
-                href="#"
-                className="text-white/70 text-sm hover:text-white transition-colors"
-              >
-                Terms of Service
-              </a>
-            </div>
+            <p className="text-white/70 text-sm">Made with ❤️ By UDM Techno</p>
           </div>
         </div>
       </div>

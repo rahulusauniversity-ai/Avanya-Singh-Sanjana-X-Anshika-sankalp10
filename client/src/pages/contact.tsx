@@ -205,7 +205,7 @@ Looking forward to hearing from you. Thank you!`;
                   {
                     icon: Mail,
                     title: "Email",
-                    lines: ["info@avanyasingh.com"],
+                    lines: ["avanyasinghclinic@gmail.com"],
                     color: "from-emerald-500 to-teal-600",
                   },
                   {
@@ -218,8 +218,8 @@ Looking forward to hearing from you. Thank you!`;
                     icon: Clock,
                     title: "Office Hours",
                     lines: [
-                      "Mon – Fri: 9 am to 6 pm",
-                      "Saturday: 10 am to 5 pm",
+                      "Mon – Fri: 12 am to 8 pm",
+                      "Saturday: 12 am to 8 pm",
                       "Sunday: Closed",
                     ],
                     color: "from-emerald-500 to-teal-600",
