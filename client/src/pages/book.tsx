@@ -1,15 +1,11 @@
 import {
   Calendar,
   Clock,
-  Check,
   Phone,
-  Mail,
   CheckCircle,
   ChevronDown,
 } from "lucide-react";
 import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 
 type BookingFormData = {
@@ -24,7 +20,6 @@ type BookingFormData = {
 };
 
 export default function BookPage() {
-  const [, setLocation] = useLocation();
   const [formData, setFormData] = useState<BookingFormData>({
     fullName: "",
     phone: "",
@@ -34,28 +29,6 @@ export default function BookPage() {
     preferredDate: "",
     preferredTime: "",
     additionalInfo: "",
-  });
-  const [showSuccess, setShowSuccess] = useState(false);
-
-  const createAppointmentMutation = useMutation({
-    mutationFn: async (appointmentData: any) => {
-      const response = await fetch("/api/appointments", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(appointmentData),
-      });
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error || "Failed to create appointment");
-      }
-      return response.json();
-    },
-    onSuccess: () => {
-      setShowSuccess(true);
-      setTimeout(() => {
-        setLocation("/");
-      }, 3000);
-    },
   });
 
   const services = [
@@ -91,52 +64,33 @@ export default function BookPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const appointmentData = {
-      serviceType: formData.serviceRequired,
-      sessionType: formData.sessionType,
-      appointmentDate: formData.preferredDate,
-      appointmentTime: formData.preferredTime,
-      firstName: formData.fullName.split(" ")[0] || formData.fullName,
-      lastName: formData.fullName.split(" ").slice(1).join(" ") || "",
-      email: formData.email,
-      phone: formData.phone,
-      message: formData.additionalInfo,
-      status: "pending",
-    };
+    const formattedDate = formData.preferredDate 
+      ? new Date(formData.preferredDate).toLocaleDateString('en-IN', { 
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric' 
+        })
+      : 'Not specified';
 
-    createAppointmentMutation.mutate(appointmentData);
+    const message = `Hi! I would like to book an appointment.
+
+*Appointment Details:*
+- Name: ${formData.fullName || 'Not provided'}
+- Phone: ${formData.phone || 'Not provided'}
+- Email: ${formData.email || 'Not provided'}
+- Service: ${formData.serviceRequired || 'Not specified'}
+- Session Type: ${formData.sessionType || 'Not specified'}
+- Preferred Date: ${formattedDate}
+- Preferred Time: ${formData.preferredTime || 'Not specified'}
+${formData.additionalInfo ? `- Additional Info: ${formData.additionalInfo}` : ''}
+
+Please confirm my appointment. Thank you!`;
+
+    const phoneNumber = "917024552084";
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
   };
-
-  const handleWhatsAppBooking = () => {
-    const message = `Hi, I would like to book an appointment.\n\nName: ${formData.fullName}\nPhone: ${formData.phone}\nEmail: ${formData.email}\nService: ${formData.serviceRequired}\nSession Type: ${formData.sessionType}\nPreferred Date: ${formData.preferredDate}\nPreferred Time: ${formData.preferredTime}\nAdditional Info: ${formData.additionalInfo}`;
-    const whatsappUrl = `https://wa.me/917024552084?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, "_blank");
-  };
-
-  if (showSuccess) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5">
-        <motion.div
-          className="max-w-md mx-auto px-4 text-center"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="w-20 h-20 rounded-full bg-[#17773c] flex items-center justify-center mx-auto mb-6 shadow-xl">
-            <Check className="w-10 h-10 text-white" />
-          </div>
-          <h2 className="font-display text-3xl mb-4">Booking Confirmed!</h2>
-          <p className="text-muted-foreground mb-6">
-            Your appointment has been successfully booked. We'll send you a
-            confirmation within 24 hours.
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Redirecting to home page...
-          </p>
-        </motion.div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-white">
@@ -358,43 +312,15 @@ export default function BookPage() {
                   ></textarea>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <motion.button
-                    type="submit"
-                    disabled={createAppointmentMutation.isPending}
-                    className="flex-1 bg-[#17773c] text-white py-4 rounded-lg font-semibold hover:bg-[#125e30] transition-all disabled:opacity-50"
-                    data-testid="button-submit-booking"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    {createAppointmentMutation.isPending
-                      ? "Submitting..."
-                      : "Book Appointment"}
-                  </motion.button>
-                  <motion.button
-                    type="button"
-                    onClick={handleWhatsAppBooking}
-                    className="flex-1 bg-[#25D366] text-white py-4 rounded-lg font-semibold hover:bg-[#1fb855] transition-all flex items-center justify-center gap-2"
-                    data-testid="button-whatsapp-booking"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="w-5 h-5"
-                    >
-                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                    </svg>
-                    Book via WhatsApp
-                  </motion.button>
-                </div>
-
-                {createAppointmentMutation.isError && (
-                  <p className="text-red-500 text-sm text-center">
-                    {createAppointmentMutation.error.message}
-                  </p>
-                )}
+                <motion.button
+                  type="submit"
+                  className="w-full bg-[#17773c] text-white py-4 rounded-lg font-semibold hover:bg-[#125e30] transition-all"
+                  data-testid="button-submit-booking"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  Book Appointment
+                </motion.button>
               </form>
             </motion.div>
 
