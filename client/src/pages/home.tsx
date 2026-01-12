@@ -1313,6 +1313,42 @@ function Blog() {
 }
 
 function BookingSection() {
+  const [bookingForm, setBookingForm] = useState({
+    fullName: "",
+    phone: "",
+    program: "Dating & Relationships",
+    bookingFor: "Individual Session",
+    date: "",
+  });
+
+  const handleBookingSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const formattedDate = bookingForm.date 
+      ? new Date(bookingForm.date).toLocaleDateString('en-IN', { 
+          weekday: 'long', 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric' 
+        })
+      : 'Not specified';
+    
+    const message = `Hi! I would like to book a consultation.
+
+*Booking Details:*
+- Name: ${bookingForm.fullName || 'Not provided'}
+- Phone: ${bookingForm.phone || 'Not provided'}
+- Program: ${bookingForm.program}
+- Session Type: ${bookingForm.bookingFor}
+- Preferred Date: ${formattedDate}
+
+Please confirm my appointment. Thank you!`;
+
+    const phoneNumber = "917024552084";
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
+  };
+
   return (
     <section className="bg-white">
       <div className="grid lg:grid-cols-2">
@@ -1339,7 +1375,7 @@ function BookingSection() {
         </div>
 
         <div className="bg-white p-8 lg:p-12 flex flex-col justify-center">
-          <form className="space-y-6">
+          <form className="space-y-6" onSubmit={handleBookingSubmit}>
             <div className="grid sm:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
@@ -1348,8 +1384,11 @@ function BookingSection() {
                 <input
                   type="text"
                   placeholder="Enter Full Name"
+                  value={bookingForm.fullName}
+                  onChange={(e) => setBookingForm({ ...bookingForm, fullName: e.target.value })}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] text-sm bg-white"
                   data-testid="input-booking-name"
+                  required
                 />
               </div>
               <div>
@@ -1358,9 +1397,12 @@ function BookingSection() {
                 </label>
                 <input
                   type="tel"
-                  placeholder="+64 ( __ ) ____ - ____"
+                  placeholder="+91 XXXXX XXXXX"
+                  value={bookingForm.phone}
+                  onChange={(e) => setBookingForm({ ...bookingForm, phone: e.target.value })}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] text-sm bg-white"
                   data-testid="input-booking-phone"
+                  required
                 />
               </div>
             </div>
@@ -1371,6 +1413,8 @@ function BookingSection() {
               </label>
               <div className="relative">
                 <select
+                  value={bookingForm.program}
+                  onChange={(e) => setBookingForm({ ...bookingForm, program: e.target.value })}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] bg-white text-sm appearance-none cursor-pointer pr-10"
                   data-testid="select-booking-program"
                 >
@@ -1378,6 +1422,8 @@ function BookingSection() {
                   <option>Anxiety & Stress</option>
                   <option>Family Therapy</option>
                   <option>Personal Growth</option>
+                  <option>Depression Therapy</option>
+                  <option>Trauma & PTSD</option>
                 </select>
                 <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
               </div>
@@ -1390,6 +1436,8 @@ function BookingSection() {
                 </label>
                 <div className="relative">
                   <select
+                    value={bookingForm.bookingFor}
+                    onChange={(e) => setBookingForm({ ...bookingForm, bookingFor: e.target.value })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] bg-white text-sm appearance-none cursor-pointer pr-10"
                     data-testid="select-booking-type"
                   >
@@ -1406,9 +1454,11 @@ function BookingSection() {
                 </label>
                 <input
                   type="date"
-                  placeholder="mm/dd/yyyy"
+                  value={bookingForm.date}
+                  onChange={(e) => setBookingForm({ ...bookingForm, date: e.target.value })}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] text-sm bg-white"
                   data-testid="input-booking-date"
+                  required
                 />
               </div>
             </div>
