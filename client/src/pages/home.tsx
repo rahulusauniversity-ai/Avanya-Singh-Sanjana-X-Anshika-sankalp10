@@ -298,7 +298,7 @@ function Hero() {
         </motion.div>
       </div>
 
-      <motion.div
+      {/* <motion.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -311,7 +311,7 @@ function Hero() {
         >
           <div className="w-1 h-2 bg-white rounded-full"></div>
         </motion.div>
-      </motion.div>
+      </motion.div> */}
     </section>
   );
 }
