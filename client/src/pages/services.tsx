@@ -113,14 +113,14 @@ export default function ServicesPage() {
   return (
     <div className="min-h-screen">
       <section className="relative py-14 lg:py-6 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-cream via-white to-brown/5"></div>
-        <div className="absolute top-10 right-10 w-80 h-80 bg-brown/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
+        <div className="absolute top-10 right-10 w-80 h-80 bg-[#17773c]/10 rounded-full blur-3xl animate-pulse"></div>
         <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-1">
-              <Sparkles className="w-4 h-10 text-brown" />
-              <span className="text-brown font-medium text-lg">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#17773c]/10 rounded-full mb-1">
+              <Sparkles className="w-4 h-10 text-[#17773c]" />
+              <span className="text-[#17773c] font-medium text-lg">
                 Our Services
               </span>
             </div>
@@ -157,15 +157,15 @@ export default function ServicesPage() {
             {mentalHealthConditions.map((condition, index) => (
               <div
                 key={index}
-                className="group relative bg-gradient-to-br from-cream to-white rounded-2xl p-6 border border-gray-100 hover:border-brown/30 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 overflow-hidden"
+                className="group relative bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 border border-gray-100 hover:border-[#17773c]/30 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 overflow-hidden"
                 data-testid={`condition-card-${index}`}
               >
-                <div className="absolute top-0 right-0 w-24 h-24 bg-brown/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-[#17773c]/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
                 <div className="relative z-10">
-                  <div className="w-12 h-12 rounded-xl bg-[#17773c] items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg  flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-xl bg-[#17773c] items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg flex items-center justify-center">
                     <condition.icon className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="font-display text-lg mb-2 group-hover:text-brown transition-colors">
+                  <h3 className="font-display text-lg mb-2 group-hover:text-[#17773c] transition-colors">
                     {condition.name}
                   </h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
@@ -178,8 +178,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-6 bg-gradient-to-b from-cream to-white relative overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-brown/20 to-transparent"></div>
+      <section className="py-20 lg:py-6 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-[#17773c]/20 to-transparent"></div>
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-4">
@@ -223,14 +223,14 @@ export default function ServicesPage() {
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-2 py-2 bg-brown/10 rounded-full -mb-4">
-                <span className="text-brown font-medium text-lg">
+              <div className="inline-flex items-center gap-2 px-2 py-2 bg-[#17773c]/10 rounded-full -mb-4">
+                <span className="text-[#17773c] font-medium text-lg">
                   Our Approach
                 </span>
               </div>
               <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6">
                 Evidence-Based{" "}
-                <span className="text-brown italic">Methods</span>
+                <span className="text-[#17773c] italic">Methods</span>
               </h2>
               <p className="text-muted-foreground mb-10 text-lg leading-relaxed">
                 We use scientifically-proven therapeutic approaches tailored to
@@ -240,7 +240,7 @@ export default function ServicesPage() {
                 {therapyApproaches.map((approach, index) => (
                   <div
                     key={index}
-                    className="group flex items-start gap-5 p-4 rounded-2xl hover:bg-cream transition-colors cursor-pointer"
+                    className="group flex items-start gap-5 p-4 rounded-2xl hover:bg-gray-50 transition-colors cursor-pointer"
                     data-testid={`approach-${index}`}
                   >
                     <div
@@ -261,7 +261,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <div className="relative group">
-              <div className="absolute -inset-4 bg-gradient-to-br from-brown/20 to-[#17773c]/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="absolute -inset-4 bg-gradient-to-br from-[#17773c]/20 to-[#17773c]/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <img
                 src={therapyImg}
                 alt="Therapy session"

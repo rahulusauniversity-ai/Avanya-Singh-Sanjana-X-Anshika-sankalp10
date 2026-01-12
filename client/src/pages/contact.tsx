@@ -67,14 +67,14 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen">
       <section className="relative py-14 lg:py-6 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-cream via-white to-brown/5"></div>
-        <div className="absolute top-20 right-20 w-72 h-72 bg-brown/10 rounded-full blur-3xl"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
+        <div className="absolute top-20 right-20 w-72 h-72 bg-[#17773c]/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
-              <MessageCircle className="w-4 h-4 text-brown" />
-              <span className="text-brown font-medium text-lg">Contact Us</span>
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#17773c]/10 rounded-full mb-6">
+              <MessageCircle className="w-4 h-4 text-[#17773c]" />
+              <span className="text-[#17773c] font-medium text-lg">Contact Us</span>
             </div>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-1">
               We're Here to
@@ -96,7 +96,7 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-2 gap-16">
             <div>
               <h2 className="font-display text-3xl md:text-4xl leading-tight mb-8">
-                Get in <span className="text-brown italic">Touch</span>
+                Get in <span className="text-[#17773c] italic">Touch</span>
               </h2>
 
               {showSuccess && (
@@ -121,7 +121,7 @@ export default function ContactPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, firstName: e.target.value })
                       }
-                      className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
+                      className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-[#17773c] focus:ring-4 focus:ring-[#17773c]/10 text-sm transition-all group-hover:border-gray-300"
                       data-testid="input-first-name"
                       required
                     />
@@ -137,7 +137,7 @@ export default function ContactPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, lastName: e.target.value })
                       }
-                      className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
+                      className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-[#17773c] focus:ring-4 focus:ring-[#17773c]/10 text-sm transition-all group-hover:border-gray-300"
                       data-testid="input-last-name"
                       required
                     />
@@ -154,7 +154,7 @@ export default function ContactPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-[#17773c] focus:ring-4 focus:ring-[#17773c]/10 text-sm transition-all group-hover:border-gray-300"
                     data-testid="input-email"
                     required
                   />
@@ -170,7 +170,7 @@ export default function ContactPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, phone: e.target.value })
                     }
-                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm transition-all group-hover:border-gray-300"
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-[#17773c] focus:ring-4 focus:ring-[#17773c]/10 text-sm transition-all group-hover:border-gray-300"
                     data-testid="input-phone"
                   />
                 </div>
@@ -183,7 +183,7 @@ export default function ContactPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, subject: e.target.value })
                     }
-                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm bg-white transition-all group-hover:border-gray-300"
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-[#17773c] focus:ring-4 focus:ring-[#17773c]/10 text-sm bg-white transition-all group-hover:border-gray-300"
                     data-testid="select-subject"
                     required
                   >
@@ -205,7 +205,7 @@ export default function ContactPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-brown focus:ring-4 focus:ring-brown/10 text-sm resize-none transition-all group-hover:border-gray-300"
+                    className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-[#17773c] focus:ring-4 focus:ring-[#17773c]/10 text-sm resize-none transition-all group-hover:border-gray-300"
                     data-testid="textarea-message"
                     required
                   ></textarea>
@@ -213,7 +213,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={createContactMutation.isPending}
-                  className="group bg-gradient-to-r from-brown to-brown-dark text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl hover:shadow-brown/25 hover:-translate-y-1 transition-all inline-flex items-center gap-3 disabled:opacity-50"
+                  className="group bg-gradient-to-r from-[#17773c] to-[#17773c]-dark text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl hover:shadow-[#17773c]/25 hover:-translate-y-1 transition-all inline-flex items-center gap-3 disabled:opacity-50"
                   data-testid="button-send-message"
                 >
                   {createContactMutation.isPending
@@ -234,7 +234,7 @@ export default function ContactPage() {
 
             <div>
               <h2 className="font-display text-3xl md:text-4xl leading-tight mb-8">
-                Contact <span className="text-brown italic">Information</span>
+                Contact <span className="text-[#17773c] italic">Information</span>
               </h2>
               <div className="space-y-6 mb-12">
                 {[
@@ -269,7 +269,7 @@ export default function ContactPage() {
                 ].map((item, index) => (
                   <div
                     key={index}
-                    className="group flex items-start gap-5 p-4 rounded-2xl hover:bg-cream transition-colors cursor-pointer"
+                    className="group flex items-start gap-5 p-4 rounded-2xl hover:bg-gray-50 transition-colors cursor-pointer"
                   >
                     <div
                       className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}
@@ -315,21 +315,21 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-gradient-to-b from-cream to-white relative overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-brown/20 to-transparent"></div>
+      <section className="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-[#17773c]/20 to-transparent"></div>
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-display text-3xl md:text-4xl leading-tight mb-4">
-              Find Us <span className="text-brown italic">Here</span>
+              Find Us <span className="text-[#17773c] italic">Here</span>
             </h2>
             <p className="text-muted-foreground text-lg">
               Visit our office for in-person consultations
             </p>
           </div>
           <div className="relative rounded-3xl overflow-hidden h-[400px] shadow-2xl">
-            <div className="absolute inset-0 bg-gradient-to-br from-cream to-gray-100 flex items-center justify-center">
+            <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
               <div className="text-center">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-brown to-brown-dark flex items-center justify-center mx-auto mb-6 shadow-xl">
+                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#17773c] to-[#17773c]-dark flex items-center justify-center mx-auto mb-6 shadow-xl">
                   <MapPin className="w-10 h-10 text-white" />
                 </div>
                 <p className="text-foreground font-display text-xl mb-2">

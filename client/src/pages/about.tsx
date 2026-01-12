@@ -16,14 +16,14 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen">
       <section className="relative py-14 lg:py-6 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-cream via-white to-brown/5"></div>
-        <div className="absolute top-20 right-20 w-72 h-72 bg-brown/10 rounded-full blur-3xl"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
+        <div className="absolute top-20 right-20 w-72 h-72 bg-[#17773c]/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-4  bg-brown/10 rounded-full mb-6">
-              <Sparkles className="w-4 h-4 text-brown" />
-              <span className="text-brown font-medium text-lg">About Us</span>
+            <div className="inline-flex items-center gap-2 px-4  bg-[#17773c]/10 rounded-full mb-6">
+              <Sparkles className="w-4 h-4 text-[#17773c]" />
+              <span className="text-[#17773c] font-medium text-lg">About Us</span>
             </div>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-2">
               Your Mental Health is
@@ -42,11 +42,11 @@ export default function AboutPage() {
       </section>
 
       <section className="py-4 lg:py-4 bg-white relative overflow-hidden">
-        <div className="absolute -right-40 top-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-brown/5 to-transparent rounded-full"></div>
+        <div className="absolute -right-40 top-1/2 -translate-y-1/2 w-80 h-80 bg-gradient-to-br from-[#17773c]/5 to-transparent rounded-full"></div>
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="relative group">
-              <div className="absolute -inset-4 bg-gradient-to-br from-brown/20 to-[#17773c]/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="absolute -inset-4 bg-gradient-to-br from-[#17773c]/20 to-[#17773c]/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <div className="relative">
                 <img
                   src={therapistImg}
@@ -61,8 +61,8 @@ export default function AboutPage() {
               </div>
             </div>
             <div>
-              <div className="inline-flex items-center gap-2 px-4 py-1 bg-brown/10 rounded-full mb-1">
-                <span className="text-brown font-medium text-lg">
+              <div className="inline-flex items-center gap-2 px-4 py-1 bg-[#17773c]/10 rounded-full mb-1">
+                <span className="text-[#17773c] font-medium text-lg">
                   Meet Our Founder
                 </span>
               </div>
@@ -89,9 +89,9 @@ export default function AboutPage() {
                 ].map((credential, index) => (
                   <div
                     key={index}
-                    className="flex items-center gap-3 p-3 bg-cream rounded-xl group hover:bg-brown/10 transition-colors"
+                    className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl group hover:bg-[#17773c]/10 transition-colors"
                   >
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-brown to-brown-dark flex items-center justify-center flex-shrink-0">
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#17773c] to-[#17773c]-dark flex items-center justify-center flex-shrink-0">
                       <Check size={12} className="text-white" />
                     </div>
                     <span className="text-sm font-medium">{credential}</span>
@@ -100,7 +100,7 @@ export default function AboutPage() {
               </div>
               <a
                 href="/book"
-                className="group bg-gradient-to-r from-brown to-brown-dark text-white px-8 py-4 rounded-full font-medium hover:shadow-xl hover:shadow-brown/25 hover:-translate-y-1 transition-all inline-flex items-center gap-2"
+                className="group bg-gradient-to-r from-[#17773c] to-[#17773c]-dark text-white px-8 py-4 rounded-full font-medium hover:shadow-xl hover:shadow-[#17773c]/25 hover:-translate-y-1 transition-all inline-flex items-center gap-2"
                 data-testid="link-book-session"
               >
                 Book a Session{" "}
@@ -114,8 +114,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-gradient-to-b from-cream to-white relative overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-brown/20 to-transparent"></div>
+      <section className="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-[#17773c]/20 to-transparent"></div>
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-4">
@@ -179,13 +179,13 @@ export default function AboutPage() {
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
-                <span className="text-brown font-medium text-sm">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#17773c]/10 rounded-full mb-6">
+                <span className="text-[#17773c] font-medium text-sm">
                   Our Story
                 </span>
               </div>
               <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6">
-                A Journey of <span className="text-brown italic">Healing</span>
+                A Journey of <span className="text-[#17773c] italic">Healing</span>
               </h2>
               <div className="space-y-6 text-muted-foreground leading-relaxed">
                 <p>
@@ -197,8 +197,8 @@ export default function AboutPage() {
                   comprehensive mental wellness center serving thousands of
                   clients across the globe.
                 </p>
-                <div className="bg-cream rounded-2xl p-6 border-l-4 border-brown">
-                  <Quote className="w-8 h-8 text-brown/30 mb-3" />
+                <div className="bg-gray-50 rounded-2xl p-6 border-l-4 border-[#17773c]">
+                  <Quote className="w-8 h-8 text-[#17773c]/30 mb-3" />
                   <p className="font-display text-xl text-foreground italic">
                     "We've helped over 5,000 individuals and families navigate
                     their mental health journeys."
@@ -207,7 +207,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="relative group">
-              <div className="absolute -inset-4 bg-gradient-to-br from-[#17773c]/20 to-brown/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="absolute -inset-4 bg-gradient-to-br from-[#17773c]/20 to-[#17773c]/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <img
                 src={relaxedWomanImg}
                 alt="Mental wellness journey"
@@ -235,7 +235,7 @@ export default function AboutPage() {
           </p>
           <a
             href="/book"
-            className="group bg-white text-brown px-10 py-5 rounded-full font-semibold hover:shadow-2xl hover:-translate-y-1 transition-all inline-flex items-center gap-3"
+            className="group bg-white text-[#17773c] px-10 py-5 rounded-full font-semibold hover:shadow-2xl hover:-translate-y-1 transition-all inline-flex items-center gap-3"
             data-testid="link-cta-book"
           >
             Book Free Consultation{" "}

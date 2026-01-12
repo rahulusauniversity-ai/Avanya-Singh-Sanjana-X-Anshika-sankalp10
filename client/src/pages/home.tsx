@@ -23,12 +23,13 @@ import {
 } from "lucide-react";
 import psychologistImg from "@assets/generated_images/female_psychologist_portrait.png";
 import therapySessionImg from "@assets/generated_images/avanya_about1.jpg";
-import heroBgImg from "@assets/generated_images/avanaya_updatedhero.png";
+import heroBgImg from "@assets/generated_images/professional_indian_psychologist_portrait.png";
 import relaxedWomanImg from "@assets/generated_images/ChatGPT Image Jan 9, 2026, 03_10_00 PM.png";
 import supportiveTherapyImg from "@assets/generated_images/avanaya2.png";
 import motherDaughterImg from "@assets/generated_images/mother_daughter_happiness.png";
 import womanWorkingImg from "@assets/generated_images/woman_working_happily.png";
 import happyCoupleImg from "@assets/generated_images/happy_couple_embracing.png";
+import { motion } from "framer-motion";
 
 function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -94,7 +95,7 @@ function Header() {
             className="flex items-center gap-2"
             data-testid="link-logo"
           >
-            <div className="w-10 h-10 bg-brown rounded-full flex items-center justify-center">
+            <div className="w-10 h-10 bg-[#17773c] rounded-full flex items-center justify-center">
               <span className="text-white font-display text-xl">A</span>
             </div>
             <span className="font-display text-2xl text-foreground">
@@ -103,55 +104,57 @@ function Header() {
           </a>
           <div className="hidden lg:flex items-center gap-8">
             <a
-              href="#"
-              className="text-foreground hover:text-brown transition-colors font-medium"
+              href="/"
+              className="text-foreground hover:text-[#17773c] transition-colors font-medium"
               data-testid="link-home"
             >
               Home
             </a>
             <a
-              href="#about"
-              className="text-foreground hover:text-brown transition-colors font-medium"
+              href="/about"
+              className="text-foreground hover:text-[#17773c] transition-colors font-medium"
               data-testid="link-about"
             >
               About
             </a>
             <a
-              href="#services"
-              className="text-foreground hover:text-brown transition-colors font-medium"
+              href="/services"
+              className="text-foreground hover:text-[#17773c] transition-colors font-medium"
               data-testid="link-services"
             >
               Services
             </a>
             <a
-              href="#pricing"
-              className="text-foreground hover:text-brown transition-colors font-medium"
+              href="/pricing"
+              className="text-foreground hover:text-[#17773c] transition-colors font-medium"
               data-testid="link-pricing"
             >
               Pricing
             </a>
             <a
-              href="#blog"
-              className="text-foreground hover:text-brown transition-colors font-medium"
+              href="/blog"
+              className="text-foreground hover:text-[#17773c] transition-colors font-medium"
               data-testid="link-blog"
             >
               Blog
             </a>
             <a
-              href="#contact"
-              className="text-foreground hover:text-brown transition-colors font-medium"
+              href="/contact"
+              className="text-foreground hover:text-[#17773c] transition-colors font-medium"
               data-testid="link-contact"
             >
               Contact
             </a>
           </div>
           <div className="hidden lg:flex items-center gap-4">
-            <button
-              className="bg-brown text-white px-6 py-3 rounded-full font-medium hover:bg-brown-dark transition-colors"
+            <motion.button
+              className="bg-[#17773c] text-white px-6 py-3 rounded-full font-medium hover:bg-[#125e30] transition-all hover:shadow-lg"
               data-testid="button-appointment"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               Book Appointment
-            </button>
+            </motion.button>
           </div>
           <button
             className="lg:hidden p-2"
@@ -165,42 +168,42 @@ function Header() {
           <div className="lg:hidden bg-white border-t py-4 px-4">
             <div className="flex flex-col gap-4">
               <a
-                href="#"
-                className="text-foreground hover:text-brown transition-colors font-medium py-2"
+                href="/"
+                className="text-foreground hover:text-[#17773c] transition-colors font-medium py-2"
               >
                 Home
               </a>
               <a
-                href="#about"
-                className="text-foreground hover:text-brown transition-colors font-medium py-2"
+                href="/about"
+                className="text-foreground hover:text-[#17773c] transition-colors font-medium py-2"
               >
                 About
               </a>
               <a
-                href="#services"
-                className="text-foreground hover:text-brown transition-colors font-medium py-2"
+                href="/services"
+                className="text-foreground hover:text-[#17773c] transition-colors font-medium py-2"
               >
                 Services
               </a>
               <a
-                href="#pricing"
-                className="text-foreground hover:text-brown transition-colors font-medium py-2"
+                href="/pricing"
+                className="text-foreground hover:text-[#17773c] transition-colors font-medium py-2"
               >
                 Pricing
               </a>
               <a
-                href="#blog"
-                className="text-foreground hover:text-brown transition-colors font-medium py-2"
+                href="/blog"
+                className="text-foreground hover:text-[#17773c] transition-colors font-medium py-2"
               >
                 Blog
               </a>
               <a
-                href="#contact"
-                className="text-foreground hover:text-brown transition-colors font-medium py-2"
+                href="/contact"
+                className="text-foreground hover:text-[#17773c] transition-colors font-medium py-2"
               >
                 Contact
               </a>
-              <button className="bg-brown text-white px-6 py-3 rounded-full font-medium hover:bg-brown-dark transition-colors mt-2">
+              <button className="bg-[#17773c] text-white px-6 py-3 rounded-full font-medium hover:bg-[#125e30] transition-colors mt-2">
                 Book Appointment
               </button>
             </div>
@@ -212,83 +215,95 @@ function Header() {
 }
 
 function Hero() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700"
         style={{ backgroundImage: `url(${heroBgImg})` }}
       >
-        <div className="absolute inset-0 bg-black/50"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#17773c]/90 via-[#17773c]/70 to-transparent"></div>
       </div>
-
-      <button
-        className="absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
-        onClick={() => setCurrentSlide((prev) => (prev === 0 ? 2 : prev - 1))}
-        data-testid="button-hero-prev"
-      >
-        <ChevronRight size={20} className="rotate-180" />
-      </button>
-      <button
-        className="absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
-        onClick={() => setCurrentSlide((prev) => (prev === 2 ? 0 : prev + 1))}
-        data-testid="button-hero-next"
-      >
-        <ChevronRight size={20} />
-      </button>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 py-32 lg:py-40 w-full">
-        <div className="max-w-2xl">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-2 h-2 rounded-full bg-brown"></div>
-            <div className="w-12 h-[2px] bg-white/50"></div>
-            <p className="text-white/80 font-medium tracking-wide uppercase text-sm">
+        <motion.div 
+          className="max-w-2xl"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          <motion.div 
+            className="flex items-center gap-3 mb-6"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <div className="w-3 h-3 rounded-full bg-white animate-pulse"></div>
+            <div className="w-16 h-[2px] bg-white/60"></div>
+            <p className="text-white font-semibold tracking-wide uppercase text-sm">
               Best Psychologist in Indore
             </p>
-          </div>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6 text-white">
-            Transform your
+          </motion.div>
+          <motion.h1 
+            className="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6 text-white drop-shadow-lg"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          >
+            Transform Your
             <br />
-            <span className="italic text-white">Mindset & Achieve</span>
+            <span className="italic text-white/95">Mindset & Achieve</span>
             <br />
-            your Goals.
-          </h1>
-          <p className="text-white/70 text-lg mb-10 max-w-md">
-            Amazing therapies and advice to help you achieve your goals and
-            taking important decisions of your life.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <button
-              className="bg-brown text-white px-8 py-4 rounded-sm font-medium hover:bg-brown-dark transition-all hover:shadow-lg uppercase tracking-wide text-sm"
+            Your Goals.
+          </motion.h1>
+          <motion.p 
+            className="text-white/90 text-lg md:text-xl mb-10 max-w-lg leading-relaxed drop-shadow"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            Expert therapy and guidance to help you overcome challenges, 
+            build resilience, and live your best life.
+          </motion.p>
+          <motion.div 
+            className="flex flex-wrap gap-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+          >
+            <motion.button
+              className="bg-white text-[#17773c] px-8 py-4 rounded-full font-semibold hover:bg-white/90 transition-all hover:shadow-xl hover:-translate-y-1 uppercase tracking-wide text-sm"
               data-testid="button-book-session-hero"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               Book Session
-            </button>
-            <button
-              className="border border-white text-white px-8 py-4 rounded-sm font-medium hover:bg-white hover:text-foreground transition-all uppercase tracking-wide text-sm"
+            </motion.button>
+            <motion.button
+              className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-[#17773c] transition-all uppercase tracking-wide text-sm"
               data-testid="button-about-me"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
-              About Me
-            </button>
-          </div>
-        </div>
-
-        <div className="absolute bottom-8 left-4 lg:left-auto flex items-center gap-3">
-          <button
-            className={`w-3 h-3 rounded-full transition-colors ${currentSlide === 0 ? "bg-white" : "bg-white/30"}`}
-            onClick={() => setCurrentSlide(0)}
-          ></button>
-          <button
-            className={`w-3 h-3 rounded-full transition-colors ${currentSlide === 1 ? "bg-white" : "bg-white/30"}`}
-            onClick={() => setCurrentSlide(1)}
-          ></button>
-          <button
-            className={`w-3 h-3 rounded-full transition-colors ${currentSlide === 2 ? "bg-white" : "bg-white/30"}`}
-            onClick={() => setCurrentSlide(2)}
-          ></button>
-        </div>
+              Learn More
+            </motion.button>
+          </motion.div>
+        </motion.div>
       </div>
+
+      <motion.div 
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1 }}
+      >
+        <motion.div 
+          className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center pt-2"
+          animate={{ y: [0, 5, 0] }}
+          transition={{ repeat: Infinity, duration: 1.5 }}
+        >
+          <div className="w-1 h-2 bg-white rounded-full"></div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }
@@ -365,47 +380,29 @@ function Stats() {
   ];
 
   return (
-    <section className="bg-cream py-12 lg:py-16 relative overflow-hidden">
-      <div className="absolute left-0 top-0 bottom-0 w-32 opacity-10">
-        <svg viewBox="0 0 100 200" className="w-full h-full text-brown">
-          <path
-            d="M-20,100 Q30,50 20,0 Q60,50 40,100 Q60,150 20,200 Q30,150 -20,100"
-            fill="currentColor"
-          />
-        </svg>
-      </div>
-      <div className="absolute right-0 top-0 bottom-0 w-32 opacity-10">
-        <svg
-          viewBox="0 0 100 200"
-          className="w-full h-full text-brown transform rotate-180"
-        >
-          <path
-            d="M-20,100 Q30,50 20,0 Q60,50 40,100 Q60,150 20,200 Q30,150 -20,100"
-            fill="currentColor"
-          />
-        </svg>
-      </div>
+    <section className="bg-[#17773c] py-12 lg:py-16 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 relative z-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0">
           {stats.map((stat, index) => (
-            <div
+            <motion.div
               key={index}
-              className={`flex items-center gap-4 lg:gap-6 py-4 lg:py-0 ${index < stats.length - 1 ? "lg:border-r lg:border-brown/20" : ""} ${index < 2 ? "border-b lg:border-b-0 border-brown/20" : ""} lg:px-8 first:lg:pl-0 last:lg:pr-0`}
+              className={`flex items-center gap-4 lg:gap-6 py-4 lg:py-0 ${index < stats.length - 1 ? "lg:border-r lg:border-white/20" : ""} ${index < 2 ? "border-b lg:border-b-0 border-white/20" : ""} lg:px-8 first:lg:pl-0 last:lg:pr-0`}
               data-testid={`stat-${index}`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
             >
-              <div className="text-brown flex-shrink-0">{stat.icon}</div>
+              <div className="text-white flex-shrink-0">{stat.icon}</div>
               <div className="relative">
-                {index > 0 && (
-                  <div className="hidden lg:block absolute -left-8 top-0 w-1.5 h-1.5 rounded-full bg-brown"></div>
-                )}
-                <p className="font-display text-3xl lg:text-4xl xl:text-5xl text-brown">
+                <p className="font-display text-3xl lg:text-4xl xl:text-5xl text-white">
                   {stat.number}
                 </p>
-                <p className="text-brown/70 uppercase tracking-wider text-xs lg:text-sm">
+                <p className="text-white/80 uppercase tracking-wider text-xs lg:text-sm">
                   {stat.label}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -415,39 +412,56 @@ function Stats() {
 
 function About() {
   return (
-    <section id="about" className="py-10 bg-white">
+    <section id="about" className="py-16 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="relative">
+          <motion.div 
+            className="relative"
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
             <img
               src={therapySessionImg}
               alt="Therapy session"
-              className="rounded-2xl w-full h-full shadow-lg"
+              className="rounded-2xl w-full h-full shadow-xl"
               data-testid="img-about"
             />
-            <div className="absolute -bottom-6 -right-6 bg-brown text-white p-6 rounded-2xl max-w-[200px]">
+            <motion.div 
+              className="absolute -bottom-6 -right-6 bg-[#17773c] text-white p-6 rounded-2xl max-w-[200px] shadow-lg"
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              viewport={{ once: true }}
+            >
               <p className="font-display text-3xl mb-1">6+</p>
-              <p className="text-sm text-white/80">Years of Experience</p>
-            </div>
-          </div>
-          <div>
-            <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">
+              <p className="text-sm text-white/90">Years of Experience</p>
+            </motion.div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <p className="text-[#17773c] font-semibold mb-4 tracking-wide uppercase text-sm">
               About Us
             </p>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6 text-foreground">
               I'm Avanya Singh –<br />
-              <span className="text-brown">Expert Psychologist</span> from
+              <span className="text-[#17773c]">Expert Psychologist</span> from
               <br />
               Indore.
             </h2>
-            <div className="relative pl-6 border-l-2 border-brown mb-8">
+            <div className="relative pl-6 border-l-4 border-[#17773c] mb-8">
               <p className="text-muted-foreground text-lg italic">
                 "Helping individuals and families overcome challenges and
                 achieve emotional wellness through compassionate, evidence-based
                 therapy."
               </p>
             </div>
-            <p className="text-muted-foreground mb-6">
+            <p className="text-muted-foreground mb-6 leading-relaxed">
               With over 6 years of experience in clinical psychology, I
               specialize in helping individuals, couples, and families navigate
               life's challenges. My approach combines cognitive-behavioral
@@ -455,38 +469,36 @@ function About() {
               change.
             </p>
             <div className="grid sm:grid-cols-2 gap-4 mb-8">
-              <div className="flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full bg-brown/10 flex items-center justify-center">
-                  <Check size={14} className="text-brown" />
-                </div>
-                <span className="text-sm">Licensed Psychologist</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full bg-brown/10 flex items-center justify-center">
-                  <Check size={14} className="text-brown" />
-                </div>
-                <span className="text-sm">Evidence-Based Therapy</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full bg-brown/10 flex items-center justify-center">
-                  <Check size={14} className="text-brown" />
-                </div>
-                <span className="text-sm">Confidential Sessions</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full bg-brown/10 flex items-center justify-center">
-                  <Check size={14} className="text-brown" />
-                </div>
-                <span className="text-sm">Online & In-Person</span>
-              </div>
+              {[
+                "Licensed Psychologist",
+                "Evidence-Based Therapy",
+                "Confidential Sessions",
+                "Online & In-Person"
+              ].map((item, index) => (
+                <motion.div 
+                  key={index}
+                  className="flex items-center gap-3"
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <div className="w-6 h-6 rounded-full bg-[#17773c]/10 flex items-center justify-center">
+                    <Check size={14} className="text-[#17773c]" />
+                  </div>
+                  <span className="text-sm text-foreground">{item}</span>
+                </motion.div>
+              ))}
             </div>
-            <button
-              className="bg-brown text-white px-8 py-4 rounded-full font-medium hover:bg-brown-dark transition-all hover:shadow-lg inline-flex items-center gap-2"
+            <motion.button
+              className="bg-[#17773c] text-white px-8 py-4 rounded-full font-medium hover:bg-[#125e30] transition-all hover:shadow-xl inline-flex items-center gap-2"
               data-testid="button-learn-more"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               Learn More <ArrowRight size={18} />
-            </button>
-          </div>
+            </motion.button>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -494,80 +506,91 @@ function About() {
 }
 
 function Services() {
-  const mentalHealthConditions = [
-    "Depression",
-    "Anxiety & Overthinking",
-    "Emotional Outbursts",
-    "Stress Management",
-    "Trauma & Past Experiences",
-    "Relationship Issues",
-    "Postpartum Depression & Psychosis",
-    "Self-harm Recovery Support",
-  ];
-
-  const counsellingServices = [
-    "Psychological Counselling",
-    "Psychology Counselling",
-    "Individual Therapy",
-    "Emotional Support Therapy",
-    "Hypnotherapy (as applicable)",
-    "Youth & Adult Counselling",
-    "LGBTQ+ Affirmative Therapy",
+  const services = [
+    {
+      id: "depression",
+      name: "Depression Therapy",
+      description: "Comprehensive treatment for mood disorders and depressive episodes with personalized care.",
+      icon: Heart,
+    },
+    {
+      id: "anxiety",
+      name: "Anxiety & Stress",
+      description: "Techniques to manage worry, panic, and anxious thoughts effectively.",
+      icon: Heart,
+    },
+    {
+      id: "trauma",
+      name: "Trauma Recovery",
+      description: "Process and heal from traumatic events with specialized care and support.",
+      icon: Heart,
+    },
+    {
+      id: "relationship",
+      name: "Relationship Counseling",
+      description: "Build stronger connections and resolve conflicts in relationships.",
+      icon: Users,
+    },
+    {
+      id: "individual",
+      name: "Individual Therapy",
+      description: "One-on-one sessions tailored to your unique needs and personal goals.",
+      icon: User,
+    },
+    {
+      id: "family",
+      name: "Family Therapy",
+      description: "Build healthier family dynamics and improve communication together.",
+      icon: Users,
+    },
   ];
 
   return (
-    <section id="services" className="py-12 bg-cream">
-      <div className="max-w-5xl mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-          <div className="bg-white rounded-xl p-5 lg:p-6 shadow-sm hover:shadow-md transition-shadow">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-9 h-9 rounded-full bg-brown/10 flex items-center justify-center">
-                <Heart className="w-4 h-4 text-brown" />
+    <section id="services" className="py-16 lg:py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-4">
+        <motion.div 
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <p className="text-[#17773c] font-semibold mb-4 tracking-wide uppercase text-sm">
+            Our Services
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight text-foreground">
+            Expert Care for Your
+            <br />
+            <span className="text-[#17773c]">Mental Wellness</span>
+          </h2>
+        </motion.div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((service, index) => (
+            <motion.a
+              key={service.id}
+              href={`/services/${service.id}`}
+              className="group bg-white rounded-2xl p-6 border border-gray-100 hover:border-[#17773c]/30 hover:shadow-xl transition-all duration-300 block"
+              data-testid={`service-card-${index}`}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -8 }}
+            >
+              <div className="w-14 h-14 rounded-xl bg-[#17773c] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                <service.icon className="w-7 h-7 text-white" />
               </div>
-              <h3 className="font-display text-lg lg:text-xl">
-                Mental Health Conditions
+              <h3 className="font-display text-xl mb-3 group-hover:text-[#17773c] transition-colors">
+                {service.name}
               </h3>
-            </div>
-            <ul className="space-y-2.5">
-              {mentalHealthConditions.map((condition, index) => (
-                <li
-                  key={index}
-                  className="flex items-center gap-3 group cursor-pointer"
-                  data-testid={`condition-${index}`}
-                >
-                  <div className="w-1.5 h-1.5 rounded-full bg-brown group-hover:scale-150 transition-transform"></div>
-                  <span className="text-foreground/80 text-sm group-hover:text-brown transition-colors">
-                    {condition}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="bg-white rounded-xl p-5 lg:p-6 shadow-sm hover:shadow-md transition-shadow">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-9 h-9 rounded-full bg-brown/10 flex items-center justify-center">
-                <Users className="w-4 h-4 text-brown" />
+              <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                {service.description}
+              </p>
+              <div className="flex items-center gap-2 text-[#17773c] font-medium text-sm group-hover:gap-3 transition-all">
+                Learn More <ArrowRight size={16} />
               </div>
-              <h3 className="font-display text-lg lg:text-xl">
-                Counselling & Therapy Services
-              </h3>
-            </div>
-            <ul className="space-y-2.5">
-              {counsellingServices.map((service, index) => (
-                <li
-                  key={index}
-                  className="flex items-center gap-3 group cursor-pointer"
-                  data-testid={`therapy-${index}`}
-                >
-                  <div className="w-1.5 h-1.5 rounded-full bg-brown group-hover:scale-150 transition-transform"></div>
-                  <span className="text-foreground/80 text-sm group-hover:text-brown transition-colors">
-                    {service}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+            </motion.a>
+          ))}
         </div>
       </div>
     </section>
@@ -577,53 +600,66 @@ function Services() {
 function Inspiration() {
   const lessons = [
     {
-      icon: "🧠",
+      icon: Heart,
       title: "Cognitive Therapy",
       description: "Change negative thought patterns for better mental health.",
     },
     {
-      icon: "💬",
+      icon: Users,
       title: "Talk Therapy",
       description: "Express yourself in a safe, non-judgmental environment.",
     },
     {
-      icon: "🤝",
+      icon: Heart,
       title: "Couples Counseling",
       description: "Strengthen your relationship through better communication.",
     },
     {
-      icon: "👨‍👩‍👧",
+      icon: Users,
       title: "Family Therapy",
       description: "Build healthier family dynamics and resolve conflicts.",
     },
   ];
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-16 lg:py-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">
+        <motion.div 
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <p className="text-[#17773c] font-semibold mb-4 tracking-wide uppercase text-sm">
             Our Approach
           </p>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight text-foreground">
-            Magical & Inspirational lessons
+            Therapeutic Methods
             <br />
-            <span className="text-brown">for people seeking help.</span>
+            <span className="text-[#17773c]">For Lasting Change</span>
           </h2>
-        </div>
+        </motion.div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {lessons.map((lesson, index) => (
-            <div
+            <motion.div
               key={index}
-              className="text-center p-6 rounded-2xl bg-cream hover:bg-cream-dark transition-colors group"
+              className="text-center p-6 rounded-2xl bg-white hover:shadow-xl transition-all group border border-gray-100"
               data-testid={`lesson-card-${index}`}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -8 }}
             >
-              <div className="text-4xl mb-4">{lesson.icon}</div>
-              <h3 className="font-display text-xl mb-3">{lesson.title}</h3>
-              <p className="text-muted-foreground text-sm">
+              <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-[#17773c]/10 flex items-center justify-center group-hover:bg-[#17773c] transition-colors">
+                <lesson.icon className="w-8 h-8 text-[#17773c] group-hover:text-white transition-colors" />
+              </div>
+              <h3 className="font-display text-xl mb-3 group-hover:text-[#17773c] transition-colors">{lesson.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">
                 {lesson.description}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -633,19 +669,29 @@ function Inspiration() {
 
 function Appointment() {
   return (
-    <section className="py-10 bg-[#17773c]">
-      <div className="max-w-7xl mx-auto px-4">
+    <section className="py-16 lg:py-24 bg-[#17773c] relative overflow-hidden">
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-20 left-20 w-64 h-64 border border-white rounded-full"></div>
+        <div className="absolute bottom-20 right-20 w-80 h-80 border border-white rounded-full"></div>
+      </div>
+      <div className="max-w-7xl mx-auto px-4 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="text-white">
-            <p className="text-white font-medium mb-4 tracking-wide uppercase text-sm">
+          <motion.div 
+            className="text-white"
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <p className="text-white/80 font-semibold mb-4 tracking-wide uppercase text-sm">
               Open for Appointments
             </p>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6">
-              Benefits of psychological
+              Benefits of Psychological
               <br />
-              therapy by an expert.
+              Therapy by an Expert
             </h2>
-            <p className="text-white/70 mb-8">
+            <p className="text-white/80 mb-8 leading-relaxed">
               Professional psychological therapy can help you overcome
               challenges, improve relationships, and achieve a more fulfilling
               life. Our evidence-based approach ensures lasting positive change.
@@ -657,144 +703,153 @@ function Appointment() {
                 "Build healthy coping mechanisms",
                 "Enhance self-awareness and personal growth",
               ].map((benefit, index) => (
-                <div key={index} className="flex items-center gap-3">
-                  <div className="w-6 h-6 rounded-full bg-brown flex items-center justify-center">
-                    <Check size={14} className="text-white" />
+                <motion.div 
+                  key={index} 
+                  className="flex items-center gap-3"
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center">
+                    <Check size={14} className="text-[#17773c]" />
                   </div>
                   <span className="text-white/90">{benefit}</span>
-                </div>
+                </motion.div>
               ))}
             </div>
-            <button
-              className="bg-brown text-white px-8 py-4 rounded-full font-medium hover:bg-brown-dark transition-all hover:shadow-lg inline-flex items-center gap-2"
+            <motion.button
+              className="bg-white text-[#17773c] px-8 py-4 rounded-full font-semibold hover:bg-white/90 transition-all hover:shadow-xl inline-flex items-center gap-2"
               data-testid="button-book-session"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               Book a Session <ArrowRight size={18} />
-            </button>
-          </div>
-          <div className="relative">
+            </motion.button>
+          </motion.div>
+          <motion.div 
+            className="relative"
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
             <img
               src={motherDaughterImg}
               alt="Happy family"
-              className="rounded-2xl w-full h-auto shadow-lg"
+              className="rounded-2xl w-full h-auto shadow-2xl"
               data-testid="img-appointment"
             />
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
   );
 }
 
-function Pricing() {
-  const plans = [
+function Packages() {
+  const packages = [
     {
-      name: "Basic",
-      price: "₹1,500",
-      period: "per session",
-      description: "Perfect for individuals starting their journey.",
+      name: "Individual Sessions",
+      description: "Perfect for individuals starting their mental health journey.",
       features: [
-        "50 minute session",
-        "Initial assessment",
+        "50-60 minute sessions",
+        "Initial assessment included",
         "Personalized treatment plan",
-        "Email support",
+        "Email support between sessions",
+        "Flexible scheduling options",
       ],
       popular: false,
     },
     {
-      name: "Standard",
-      price: "₹200",
-      period: "per session",
-      description: "Our most popular option for comprehensive care.",
+      name: "Comprehensive Care",
+      description: "Our most popular option for ongoing comprehensive support.",
       features: [
-        "60 minute session",
-        "Initial assessment",
+        "Extended 60 minute sessions",
+        "Complete initial assessment",
         "Personalized treatment plan",
         "Priority scheduling",
         "Between-session support",
+        "Progress tracking",
       ],
       popular: true,
     },
     {
-      name: "Premium",
-      price: "₹500",
-      period: "monthly",
+      name: "Intensive Support",
       description: "All-inclusive care for those needing intensive support.",
       features: [
-        "4 sessions per month",
-        "Unlimited messaging",
-        "Crisis support",
+        "Multiple sessions per month",
+        "Unlimited messaging support",
+        "Crisis support access",
         "Family session included",
-        "Progress reports",
+        "Detailed progress reports",
+        "Resource library access",
       ],
       popular: false,
     },
   ];
 
   return (
-    <section id="pricing" className="py-20 bg-cream">
+    <section id="packages" className="py-16 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">
-            Pricing Plans
+        <motion.div 
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <p className="text-[#17773c] font-semibold mb-4 tracking-wide uppercase text-sm">
+            Our Packages
           </p>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight text-foreground">
-            Simple prices, flexible options,
+            Choose the Right Plan
             <br />
-            <span className="text-brown">a working budget.</span>
+            <span className="text-[#17773c]">For Your Needs</span>
           </h2>
-        </div>
+        </motion.div>
         <div className="grid md:grid-cols-3 gap-8">
-          {plans.map((plan, index) => (
-            <div
+          {packages.map((pkg, index) => (
+            <motion.div
               key={index}
-              className={`rounded-3xl p-8 ${plan.popular ? "bg-dark-brown text-white" : "bg-white"} relative overflow-hidden transition-transform hover:-translate-y-2`}
-              data-testid={`pricing-card-${index}`}
+              className={`rounded-3xl p-8 ${pkg.popular ? "bg-[#17773c] text-white shadow-2xl scale-105 z-10" : "bg-white border border-gray-200"} relative overflow-hidden`}
+              data-testid={`package-card-${index}`}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -8 }}
             >
-              {plan.popular && (
-                <div className="absolute top-4 right-4 bg-brown text-white text-xs px-3 py-1 rounded-full">
-                  Popular
+              {pkg.popular && (
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-white text-[#17773c] text-sm px-4 py-2 rounded-full shadow-lg font-semibold flex items-center gap-2">
+                  <Star size={14} className="fill-current" /> Recommended
                 </div>
               )}
-              <h3 className="font-display text-2xl mb-2">{plan.name}</h3>
-              <p
-                className={`text-sm mb-6 ${plan.popular ? "text-white/70" : "text-muted-foreground"}`}
-              >
-                {plan.description}
+              <h3 className="font-display text-2xl mb-3 mt-2">{pkg.name}</h3>
+              <p className={`text-sm mb-6 ${pkg.popular ? "text-white/80" : "text-muted-foreground"}`}>
+                {pkg.description}
               </p>
-              <div className="mb-6">
-                <span className="font-display text-5xl">{plan.price}</span>
-                <span
-                  className={`text-sm ${plan.popular ? "text-white/70" : "text-muted-foreground"}`}
-                >
-                  /{plan.period}
-                </span>
-              </div>
               <ul className="space-y-3 mb-8">
-                {plan.features.map((feature, i) => (
+                {pkg.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-3">
-                    <div
-                      className={`w-5 h-5 rounded-full ${plan.popular ? "bg-brown" : "bg-brown/10"} flex items-center justify-center`}
-                    >
-                      <Check
-                        size={12}
-                        className={plan.popular ? "text-white" : "text-brown"}
-                      />
+                    <div className={`w-5 h-5 rounded-full ${pkg.popular ? "bg-white/20" : "bg-[#17773c]/10"} flex items-center justify-center`}>
+                      <Check size={12} className={pkg.popular ? "text-white" : "text-[#17773c]"} />
                     </div>
-                    <span
-                      className={`text-sm ${plan.popular ? "text-white/90" : "text-foreground"}`}
-                    >
+                    <span className={`text-sm ${pkg.popular ? "text-white/90" : "text-foreground"}`}>
                       {feature}
                     </span>
                   </li>
                 ))}
               </ul>
-              <button
-                className={`w-full py-4 rounded-full font-medium transition-all ${plan.popular ? "bg-brown text-white hover:bg-brown-dark" : "border-2 border-brown text-brown hover:bg-brown hover:text-white"}`}
+              <motion.a
+                href="/book"
+                className={`w-full py-4 rounded-full font-medium transition-all block text-center ${pkg.popular ? "bg-white text-[#17773c] hover:bg-white/90" : "border-2 border-[#17773c] text-[#17773c] hover:bg-[#17773c] hover:text-white"}`}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
                 Get Started
-              </button>
-            </div>
+              </motion.a>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -803,59 +858,122 @@ function Pricing() {
 }
 
 function Testimonial() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  
+  const testimonials = [
+    {
+      quote: "Avanya is a life changer - having magical skills for helping people with their problems. Her compassionate approach made all the difference.",
+      name: "Sarah Khan",
+      role: "Marketing Executive",
+    },
+    {
+      quote: "The therapy sessions have been transformative. I've learned to manage my anxiety and live a more fulfilling life. Highly recommended!",
+      name: "Rahul Sharma",
+      role: "Software Engineer",
+    },
+    {
+      quote: "I was skeptical at first, but after just a few sessions, I noticed significant improvements in my mental health and relationships.",
+      name: "Priya Patel",
+      role: "Business Owner",
+    },
+    {
+      quote: "Avanya's professional yet warm approach helped me work through trauma I'd been carrying for years. Forever grateful.",
+      name: "Amit Joshi",
+      role: "Teacher",
+    },
+  ];
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+  };
+
   return (
-    <section className="py-20 bg-white">
+    <section className="py-16 lg:py-24 bg-[#17773c]">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="order-2 lg:order-1">
-            <div className="bg-cream rounded-3xl p-8 lg:p-12">
-              <div className="flex items-center gap-1 mb-6">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    size={20}
-                    className="fill-yellow-400 text-yellow-400"
-                  />
-                ))}
+        <motion.div 
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <p className="text-white/80 font-semibold mb-4 tracking-wide uppercase text-sm">
+            Testimonials
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight text-white">
+            What Our Clients Say
+          </h2>
+        </motion.div>
+        
+        <div className="relative max-w-4xl mx-auto">
+          <motion.div 
+            className="bg-white rounded-3xl p-8 lg:p-12 shadow-xl"
+            key={currentIndex}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <div className="flex items-center gap-1 mb-6 justify-center">
+              {[...Array(5)].map((_, i) => (
+                <Star
+                  key={i}
+                  size={24}
+                  className="fill-[#17773c] text-[#17773c]"
+                />
+              ))}
+            </div>
+            <p className="font-display text-xl lg:text-2xl mb-8 leading-relaxed text-center text-foreground">
+              "{testimonials[currentIndex].quote}"
+            </p>
+            <div className="flex items-center justify-center gap-4">
+              <div className="w-14 h-14 rounded-full bg-[#17773c]/10 flex items-center justify-center">
+                <User className="w-6 h-6 text-[#17773c]" />
               </div>
-              <p className="font-display text-2xl lg:text-3xl mb-8 leading-relaxed">
-                "Avanya is a life changer - having
-                <br />
-                magical skills for helping people
-                <br />
-                with their problems."
-              </p>
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-brown/20"></div>
-                <div>
-                  <p className="font-semibold">Sarah Khan</p>
-                  <p className="text-muted-foreground text-sm">
-                    Marketing Executive
-                  </p>
-                </div>
+              <div className="text-left">
+                <p className="font-semibold text-foreground">{testimonials[currentIndex].name}</p>
+                <p className="text-muted-foreground text-sm">
+                  {testimonials[currentIndex].role}
+                </p>
               </div>
             </div>
-          </div>
-          <div className="order-1 lg:order-2">
-            <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">
-              Testimonials
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6 text-foreground">
-              An amazing tagline for
-              <br />
-              <span className="text-brown">your greatness.</span>
-            </h2>
-            <p className="text-muted-foreground mb-8">
-              Hear from our clients who have experienced transformation through
-              our therapy services. Their stories inspire us to continue our
-              mission of helping others.
-            </p>
-            <button
-              className="bg-brown text-white px-8 py-4 rounded-full font-medium hover:bg-brown-dark transition-all hover:shadow-lg inline-flex items-center gap-2"
-              data-testid="button-view-testimonials"
+          </motion.div>
+          
+          <div className="flex justify-center items-center gap-4 mt-8">
+            <motion.button
+              onClick={prevSlide}
+              className="w-12 h-12 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              data-testid="button-testimonial-prev"
             >
-              View All Testimonials <ArrowRight size={18} />
-            </button>
+              <ChevronRight size={24} className="rotate-180" />
+            </motion.button>
+            
+            <div className="flex gap-2">
+              {testimonials.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentIndex(index)}
+                  className={`w-3 h-3 rounded-full transition-all ${
+                    index === currentIndex ? "bg-white w-8" : "bg-white/40 hover:bg-white/60"
+                  }`}
+                />
+              ))}
+            </div>
+            
+            <motion.button
+              onClick={nextSlide}
+              className="w-12 h-12 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              data-testid="button-testimonial-next"
+            >
+              <ChevronRight size={24} />
+            </motion.button>
           </div>
         </div>
       </div>
@@ -887,46 +1005,57 @@ function Blog() {
   ];
 
   return (
-    <section id="blog" className="py-20 bg-cream">
+    <section id="blog" className="py-16 lg:py-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">
+        <motion.div 
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <p className="text-[#17773c] font-semibold mb-4 tracking-wide uppercase text-sm">
             Our Blog
           </p>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight text-foreground">
-            Stay Motivated, read the
+            Stay Motivated, Read the
             <br />
-            <span className="text-brown">weekly blog articles.</span>
+            <span className="text-[#17773c]">Weekly Blog Articles</span>
           </h2>
-        </div>
+        </motion.div>
         <div className="grid md:grid-cols-3 gap-8">
           {posts.map((post, index) => (
-            <article
+            <motion.article
               key={index}
-              className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-shadow group"
+              className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group"
               data-testid={`blog-card-${index}`}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -8 }}
             >
               <div className="aspect-[16/10] overflow-hidden">
                 <img
                   src={post.image}
                   alt={post.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
               </div>
               <div className="p-6">
-                <p className="text-brown text-sm mb-2">{post.date}</p>
-                <h3 className="font-display text-xl mb-3">{post.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4">
+                <p className="text-[#17773c] text-sm font-medium mb-2">{post.date}</p>
+                <h3 className="font-display text-xl mb-3 group-hover:text-[#17773c] transition-colors">{post.title}</h3>
+                <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
                   {post.excerpt}
                 </p>
                 <a
                   href="#"
-                  className="text-brown font-medium inline-flex items-center gap-2 hover:gap-3 transition-all text-sm"
+                  className="text-[#17773c] font-semibold inline-flex items-center gap-2 group-hover:gap-3 transition-all text-sm"
                 >
                   Read More <ChevronRight size={16} />
                 </a>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
@@ -945,17 +1074,17 @@ function BookingSection() {
             className="w-full h-full object-cover absolute inset-0"
             data-testid="img-booking"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#17773c]/90 via-[#17773c]/60 to-[#17773c]/30"></div>
           <div className="absolute bottom-8 left-8 right-8 text-white">
-            <div className="w-14 h-14 rounded-full bg-brown flex items-center justify-center mb-6">
-              <Calendar className="w-6 h-6 text-white" />
+            <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center mb-6">
+              <Calendar className="w-6 h-6 text-[#17773c]" />
             </div>
             <h3 className="font-display text-2xl lg:text-[28px] leading-snug">
               Submit your details to
               <br />
               book yourself an online
               <br />
-              <span className="italic text-brown">consultation now.</span>
+              <span className="italic text-white/90">consultation now.</span>
             </h3>
           </div>
         </div>
@@ -970,7 +1099,7 @@ function BookingSection() {
                 <input
                   type="text"
                   placeholder="Enter Full Name"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:border-brown text-sm bg-white"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] text-sm bg-white"
                   data-testid="input-booking-name"
                 />
               </div>
@@ -981,7 +1110,7 @@ function BookingSection() {
                 <input
                   type="tel"
                   placeholder="+64 ( __ ) ____ - ____"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:border-brown text-sm bg-white"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] text-sm bg-white"
                   data-testid="input-booking-phone"
                 />
               </div>
@@ -993,7 +1122,7 @@ function BookingSection() {
               </label>
               <div className="relative">
                 <select
-                  className="w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:border-brown bg-white text-sm appearance-none cursor-pointer pr-10"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] bg-white text-sm appearance-none cursor-pointer pr-10"
                   data-testid="select-booking-program"
                 >
                   <option>Dating & Relationships</option>
@@ -1012,7 +1141,7 @@ function BookingSection() {
                 </label>
                 <div className="relative">
                   <select
-                    className="w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:border-brown bg-white text-sm appearance-none cursor-pointer pr-10"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] bg-white text-sm appearance-none cursor-pointer pr-10"
                     data-testid="select-booking-type"
                   >
                     <option>Individual - $250</option>
@@ -1029,28 +1158,30 @@ function BookingSection() {
                 <input
                   type="date"
                   placeholder="mm/dd/yyyy"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-none focus:outline-none focus:border-brown text-sm bg-white"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] text-sm bg-white"
                   data-testid="input-booking-date"
                 />
               </div>
             </div>
 
-            <button
+            <motion.button
               type="submit"
-              className="w-full bg-brown text-white py-4 rounded-none font-medium hover:bg-brown-dark transition-all uppercase tracking-widest text-sm"
+              className="w-full bg-[#17773c] text-white py-4 rounded-lg font-medium hover:bg-[#125e30] transition-all uppercase tracking-widest text-sm"
               data-testid="button-book-online"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
               Book Online Now
-            </button>
+            </motion.button>
           </form>
         </div>
       </div>
 
-      <div className="bg-cream py-16 lg:py-20">
+      <div className="bg-gray-50 py-16 lg:py-20">
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-12 lg:gap-16">
             <div className="flex items-start gap-5">
-              <div className="text-brown flex-shrink-0">
+              <div className="text-[#17773c] flex-shrink-0">
                 <svg viewBox="0 0 48 48" fill="none" className="w-12 h-12">
                   <rect
                     x="8"
@@ -1090,7 +1221,7 @@ function BookingSection() {
                 </p>
                 <a
                   href="#"
-                  className="text-brown font-medium text-sm underline underline-offset-4 hover:no-underline"
+                  className="text-[#17773c] font-medium text-sm underline underline-offset-4 hover:no-underline"
                 >
                   Request Quote
                 </a>
@@ -1098,7 +1229,7 @@ function BookingSection() {
             </div>
 
             <div className="flex items-start gap-5">
-              <div className="text-brown flex-shrink-0">
+              <div className="text-[#17773c] flex-shrink-0">
                 <svg viewBox="0 0 48 48" fill="none" className="w-12 h-12">
                   <circle
                     cx="24"
@@ -1145,7 +1276,7 @@ function BookingSection() {
                 </p>
                 <a
                   href="#"
-                  className="text-brown font-medium text-sm underline underline-offset-4 hover:no-underline"
+                  className="text-[#17773c] font-medium text-sm underline underline-offset-4 hover:no-underline"
                 >
                   Get Direction
                 </a>
@@ -1153,7 +1284,7 @@ function BookingSection() {
             </div>
 
             <div className="flex items-start gap-5">
-              <div className="text-brown flex-shrink-0">
+              <div className="text-[#17773c] flex-shrink-0">
                 <svg viewBox="0 0 48 48" fill="none" className="w-12 h-12">
                   <circle
                     cx="24"
@@ -1199,11 +1330,16 @@ function BookingSection() {
 
 function Newsletter() {
   return (
-    <section className="py-20 bg-dark-brown">
+    <section className="py-20 bg-[#17773c]">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <p className="text-brown font-medium mb-4 tracking-wide uppercase text-sm">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <p className="text-white/80 font-medium mb-4 tracking-wide uppercase text-sm">
               Newsletter
             </p>
             <h2 className="font-display text-3xl md:text-4xl text-white leading-tight">
@@ -1211,24 +1347,31 @@ function Newsletter() {
               <br />
               straight to your inbox.
             </h2>
-          </div>
-          <div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
             <form className="flex flex-col sm:flex-row gap-4">
               <input
                 type="email"
                 placeholder="Enter your email address"
-                className="flex-1 px-6 py-4 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:border-brown"
+                className="flex-1 px-6 py-4 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:border-white"
                 data-testid="input-email-newsletter"
               />
-              <button
+              <motion.button
                 type="submit"
-                className="bg-brown text-white px-8 py-4 rounded-full font-medium hover:bg-brown-dark transition-all whitespace-nowrap"
+                className="bg-white text-[#17773c] px-8 py-4 rounded-full font-medium hover:bg-white/90 transition-all whitespace-nowrap"
                 data-testid="button-subscribe"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
                 Subscribe
-              </button>
+              </motion.button>
             </form>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -1237,47 +1380,47 @@ function Newsletter() {
 
 function Footer() {
   return (
-    <footer id="contact" className="bg-dark pt-20 pb-8">
+    <footer id="contact" className="bg-[#0d5a2a] pt-20 pb-8">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div>
             <div className="flex items-center gap-2 mb-6">
-              <div className="w-10 h-10 bg-brown rounded-full flex items-center justify-center">
-                <span className="text-white font-display text-xl">A</span>
+              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                <span className="text-[#17773c] font-display text-xl">A</span>
               </div>
               <span className="font-display text-2xl text-white">
                 Avanya Singh
               </span>
             </div>
-            <p className="text-white/60 mb-6">
+            <p className="text-white/70 mb-6">
               Professional psychological services to help you achieve emotional
               well-being and personal growth.
             </p>
             <div className="flex items-center gap-4">
               <a
                 href="#"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brown transition-colors"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-[#17773c] transition-colors"
                 data-testid="footer-link-facebook"
               >
                 <Facebook size={18} />
               </a>
               <a
                 href="#"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brown transition-colors"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-[#17773c] transition-colors"
                 data-testid="footer-link-twitter"
               >
                 <Twitter size={18} />
               </a>
               <a
                 href="#"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brown transition-colors"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-[#17773c] transition-colors"
                 data-testid="footer-link-instagram"
               >
                 <Instagram size={18} />
               </a>
               <a
                 href="#"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brown transition-colors"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-[#17773c] transition-colors"
                 data-testid="footer-link-linkedin"
               >
                 <Linkedin size={18} />
@@ -1300,7 +1443,7 @@ function Footer() {
                 <li key={link}>
                   <a
                     href="#"
-                    className="text-white/60 hover:text-brown transition-colors"
+                    className="text-white/70 hover:text-white transition-colors"
                   >
                     {link}
                   </a>
@@ -1324,7 +1467,7 @@ function Footer() {
                 <li key={link}>
                   <a
                     href="#"
-                    className="text-white/60 hover:text-brown transition-colors"
+                    className="text-white/70 hover:text-white transition-colors"
                   >
                     {link}
                   </a>
@@ -1338,22 +1481,22 @@ function Footer() {
             </h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <MapPin size={20} className="text-brown mt-1 flex-shrink-0" />
+                <MapPin size={20} className="text-white mt-1 flex-shrink-0" />
                 <span className="text-white/60">
                   Bajaj Mansion Building, Paraspar Nagar, Ring Road, Pre Conco
                   Nagar, Sudama Nagar, Indore, Madhya Pradesh – 452009, India
                 </span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone size={20} className="text-brown flex-shrink-0" />
+                <Phone size={20} className="text-white flex-shrink-0" />
                 <span className="text-white/60">+91 70245 52084</span>
               </li>
               <li className="flex items-center gap-3">
-                <Mail size={20} className="text-brown flex-shrink-0" />
+                <Mail size={20} className="text-white flex-shrink-0" />
                 <span className="text-white/60">info@psychare.com</span>
               </li>
               <li className="flex items-center gap-3">
-                <Clock size={20} className="text-brown flex-shrink-0" />
+                <Clock size={20} className="text-white flex-shrink-0" />
                 <span className="text-white/60">Mon - Fri: 9AM - 6PM</span>
               </li>
             </ul>
@@ -1392,7 +1535,7 @@ export default function Home() {
       <Services />
       <Inspiration />
       <Appointment />
-      <Pricing />
+      <Packages />
       <Testimonial />
       <Blog />
       <BookingSection />

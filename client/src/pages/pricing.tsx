@@ -1,11 +1,11 @@
-import { ArrowRight, Check, X, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Check, Sparkles, Star } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function PricingPage() {
   const plans = [
     {
       name: "Basic",
-      price: "₹1,500",
-      period: "per session",
+      tagline: "Individual Starter",
       description: "Perfect for individuals starting their mental health journey.",
       features: [
         { text: "50 minute session", included: true },
@@ -16,13 +16,10 @@ export default function PricingPage() {
         { text: "Priority scheduling", included: false },
       ],
       popular: false,
-      gradient: "from-gray-50 to-white",
-      buttonStyle: "border-2 border-brown text-brown hover:bg-brown hover:text-white",
     },
     {
       name: "Standard",
-      price: "₹2,500",
-      period: "per session",
+      tagline: "Most Popular",
       description: "Our most popular option for comprehensive care.",
       features: [
         { text: "60 minute session", included: true },
@@ -33,13 +30,10 @@ export default function PricingPage() {
         { text: "Priority scheduling", included: true },
       ],
       popular: true,
-      gradient: "from-brown via-brown-dark to-[#17773c]",
-      buttonStyle: "bg-white text-brown hover:bg-cream",
     },
     {
       name: "Premium",
-      price: "₹8,000",
-      period: "monthly",
+      tagline: "Comprehensive Care",
       description: "All-inclusive care for those needing intensive support.",
       features: [
         { text: "4 sessions per month", included: true },
@@ -50,9 +44,13 @@ export default function PricingPage() {
         { text: "Therapy resources library", included: true },
       ],
       popular: false,
-      gradient: "from-gray-50 to-white",
-      buttonStyle: "border-2 border-brown text-brown hover:bg-brown hover:text-white",
     },
+  ];
+
+  const packages = [
+    { name: "Couples Therapy", desc: "75-minute session for couples working on their relationship." },
+    { name: "Family Therapy", desc: "90-minute session for families addressing dynamics and communication." },
+    { name: "Group Therapy", desc: "Per person, 90-minute group sessions on specific topics." },
   ];
 
   const faqs = [
@@ -65,24 +63,29 @@ export default function PricingPage() {
   return (
     <div className="min-h-screen">
       <section className="relative py-14 lg:py-6 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-cream via-white to-brown/5"></div>
-        <div className="absolute top-20 right-20 w-72 h-72 bg-brown/10 rounded-full blur-3xl"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
+        <div className="absolute top-20 right-20 w-72 h-72 bg-[#17773c]/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
         <div className="max-w-6xl mx-auto px-4 relative z-10">
-          <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
-              <Sparkles className="w-4 h-4 text-brown" />
-              <span className="text-brown font-medium text-lg">Pricing Plans</span>
+          <motion.div 
+            className="text-center"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#17773c]/10 rounded-full mb-6">
+              <Sparkles className="w-4 h-4 text-[#17773c]" />
+              <span className="text-[#17773c] font-medium text-lg">Our Packages</span>
             </div>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-1">
-              Simple Prices, Flexible
+              Therapy Packages, Flexible
               <br />
-              <span className="text-transparent bg-clip-text bg-[#17773c] italic">Options</span>
+              <span className="text-[#17773c] italic">Options</span>
             </h1>
-            <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
-              Transparent pricing with no hidden fees. Choose the plan that works best for your needs.
+            <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
+              Choose the package that works best for your needs. Contact us for detailed pricing information.
             </p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -90,106 +93,132 @@ export default function PricingPage() {
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-8 lg:gap-6">
             {plans.map((plan, index) => (
-              <div
+              <motion.div
                 key={index}
                 className={`relative rounded-3xl p-8 ${
                   plan.popular 
-                    ? `bg-[#17773c]  text-white shadow-2xl shadow-brown/20 scale-105 z-10` 
-                    : "bg-white border border-gray-200 hover:border-brown/30 hover:shadow-xl"
-                } transition-all duration-300 hover:-translate-y-2`}
+                    ? `bg-[#17773c] text-white shadow-2xl shadow-[#17773c]/20 scale-105 z-10` 
+                    : "bg-white border border-gray-200 hover:border-[#17773c]/30 hover:shadow-xl"
+                } transition-all duration-300`}
                 data-testid={`pricing-card-${index}`}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -8 }}
               >
                 {plan.popular && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white text-brown text-sm px-4 py-2 rounded-full shadow-lg font-medium">
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white text-[#17773c] text-sm px-4 py-2 rounded-full shadow-lg font-medium">
                     <Star size={14} className="fill-current" /> Most Popular
                   </div>
                 )}
                 <div className="mb-8">
                   <h3 className="font-display text-2xl mb-2">{plan.name}</h3>
-                  <p className={`text-sm mb-6 ${plan.popular ? "text-white/70" : "text-muted-foreground"}`}>
+                  <p className={`text-sm ${plan.popular ? "text-white/80" : "text-[#17773c] font-medium"}`}>
+                    {plan.tagline}
+                  </p>
+                  <p className={`text-sm mt-4 ${plan.popular ? "text-white/70" : "text-muted-foreground"}`}>
                     {plan.description}
                   </p>
-                  <div className="flex items-baseline gap-1">
-                    <span className="font-display text-5xl">{plan.price}</span>
-                    <span className={`text-sm ${plan.popular ? "text-white/70" : "text-muted-foreground"}`}>
-                      /{plan.period}
-                    </span>
-                  </div>
                 </div>
                 <ul className="space-y-4 mb-8">
                   {plan.features.map((feature, i) => (
                     <li key={i} className="flex items-center gap-3">
-                      {feature.included ? (
-                        <div className={`w-6 h-6 rounded-full ${plan.popular ? "bg-white/20" : "bg-brown/10"} flex items-center justify-center`}>
-                          <Check size={14} className={plan.popular ? "text-white" : "text-brown"} />
-                        </div>
-                      ) : (
-                        <div className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center">
-                          <X size={14} className="text-gray-400" />
-                        </div>
-                      )}
-                      <span className={`text-sm ${!feature.included ? "text-gray-400 line-through" : plan.popular ? "text-white/90" : "text-foreground"}`}>
+                      <div className={`w-6 h-6 rounded-full ${
+                        feature.included 
+                          ? (plan.popular ? "bg-white/20" : "bg-[#17773c]/10") 
+                          : "bg-gray-100"
+                      } flex items-center justify-center`}>
+                        <Check size={14} className={
+                          feature.included 
+                            ? (plan.popular ? "text-white" : "text-[#17773c]")
+                            : "text-gray-400"
+                        } />
+                      </div>
+                      <span className={`text-sm ${
+                        !feature.included 
+                          ? "text-gray-400 line-through" 
+                          : plan.popular ? "text-white/90" : "text-foreground"
+                      }`}>
                         {feature.text}
                       </span>
                     </li>
                   ))}
                 </ul>
-                <a
+                <motion.a
                   href="/book"
-                  className={`w-full py-4 rounded-full font-medium transition-all block text-center ${plan.buttonStyle}`}
+                  className={`w-full py-4 rounded-full font-medium transition-all block text-center ${
+                    plan.popular 
+                      ? "bg-white text-[#17773c] hover:bg-white/90" 
+                      : "border-2 border-[#17773c] text-[#17773c] hover:bg-[#17773c] hover:text-white"
+                  }`}
                   data-testid={`button-plan-${index}`}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  Get Started
-                </a>
-              </div>
+                  Contact Us
+                </motion.a>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 lg:py-28 bg-gradient-to-b from-cream to-white relative overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-brown/20 to-transparent"></div>
+      <section className="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-[#17773c]/20 to-transparent"></div>
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16">
-            <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
-                <span className="text-brown font-medium text-sm">Special Packages</span>
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#17773c]/10 rounded-full mb-6">
+                <span className="text-[#17773c] font-medium text-sm">Special Packages</span>
               </div>
               <h2 className="font-display text-3xl md:text-4xl leading-tight mb-8">
-                Couple & Family <span className="text-brown italic">Packages</span>
+                Couple & Family <span className="text-[#17773c] italic">Packages</span>
               </h2>
               <div className="space-y-4">
-                {[
-                  { name: "Couples Therapy", price: "₹3,500", desc: "75-minute session for couples working on their relationship." },
-                  { name: "Family Therapy", price: "₹4,500", desc: "90-minute session for families addressing dynamics and communication." },
-                  { name: "Group Therapy", price: "₹800", desc: "Per person, 90-minute group sessions on specific topics." },
-                ].map((pkg, index) => (
-                  <div key={index} className="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all border border-gray-100 hover:border-brown/20">
-                    <div className="flex justify-between items-center mb-2">
-                      <h3 className="font-display text-xl group-hover:text-brown transition-colors">{pkg.name}</h3>
-                      <span className="font-display text-2xl text-transparent bg-clip-text bg-gradient-to-r from-brown to-[#17773c]">{pkg.price}</span>
-                    </div>
+                {packages.map((pkg, index) => (
+                  <motion.div 
+                    key={index} 
+                    className="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all border border-gray-100 hover:border-[#17773c]/20"
+                    whileHover={{ y: -4 }}
+                  >
+                    <h3 className="font-display text-xl group-hover:text-[#17773c] transition-colors mb-2">{pkg.name}</h3>
                     <p className="text-muted-foreground text-sm">{pkg.desc}</p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
-            </div>
-            <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-brown/10 rounded-full mb-6">
-                <span className="text-brown font-medium text-sm">FAQ</span>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#17773c]/10 rounded-full mb-6">
+                <span className="text-[#17773c] font-medium text-sm">FAQ</span>
               </div>
               <h2 className="font-display text-3xl md:text-4xl leading-tight mb-8">
-                Common <span className="text-brown italic">Questions</span>
+                Common <span className="text-[#17773c] italic">Questions</span>
               </h2>
               <div className="space-y-4">
                 {faqs.map((faq, index) => (
-                  <div key={index} className="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all border border-gray-100" data-testid={`faq-${index}`}>
-                    <h3 className="font-display text-lg mb-2 group-hover:text-brown transition-colors">{faq.q}</h3>
+                  <motion.div 
+                    key={index} 
+                    className="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all border border-gray-100" 
+                    data-testid={`faq-${index}`}
+                    whileHover={{ y: -4 }}
+                  >
+                    <h3 className="font-display text-lg mb-2 group-hover:text-[#17773c] transition-colors">{faq.q}</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed">{faq.a}</p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -199,21 +228,29 @@ export default function PricingPage() {
           <div className="absolute top-20 left-20 w-40 h-40 border border-white rounded-full"></div>
           <div className="absolute bottom-20 right-20 w-60 h-60 border border-white rounded-full"></div>
         </div>
-        <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
+        <motion.div 
+          className="max-w-4xl mx-auto px-4 text-center relative z-10"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6 text-white">
             Start Your Free Consultation
           </h2>
           <p className="text-white/80 mb-10 max-w-2xl mx-auto text-lg leading-relaxed">
-            Not sure which plan is right for you? Book a free 30-minute consultation and we'll help you find the perfect fit.
+            Not sure which package is right for you? Book a free 30-minute consultation and we'll help you find the perfect fit.
           </p>
-          <a
+          <motion.a
             href="/book"
-            className="group bg-white text-[#17773c] px-10 py-5 rounded-full font-semibold hover:shadow-2xl hover:-translate-y-1 transition-all inline-flex items-center gap-3"
+            className="group bg-white text-[#17773c] px-10 py-5 rounded-full font-semibold hover:shadow-2xl transition-all inline-flex items-center gap-3"
             data-testid="link-cta-book"
+            whileHover={{ scale: 1.05, y: -4 }}
+            whileTap={{ scale: 0.95 }}
           >
             Book Free Consultation <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-          </a>
-        </div>
+          </motion.a>
+        </motion.div>
       </section>
     </div>
   );

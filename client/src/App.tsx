@@ -8,6 +8,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import AboutPage from "@/pages/about";
 import ServicesPage from "@/pages/services";
+import ServiceDetailPage from "@/pages/service-detail";
 import PricingPage from "@/pages/pricing";
 import BlogPage from "@/pages/blog";
 import ContactPage from "@/pages/contact";
@@ -20,6 +21,7 @@ function Router() {
         <Route path="/" component={Home}/>
         <Route path="/about" component={AboutPage}/>
         <Route path="/services" component={ServicesPage}/>
+        <Route path="/services/:id" component={ServiceDetailPage}/>
         <Route path="/pricing" component={PricingPage}/>
         <Route path="/blog" component={BlogPage}/>
         <Route path="/contact" component={ContactPage}/>
