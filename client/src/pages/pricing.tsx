@@ -86,7 +86,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="py-4 lg:py-4 bg-white relative overflow-hidden">
+      <section className="py-4 lg:py-14 bg-white relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-8 lg:gap-6">
             {plans.map((plan, index) => (
@@ -94,7 +94,7 @@ export default function PricingPage() {
                 key={index}
                 className={`relative rounded-3xl p-8 ${
                   plan.popular 
-                    ? `bg-gradient-to-br ${plan.gradient} text-white shadow-2xl shadow-brown/20 scale-105 z-10` 
+                    ? `bg-[#17773c]  text-white shadow-2xl shadow-brown/20 scale-105 z-10` 
                     : "bg-white border border-gray-200 hover:border-brown/30 hover:shadow-xl"
                 } transition-all duration-300 hover:-translate-y-2`}
                 data-testid={`pricing-card-${index}`}

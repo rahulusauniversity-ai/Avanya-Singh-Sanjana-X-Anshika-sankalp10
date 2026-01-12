@@ -9,7 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-import therapistImg from "@assets/image_1767950762197.png";
+import therapistImg from "@assets/avanya.about.jpg";
 import relaxedWomanImg from "@assets/generated_images/relaxed_happy_woman.png";
 
 export default function AboutPage() {
@@ -51,7 +51,7 @@ export default function AboutPage() {
                 <img
                   src={therapistImg}
                   alt="Dr. Avanya - Lead Therapist"
-                  className="rounded-3xl w-full shadow-2xl"
+                  className="rounded-3xl w-140 h-150 shadow-2xl"
                   data-testid="img-therapist-about"
                 />
                 <div className="absolute -bottom-14 -right-8 bg-[#17773c] text-white p-8 rounded-3xl shadow-xl hidden md:block">
@@ -120,7 +120,7 @@ export default function AboutPage() {
           <div className="text-center mb-16">
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-4">
               Our{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brown to-[#17773c]">
+              <span className="text-transparent bg-clip-text bg-[#17773c]">
                 Values
               </span>
             </h2>

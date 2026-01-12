@@ -109,7 +109,7 @@ export default function BookPage() {
 
   return (
     <div className="min-h-screen">
-      <section className="relative py-24 lg:py-32 overflow-hidden">
+      <section className="relative py-24 lg:py-8 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-cream via-white to-brown/5"></div>
         <div className="absolute top-20 right-20 w-72 h-72 bg-brown/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
