@@ -49,28 +49,28 @@ export default function Header() {
           </div>
           <div className="flex items-center">
             <a
-              href="#"
+              href="https://www.facebook.com/profile.php?id=61586431262015"
               className="w-11 h-11 flex items-center justify-center hover:text-white/80 transition-colors"
               data-testid="link-facebook"
             >
               <Facebook size={16} />
             </a>
-            <a
+            {/* <a
               href="#"
               className="w-11 h-11 flex items-center justify-center hover:text-white/80 transition-colors"
               data-testid="link-twitter"
             >
               <Twitter size={16} />
-            </a>
+            </a> */}
             <a
-              href="#"
+              href="https://www.instagram.com/avanyasinghpsychologist/"
               className="w-11 h-11 flex items-center justify-center hover:text-white/80 transition-colors"
               data-testid="link-instagram"
             >
               <Instagram size={16} />
             </a>
             <a
-              href="#"
+              href="https://www.linkedin.com/in/avanya-singh-367391376?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
               className="hidden sm:flex w-11 h-11 items-center justify-center hover:text-white/80 transition-colors"
               data-testid="link-linkedin"
             >
