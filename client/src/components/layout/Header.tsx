@@ -44,7 +44,7 @@ export default function Header() {
               data-testid="link-email"
             >
               <Mail size={14} />
-              <span>info@psychare.com</span>
+              <span>Avanyasinghclinic@gmail</span>
             </a>
           </div>
           <div className="flex items-center gap-4">
@@ -90,7 +90,7 @@ export default function Header() {
             />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8 pl-14">
             {navLinks.map((link) => (
               <Link
                 key={link.name}

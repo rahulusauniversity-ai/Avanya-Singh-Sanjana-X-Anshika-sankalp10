@@ -290,6 +290,7 @@ function Hero() {
               data-testid="button-about-me"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              onClick={() => (window.location.href = "/services")}
             >
               Learn More
             </motion.button>
@@ -497,11 +498,21 @@ function About() {
                 </motion.div>
               ))}
             </div>
-            <motion.button
+            {/* <motion.button
               className="bg-[#17773c] text-white px-8 py-4 rounded-full font-medium hover:bg-[#125e30] transition-all hover:shadow-xl inline-flex items-center gap-2"
               data-testid="button-learn-more"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+            >
+              Learn More <ArrowRight size={18} />
+            </motion.button> */}
+
+            <motion.button
+              className="bg-[#17773c] text-white px-8 py-4 rounded-full font-medium hover:bg-[#125e30] transition-all hover:shadow-xl inline-flex items-center gap-2"
+              data-testid="button-about-me"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => (window.location.href = "/about")}
             >
               Learn More <ArrowRight size={18} />
             </motion.button>
@@ -559,7 +570,7 @@ function Services() {
   ];
 
   return (
-    <section id="services" className="py-16 lg:py-24 bg-white">
+    <section id="services" className="py-16 lg:py-14 bg-white">
       <div className="max-w-7xl mx-auto px-4">
         <motion.div
           className="text-center mb-12"
@@ -635,7 +646,7 @@ function Inspiration() {
   ];
 
   return (
-    <section className="py-16 lg:py-24 bg-gray-50">
+    <section className="py-16 lg:py-14 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4">
         <motion.div
           className="text-center mb-12"
@@ -738,6 +749,12 @@ function Appointment() {
               data-testid="button-book-session"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              onClick={() =>
+                window.open(
+                  "https://wa.me/917024552084?text=Hello%20I%20would%20like%20to%20book%20a%20session",
+                  "_blank",
+                )
+              }
             >
               Book a Session <ArrowRight size={18} />
             </motion.button>
@@ -837,11 +854,11 @@ function Packages() {
               whileHover={{ y: -8 }}
             >
               {pkg.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-white text-[#17773c] text-sm px-4 py-2 rounded-full shadow-lg font-semibold flex items-center gap-2">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-white text-[#17773c] text-sm px-4 py-2 rounded-full shadow-lg font-semibold flex items-center gap-2 mt-6">
                   <Star size={14} className="fill-current" /> Recommended
                 </div>
               )}
-              <h3 className="font-display text-2xl mb-3 mt-2">{pkg.name}</h3>
+              <h3 className="font-display text-2xl mb-3 mt-4">{pkg.name}</h3>
               <p
                 className={`text-sm mb-6 ${pkg.popular ? "text-white/80" : "text-muted-foreground"}`}
               >
@@ -1019,27 +1036,111 @@ function Testimonial() {
 }
 
 function Blog() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  
   const posts = [
     {
       title: "How to Handle Stress in Daily Life",
-      excerpt:
-        "Learn practical techniques to manage stress and maintain balance.",
+      excerpt: "Learn practical techniques to manage stress and maintain balance.",
       date: "Jan 15, 2024",
       image: relaxedWomanImg,
+      slug: "how-to-handle-stress-in-daily-life",
+      category: "Stress Management",
     },
     {
       title: "Building Stronger Relationships",
       excerpt: "Tips for improving communication with your loved ones.",
       date: "Jan 10, 2024",
       image: motherDaughterImg,
+      slug: "building-stronger-relationships",
+      category: "Relationships",
     },
     {
       title: "The Power of Mindfulness",
       excerpt: "Discover how mindfulness can transform your mental health.",
       date: "Jan 5, 2024",
       image: womanWorkingImg,
+      slug: "the-power-of-mindfulness",
+      category: "Mindfulness",
+    },
+    {
+      title: "Overcoming Depression: First Steps",
+      excerpt: "A compassionate guide to understanding and taking the first steps.",
+      date: "Dec 28, 2023",
+      image: happyCoupleImg,
+      slug: "overcoming-depression-first-steps",
+      category: "Depression",
+    },
+    {
+      title: "Self-Care Isn't Selfish",
+      excerpt: "Why prioritizing self-care is essential for your mental health.",
+      date: "Dec 20, 2023",
+      image: relaxedWomanImg,
+      slug: "self-care-isnt-selfish",
+      category: "Self-Care",
+    },
+    {
+      title: "Navigating Work-Life Balance",
+      excerpt: "Practical strategies for maintaining boundaries and preventing burnout.",
+      date: "Dec 15, 2023",
+      image: motherDaughterImg,
+      slug: "navigating-work-life-balance",
+      category: "Work-Life",
+    },
+    {
+      title: "Understanding Anxiety: A Complete Guide",
+      excerpt: "Learn about the causes, symptoms, and effective strategies for managing anxiety.",
+      date: "Dec 10, 2023",
+      image: womanWorkingImg,
+      slug: "understanding-anxiety",
+      category: "Mental Health",
+    },
+    {
+      title: "Healing from Trauma: A Journey of Recovery",
+      excerpt: "Understanding trauma and finding pathways to healing and resilience.",
+      date: "Dec 5, 2023",
+      image: happyCoupleImg,
+      slug: "healing-from-trauma",
+      category: "Trauma",
     },
   ];
+
+  const postsPerSlide = 3;
+  const totalSlides = Math.ceil(posts.length / postsPerSlide);
+  
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % totalSlides);
+  };
+  
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+  };
+
+  const visiblePosts = posts.slice(
+    currentSlide * postsPerSlide,
+    currentSlide * postsPerSlide + postsPerSlide
+  );
+
+  const handleShare = (platform: string, post: typeof posts[0]) => {
+    const shareUrl = `${window.location.origin}/blog/${post.slug}`;
+    const shareText = `${post.title} - Avanya Singh Psychologist`;
+    let url = '';
+    switch (platform) {
+      case 'facebook':
+        url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+        break;
+      case 'twitter':
+        url = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+        break;
+      case 'linkedin':
+        url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+        break;
+      case 'whatsapp':
+        url = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+        break;
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <section id="blog" className="py-16 lg:py-24 bg-gray-50">
@@ -1060,44 +1161,126 @@ function Blog() {
             <span className="text-[#17773c]">Weekly Blog Articles</span>
           </h2>
         </motion.div>
-        <div className="grid md:grid-cols-3 gap-8">
-          {posts.map((post, index) => (
-            <motion.article
-              key={index}
-              className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group"
-              data-testid={`blog-card-${index}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -8 }}
-            >
-              <div className="aspect-[16/10] overflow-hidden">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-6">
-                <p className="text-[#17773c] text-sm font-medium mb-2">
-                  {post.date}
-                </p>
-                <h3 className="font-display text-xl mb-3 group-hover:text-[#17773c] transition-colors">
-                  {post.title}
-                </h3>
-                <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
-                  {post.excerpt}
-                </p>
-                <a
-                  href="#"
-                  className="text-[#17773c] font-semibold inline-flex items-center gap-2 group-hover:gap-3 transition-all text-sm"
-                >
-                  Read More <ChevronRight size={16} />
+        
+        <div className="relative">
+          <div className="grid md:grid-cols-3 gap-8">
+            {visiblePosts.map((post, index) => (
+              <motion.article
+                key={`${currentSlide}-${index}`}
+                className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group"
+                data-testid={`blog-card-${index}`}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -8 }}
+              >
+                <a href={`/blog/${post.slug}`}>
+                  <div className="aspect-[16/10] overflow-hidden relative">
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <span className="absolute top-3 left-3 text-xs font-semibold px-3 py-1 bg-[#17773c] text-white rounded-full">
+                      {post.category}
+                    </span>
+                  </div>
                 </a>
+                <div className="p-6">
+                  <p className="text-[#17773c] text-sm font-medium mb-2">
+                    {post.date}
+                  </p>
+                  <a href={`/blog/${post.slug}`}>
+                    <h3 className="font-display text-xl mb-3 group-hover:text-[#17773c] transition-colors">
+                      {post.title}
+                    </h3>
+                  </a>
+                  <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
+                    {post.excerpt}
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <a
+                      href={`/blog/${post.slug}`}
+                      className="text-[#17773c] font-semibold inline-flex items-center gap-2 hover:gap-3 transition-all text-sm"
+                    >
+                      Read More <ChevronRight size={16} />
+                    </a>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={(e) => { e.preventDefault(); handleShare('facebook', post); }}
+                        className="w-8 h-8 rounded-full bg-[#1877f2]/10 text-[#1877f2] flex items-center justify-center hover:bg-[#1877f2] hover:text-white transition-all"
+                        data-testid={`share-facebook-${index}`}
+                      >
+                        <Facebook size={14} />
+                      </button>
+                      <button
+                        onClick={(e) => { e.preventDefault(); handleShare('twitter', post); }}
+                        className="w-8 h-8 rounded-full bg-[#1da1f2]/10 text-[#1da1f2] flex items-center justify-center hover:bg-[#1da1f2] hover:text-white transition-all"
+                        data-testid={`share-twitter-${index}`}
+                      >
+                        <Twitter size={14} />
+                      </button>
+                      <button
+                        onClick={(e) => { e.preventDefault(); handleShare('linkedin', post); }}
+                        className="w-8 h-8 rounded-full bg-[#0077b5]/10 text-[#0077b5] flex items-center justify-center hover:bg-[#0077b5] hover:text-white transition-all"
+                        data-testid={`share-linkedin-${index}`}
+                      >
+                        <Linkedin size={14} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+          
+          {totalSlides > 1 && (
+            <div className="flex justify-center items-center gap-4 mt-10">
+              <motion.button
+                onClick={prevSlide}
+                className="w-12 h-12 rounded-full bg-[#17773c] hover:bg-[#125e30] flex items-center justify-center text-white transition-colors shadow-lg"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                data-testid="button-blog-prev"
+              >
+                <ChevronRight size={24} className="rotate-180" />
+              </motion.button>
+              
+              <div className="flex gap-2">
+                {Array.from({ length: totalSlides }).map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentSlide(index)}
+                    className={`w-3 h-3 rounded-full transition-all ${
+                      index === currentSlide
+                        ? "bg-[#17773c] w-8"
+                        : "bg-[#17773c]/30 hover:bg-[#17773c]/50"
+                    }`}
+                    data-testid={`blog-dot-${index}`}
+                  />
+                ))}
               </div>
-            </motion.article>
-          ))}
+              
+              <motion.button
+                onClick={nextSlide}
+                className="w-12 h-12 rounded-full bg-[#17773c] hover:bg-[#125e30] flex items-center justify-center text-white transition-colors shadow-lg"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                data-testid="button-blog-next"
+              >
+                <ChevronRight size={24} />
+              </motion.button>
+            </div>
+          )}
+        </div>
+        
+        <div className="text-center mt-10">
+          <a
+            href="/blog"
+            className="inline-flex items-center gap-2 bg-[#17773c] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#125e30] transition-all hover:shadow-xl"
+          >
+            View All Articles <ArrowRight size={18} />
+          </a>
         </div>
       </div>
     </section>

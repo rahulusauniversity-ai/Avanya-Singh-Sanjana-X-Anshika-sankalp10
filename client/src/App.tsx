@@ -11,6 +11,7 @@ import ServicesPage from "@/pages/services";
 import ServiceDetailPage from "@/pages/service-detail";
 import PricingPage from "@/pages/pricing";
 import BlogPage from "@/pages/blog";
+import BlogDetailPage from "@/pages/blog-detail";
 import ContactPage from "@/pages/contact";
 import BookPage from "@/pages/book";
 
@@ -24,6 +25,7 @@ function Router() {
         <Route path="/services/:id" component={ServiceDetailPage}/>
         <Route path="/packages" component={PricingPage}/>
         <Route path="/blog" component={BlogPage}/>
+        <Route path="/blog/:slug" component={BlogDetailPage}/>
         <Route path="/contact" component={ContactPage}/>
         <Route path="/book" component={BookPage}/>
         <Route component={NotFound} />
