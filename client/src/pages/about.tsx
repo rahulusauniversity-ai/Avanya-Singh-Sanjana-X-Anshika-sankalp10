@@ -84,7 +84,7 @@ export default function AboutPage() {
               </p>
               <div className="grid grid-cols-2 gap-4 mb-8">
                 {[
-                  "Ph.D. Clinical Psychology",
+                  "MA (Clinical Psychology)",
                   "Licensed Psychologist",
                   "Certified Trauma Specialist",
                   "APA Member",

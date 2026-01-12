@@ -213,7 +213,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={createContactMutation.isPending}
-                  className="group bg-gradient-to-r from-[#17773c] to-[#17773c]-dark text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl hover:shadow-[#17773c]/25 hover:-translate-y-1 transition-all inline-flex items-center gap-3 disabled:opacity-50"
+                  className="group bg-[#17773c] to-[#17773c]-dark text-white px-8 py-4 rounded-full font-semibold hover:shadow-xl hover:shadow-[#17773c]/25 hover:-translate-y-1 transition-all inline-flex items-center gap-3 disabled:opacity-50"
                   data-testid="button-send-message"
                 >
                   {createContactMutation.isPending

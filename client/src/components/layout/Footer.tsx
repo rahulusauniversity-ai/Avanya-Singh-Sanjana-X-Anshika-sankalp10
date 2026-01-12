@@ -1,5 +1,12 @@
 import { Link } from "wouter";
-import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Facebook,
+  Instagram,
+  Linkedin,
+} from "lucide-react";
 import logoImg from "@assets/Avanya_Singh_Psychologist_logo_updated-removebg-preview_1768200982530.png";
 
 export default function Footer() {
@@ -9,9 +16,9 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div>
             <Link href="/" className="flex items-center mb-6">
-              <img 
-                src={logoImg} 
-                alt="Avanya Singh Psychologist" 
+              <img
+                src={logoImg}
+                alt="Avanya Singh Psychologist"
                 className="h-12 w-auto brightness-0 invert"
               />
             </Link>
@@ -20,10 +27,26 @@ export default function Footer() {
               and achieve lasting positive change in your life.
             </p>
             <div className="flex gap-4">
-              {[Facebook, Twitter, Instagram, Linkedin].map((Icon, index) => (
+              {[
+                {
+                  Icon: Facebook,
+                  url: "https://www.facebook.com/profile.php?id=61586431262015",
+                },
+
+                {
+                  Icon: Instagram,
+                  url: "https://www.instagram.com/avanyasinghpsychologist/",
+                },
+                {
+                  Icon: Linkedin,
+                  url: "https://www.linkedin.com/in/avanya-singh-367391376?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
+                },
+              ].map(({ Icon, url }, index) => (
                 <a
                   key={index}
-                  href="#"
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-[#17773c] transition-colors"
                 >
                   <Icon size={18} />
@@ -88,7 +111,9 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Mail size={18} className="text-white mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-white/80 text-sm">avanyasinghclinic@gmail.com</p>
+                  <p className="text-white/80 text-sm">
+                    avanyasinghclinic@gmail.com
+                  </p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -115,10 +140,16 @@ export default function Footer() {
               © 2025 Avanya Singh. All rights reserved.
             </p>
             <div className="flex gap-6">
-              <a href="#" className="text-white/70 text-sm hover:text-white transition-colors">
+              <a
+                href="#"
+                className="text-white/70 text-sm hover:text-white transition-colors"
+              >
                 Privacy Policy
               </a>
-              <a href="#" className="text-white/70 text-sm hover:text-white transition-colors">
+              <a
+                href="#"
+                className="text-white/70 text-sm hover:text-white transition-colors"
+              >
                 Terms of Service
               </a>
             </div>
