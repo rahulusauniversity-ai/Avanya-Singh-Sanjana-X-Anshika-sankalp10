@@ -1,6 +1,15 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Phone, Mail, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import {
+  Menu,
+  X,
+  Phone,
+  Mail,
+  Facebook,
+  Twitter,
+  Instagram,
+  Linkedin,
+} from "lucide-react";
 import logoImg from "@assets/Avanya_Singh_Psychologist_logo_updated-removebg-preview_1768200982530.png";
 
 export default function Header() {
@@ -27,7 +36,7 @@ export default function Header() {
               data-testid="link-phone"
             >
               <Phone size={14} />
-              <span>070245 52084</span>
+              <span>+917024552084</span>
             </a>
             <a
               href="mailto:info@avanyasingh.com"
@@ -39,16 +48,32 @@ export default function Header() {
             </a>
           </div>
           <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-white/80 transition-colors" data-testid="link-facebook">
+            <a
+              href="#"
+              className="hover:text-white/80 transition-colors"
+              data-testid="link-facebook"
+            >
               <Facebook size={14} />
             </a>
-            <a href="#" className="hover:text-white/80 transition-colors" data-testid="link-twitter">
+            <a
+              href="#"
+              className="hover:text-white/80 transition-colors"
+              data-testid="link-twitter"
+            >
               <Twitter size={14} />
             </a>
-            <a href="#" className="hover:text-white/80 transition-colors" data-testid="link-instagram">
+            <a
+              href="#"
+              className="hover:text-white/80 transition-colors"
+              data-testid="link-instagram"
+            >
               <Instagram size={14} />
             </a>
-            <a href="#" className="hover:text-white/80 transition-colors" data-testid="link-linkedin">
+            <a
+              href="#"
+              className="hover:text-white/80 transition-colors"
+              data-testid="link-linkedin"
+            >
               <Linkedin size={14} />
             </a>
           </div>
@@ -58,9 +83,9 @@ export default function Header() {
       <nav className="bg-white border-b border-gray-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
           <Link href="/" className="flex items-center" data-testid="link-logo">
-            <img 
-              src={logoImg} 
-              alt="Avanya Singh Psychologist" 
+            <img
+              src={logoImg}
+              alt="Avanya Singh Psychologist"
               className="h-10 sm:h-12 w-auto"
             />
           </Link>
@@ -70,7 +95,7 @@ export default function Header() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-[#17773c] ${
+                className={`text-md font-medium transition-colors hover:text-[#17773c] ${
                   location === link.href ? "text-[#17773c]" : "text-foreground"
                 }`}
               >
@@ -106,7 +131,9 @@ export default function Header() {
                   key={link.name}
                   href={link.href}
                   className={`text-sm font-medium transition-colors hover:text-[#17773c] ${
-                    location === link.href ? "text-[#17773c]" : "text-foreground"
+                    location === link.href
+                      ? "text-[#17773c]"
+                      : "text-foreground"
                   }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >

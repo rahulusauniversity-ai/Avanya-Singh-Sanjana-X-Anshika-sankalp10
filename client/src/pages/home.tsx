@@ -221,17 +221,17 @@ function Hero() {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700"
         style={{ backgroundImage: `url(${heroBgImg})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/70 to-black/40"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-black/40"></div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 lg:py-40 w-full">
-        <motion.div 
+        <motion.div
           className="max-w-2xl"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <motion.div 
+          <motion.div
             className="flex items-center gap-3 mb-6"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -243,7 +243,7 @@ function Hero() {
               Best Psychologist in Indore
             </p>
           </motion.div>
-          <motion.h1 
+          <motion.h1
             className="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight mb-6 text-white drop-shadow-lg"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -255,16 +255,16 @@ function Hero() {
             <br />
             Your Goals.
           </motion.h1>
-          <motion.p 
+          <motion.p
             className="text-white/90 text-lg md:text-xl mb-10 max-w-lg leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            Expert therapy and guidance to help you overcome challenges, 
-            build resilience, and live your best life.
+            Expert therapy and guidance to help you overcome challenges, build
+            resilience, and live your best life.
           </motion.p>
-          <motion.div 
+          <motion.div
             className="flex flex-col sm:flex-row flex-wrap gap-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -275,9 +275,16 @@ function Hero() {
               data-testid="button-book-session-hero"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              onClick={() =>
+                window.open(
+                  "https://wa.me/917024552084?text=Hello%20Avanaya%20Singh %20I%20would%20like%20to%20book%20a%20session",
+                  "_blank",
+                )
+              }
             >
               Book Session
             </motion.button>
+
             <motion.button
               className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-[#17773c] transition-all uppercase tracking-wide text-sm"
               data-testid="button-about-me"
@@ -290,13 +297,13 @@ function Hero() {
         </motion.div>
       </div>
 
-      <motion.div 
+      <motion.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1 }}
       >
-        <motion.div 
+        <motion.div
           className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center pt-2"
           animate={{ y: [0, 5, 0] }}
           transition={{ repeat: Infinity, duration: 1.5 }}
@@ -415,7 +422,7 @@ function About() {
     <section id="about" className="py-16 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div 
+          <motion.div
             className="relative"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -428,7 +435,7 @@ function About() {
               className="rounded-2xl w-full h-full shadow-xl"
               data-testid="img-about"
             />
-            <motion.div 
+            <motion.div
               className="absolute -bottom-6 -right-6 bg-[#17773c] text-white p-6 rounded-2xl max-w-[200px] shadow-lg"
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -473,9 +480,9 @@ function About() {
                 "Licensed Psychologist",
                 "Evidence-Based Therapy",
                 "Confidential Sessions",
-                "Online & In-Person"
+                "Online & In-Person",
               ].map((item, index) => (
-                <motion.div 
+                <motion.div
                   key={index}
                   className="flex items-center gap-3"
                   initial={{ opacity: 0, x: -10 }}
@@ -510,37 +517,43 @@ function Services() {
     {
       id: "depression",
       name: "Depression Therapy",
-      description: "Comprehensive treatment for mood disorders and depressive episodes with personalized care.",
+      description:
+        "Comprehensive treatment for mood disorders and depressive episodes with personalized care.",
       icon: Heart,
     },
     {
       id: "anxiety",
       name: "Anxiety & Stress",
-      description: "Techniques to manage worry, panic, and anxious thoughts effectively.",
+      description:
+        "Techniques to manage worry, panic, and anxious thoughts effectively.",
       icon: Heart,
     },
     {
       id: "trauma",
       name: "Trauma Recovery",
-      description: "Process and heal from traumatic events with specialized care and support.",
+      description:
+        "Process and heal from traumatic events with specialized care and support.",
       icon: Heart,
     },
     {
       id: "relationship",
       name: "Relationship Counseling",
-      description: "Build stronger connections and resolve conflicts in relationships.",
+      description:
+        "Build stronger connections and resolve conflicts in relationships.",
       icon: Users,
     },
     {
       id: "individual",
       name: "Individual Therapy",
-      description: "One-on-one sessions tailored to your unique needs and personal goals.",
+      description:
+        "One-on-one sessions tailored to your unique needs and personal goals.",
       icon: User,
     },
     {
       id: "family",
       name: "Family Therapy",
-      description: "Build healthier family dynamics and improve communication together.",
+      description:
+        "Build healthier family dynamics and improve communication together.",
       icon: Users,
     },
   ];
@@ -548,7 +561,7 @@ function Services() {
   return (
     <section id="services" className="py-16 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4">
-        <motion.div 
+        <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -624,7 +637,7 @@ function Inspiration() {
   return (
     <section className="py-16 lg:py-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4">
-        <motion.div 
+        <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -655,7 +668,9 @@ function Inspiration() {
               <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-[#17773c]/10 flex items-center justify-center group-hover:bg-[#17773c] transition-colors">
                 <lesson.icon className="w-8 h-8 text-[#17773c] group-hover:text-white transition-colors" />
               </div>
-              <h3 className="font-display text-xl mb-3 group-hover:text-[#17773c] transition-colors">{lesson.title}</h3>
+              <h3 className="font-display text-xl mb-3 group-hover:text-[#17773c] transition-colors">
+                {lesson.title}
+              </h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 {lesson.description}
               </p>
@@ -676,7 +691,7 @@ function Appointment() {
       </div>
       <div className="max-w-7xl mx-auto px-4 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div 
+          <motion.div
             className="text-white"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -703,8 +718,8 @@ function Appointment() {
                 "Build healthy coping mechanisms",
                 "Enhance self-awareness and personal growth",
               ].map((benefit, index) => (
-                <motion.div 
-                  key={index} 
+                <motion.div
+                  key={index}
                   className="flex items-center gap-3"
                   initial={{ opacity: 0, x: -10 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -727,7 +742,7 @@ function Appointment() {
               Book a Session <ArrowRight size={18} />
             </motion.button>
           </motion.div>
-          <motion.div 
+          <motion.div
             className="relative"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -751,7 +766,8 @@ function Packages() {
   const packages = [
     {
       name: "Individual Sessions",
-      description: "Perfect for individuals starting their mental health journey.",
+      description:
+        "Perfect for individuals starting their mental health journey.",
       features: [
         "50-60 minute sessions",
         "Initial assessment included",
@@ -792,7 +808,7 @@ function Packages() {
   return (
     <section id="packages" className="py-16 lg:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4">
-        <motion.div 
+        <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -826,16 +842,27 @@ function Packages() {
                 </div>
               )}
               <h3 className="font-display text-2xl mb-3 mt-2">{pkg.name}</h3>
-              <p className={`text-sm mb-6 ${pkg.popular ? "text-white/80" : "text-muted-foreground"}`}>
+              <p
+                className={`text-sm mb-6 ${pkg.popular ? "text-white/80" : "text-muted-foreground"}`}
+              >
                 {pkg.description}
               </p>
               <ul className="space-y-3 mb-8">
                 {pkg.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-3">
-                    <div className={`w-5 h-5 rounded-full ${pkg.popular ? "bg-white/20" : "bg-[#17773c]/10"} flex items-center justify-center`}>
-                      <Check size={12} className={pkg.popular ? "text-white" : "text-[#17773c]"} />
+                    <div
+                      className={`w-5 h-5 rounded-full ${pkg.popular ? "bg-white/20" : "bg-[#17773c]/10"} flex items-center justify-center`}
+                    >
+                      <Check
+                        size={12}
+                        className={
+                          pkg.popular ? "text-white" : "text-[#17773c]"
+                        }
+                      />
                     </div>
-                    <span className={`text-sm ${pkg.popular ? "text-white/90" : "text-foreground"}`}>
+                    <span
+                      className={`text-sm ${pkg.popular ? "text-white/90" : "text-foreground"}`}
+                    >
                       {feature}
                     </span>
                   </li>
@@ -859,25 +886,29 @@ function Packages() {
 
 function Testimonial() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  
+
   const testimonials = [
     {
-      quote: "Avanya is a life changer - having magical skills for helping people with their problems. Her compassionate approach made all the difference.",
+      quote:
+        "Avanya is a life changer - having magical skills for helping people with their problems. Her compassionate approach made all the difference.",
       name: "Sarah Khan",
       role: "Marketing Executive",
     },
     {
-      quote: "The therapy sessions have been transformative. I've learned to manage my anxiety and live a more fulfilling life. Highly recommended!",
+      quote:
+        "The therapy sessions have been transformative. I've learned to manage my anxiety and live a more fulfilling life. Highly recommended!",
       name: "Rahul Sharma",
       role: "Software Engineer",
     },
     {
-      quote: "I was skeptical at first, but after just a few sessions, I noticed significant improvements in my mental health and relationships.",
+      quote:
+        "I was skeptical at first, but after just a few sessions, I noticed significant improvements in my mental health and relationships.",
       name: "Priya Patel",
       role: "Business Owner",
     },
     {
-      quote: "Avanya's professional yet warm approach helped me work through trauma I'd been carrying for years. Forever grateful.",
+      quote:
+        "Avanya's professional yet warm approach helped me work through trauma I'd been carrying for years. Forever grateful.",
       name: "Amit Joshi",
       role: "Teacher",
     },
@@ -888,13 +919,15 @@ function Testimonial() {
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    setCurrentIndex(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length,
+    );
   };
 
   return (
     <section className="py-16 lg:py-24 bg-[#17773c]">
       <div className="max-w-7xl mx-auto px-4">
-        <motion.div 
+        <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -908,9 +941,9 @@ function Testimonial() {
             What Our Clients Say
           </h2>
         </motion.div>
-        
+
         <div className="relative max-w-4xl mx-auto">
-          <motion.div 
+          <motion.div
             className="bg-white rounded-3xl p-8 lg:p-12 shadow-xl"
             key={currentIndex}
             initial={{ opacity: 0, x: 20 }}
@@ -934,14 +967,16 @@ function Testimonial() {
                 <User className="w-6 h-6 text-[#17773c]" />
               </div>
               <div className="text-left">
-                <p className="font-semibold text-foreground">{testimonials[currentIndex].name}</p>
+                <p className="font-semibold text-foreground">
+                  {testimonials[currentIndex].name}
+                </p>
                 <p className="text-muted-foreground text-sm">
                   {testimonials[currentIndex].role}
                 </p>
               </div>
             </div>
           </motion.div>
-          
+
           <div className="flex justify-center items-center gap-4 mt-8">
             <motion.button
               onClick={prevSlide}
@@ -952,19 +987,21 @@ function Testimonial() {
             >
               <ChevronRight size={24} className="rotate-180" />
             </motion.button>
-            
+
             <div className="flex gap-2">
               {testimonials.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setCurrentIndex(index)}
                   className={`w-3 h-3 rounded-full transition-all ${
-                    index === currentIndex ? "bg-white w-8" : "bg-white/40 hover:bg-white/60"
+                    index === currentIndex
+                      ? "bg-white w-8"
+                      : "bg-white/40 hover:bg-white/60"
                   }`}
                 />
               ))}
             </div>
-            
+
             <motion.button
               onClick={nextSlide}
               className="w-12 h-12 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
@@ -1007,7 +1044,7 @@ function Blog() {
   return (
     <section id="blog" className="py-16 lg:py-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4">
-        <motion.div 
+        <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -1043,8 +1080,12 @@ function Blog() {
                 />
               </div>
               <div className="p-6">
-                <p className="text-[#17773c] text-sm font-medium mb-2">{post.date}</p>
-                <h3 className="font-display text-xl mb-3 group-hover:text-[#17773c] transition-colors">{post.title}</h3>
+                <p className="text-[#17773c] text-sm font-medium mb-2">
+                  {post.date}
+                </p>
+                <h3 className="font-display text-xl mb-3 group-hover:text-[#17773c] transition-colors">
+                  {post.title}
+                </h3>
                 <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
                   {post.excerpt}
                 </p>
