@@ -66,24 +66,24 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen">
-      <section className="relative py-14 lg:py-6 overflow-hidden">
+      <section className="relative py-10 sm:py-14 lg:py-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
-        <div className="absolute top-20 right-20 w-72 h-72 bg-[#17773c]/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
-        <div className="max-w-6xl mx-auto px-4 relative z-10">
+        <div className="absolute top-10 right-10 sm:top-20 sm:right-20 w-48 sm:w-72 h-48 sm:h-72 bg-[#17773c]/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-10 left-10 sm:bottom-20 sm:left-20 w-64 sm:w-96 h-64 sm:h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#17773c]/10 rounded-full mb-6">
-              <MessageCircle className="w-4 h-4 text-[#17773c]" />
-              <span className="text-[#17773c] font-medium text-lg">Contact Us</span>
+            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-[#17773c]/10 rounded-full mb-4 sm:mb-6">
+              <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#17773c]" />
+              <span className="text-[#17773c] font-medium text-base sm:text-lg">Contact Us</span>
             </div>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-1">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-1">
               We're Here to
               <br />
               <span className="text-transparent bg-clip-text bg-[#17773c] italic">
                 Help You
               </span>
             </h1>
-            <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-gray-700 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed px-2">
               Have questions or ready to start your journey? Reach out to us
               today.
             </p>
@@ -91,11 +91,11 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="py-4 lg:py-4 bg-white relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-16">
+      <section className="py-8 sm:py-12 lg:py-4 bg-white relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16">
             <div>
-              <h2 className="font-display text-3xl md:text-4xl leading-tight mb-8">
+              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl leading-tight mb-6 sm:mb-8">
                 Get in <span className="text-[#17773c] italic">Touch</span>
               </h2>
 

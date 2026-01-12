@@ -201,8 +201,8 @@ export default function BlogDetailPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <section className="relative py-16 lg:py-24 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5">
-        <div className="max-w-4xl mx-auto px-4">
+      <section className="relative py-10 sm:py-16 lg:py-24 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -210,65 +210,65 @@ export default function BlogDetailPage() {
           >
             <Link 
               href="/blog" 
-              className="inline-flex items-center gap-2 text-[#17773c] hover:text-[#125e30] mb-6 transition-colors"
+              className="inline-flex items-center gap-2 text-[#17773c] hover:text-[#125e30] mb-4 sm:mb-6 transition-colors text-sm sm:text-base"
             >
-              <ArrowLeft size={18} /> Back to Blog
+              <ArrowLeft size={16} className="sm:w-[18px] sm:h-[18px]" /> Back to Blog
             </Link>
             
-            <span className="inline-block text-[#17773c] text-sm font-semibold mb-4 px-3 py-1 bg-[#17773c]/10 rounded-full">
+            <span className="inline-block text-[#17773c] text-xs sm:text-sm font-semibold mb-3 sm:mb-4 px-2 sm:px-3 py-0.5 sm:py-1 bg-[#17773c]/10 rounded-full">
               {post.category}
             </span>
             
-            <h1 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6">
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight mb-4 sm:mb-6">
               {post.title}
             </h1>
             
-            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-8">
-              <span className="flex items-center gap-2">
-                <User size={16} className="text-[#17773c]" /> {post.author}
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-muted-foreground mb-6 sm:mb-8">
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <User size={14} className="text-[#17773c] sm:w-4 sm:h-4" /> {post.author}
               </span>
-              <span className="flex items-center gap-2">
-                <Calendar size={16} className="text-[#17773c]" /> {post.date}
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <Calendar size={14} className="text-[#17773c] sm:w-4 sm:h-4" /> {post.date}
               </span>
-              <span className="flex items-center gap-2">
-                <Clock size={16} className="text-[#17773c]" /> {post.readTime}
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <Clock size={14} className="text-[#17773c] sm:w-4 sm:h-4" /> {post.readTime}
               </span>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <span className="text-sm text-muted-foreground flex items-center gap-2">
                 <Share2 size={16} /> Share:
               </span>
               <button
                 onClick={() => handleShare('facebook')}
-                className="w-9 h-9 rounded-full bg-[#1877f2] text-white flex items-center justify-center hover:opacity-80 transition-opacity"
+                className="w-11 h-11 rounded-full bg-[#1877f2] text-white flex items-center justify-center hover:opacity-80 transition-opacity"
                 data-testid="share-facebook"
               >
-                <Facebook size={16} />
+                <Facebook size={18} />
               </button>
               <button
                 onClick={() => handleShare('twitter')}
-                className="w-9 h-9 rounded-full bg-[#1da1f2] text-white flex items-center justify-center hover:opacity-80 transition-opacity"
+                className="w-11 h-11 rounded-full bg-[#1da1f2] text-white flex items-center justify-center hover:opacity-80 transition-opacity"
                 data-testid="share-twitter"
               >
-                <Twitter size={16} />
+                <Twitter size={18} />
               </button>
               <button
                 onClick={() => handleShare('linkedin')}
-                className="w-9 h-9 rounded-full bg-[#0077b5] text-white flex items-center justify-center hover:opacity-80 transition-opacity"
+                className="w-11 h-11 rounded-full bg-[#0077b5] text-white flex items-center justify-center hover:opacity-80 transition-opacity"
                 data-testid="share-linkedin"
               >
-                <Linkedin size={16} />
+                <Linkedin size={18} />
               </button>
             </div>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-8 lg:py-12">
-        <div className="max-w-4xl mx-auto px-4">
+      <section className="py-6 sm:py-8 lg:py-12">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <motion.div
-            className="rounded-3xl overflow-hidden mb-12"
+            className="rounded-2xl sm:rounded-3xl overflow-hidden mb-8 sm:mb-12"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -276,18 +276,18 @@ export default function BlogDetailPage() {
             <img 
               src={post.image} 
               alt={post.title}
-              className="w-full h-[300px] md:h-[400px] object-cover"
+              className="w-full h-[200px] sm:h-[300px] md:h-[400px] object-cover"
             />
           </motion.div>
 
           <motion.article
-            className="prose prose-lg max-w-none"
+            className="prose prose-sm sm:prose-lg max-w-none"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
             {post.content.map((paragraph, index) => (
-              <p key={index} className="text-muted-foreground leading-relaxed mb-6 text-lg">
+              <p key={index} className="text-muted-foreground leading-relaxed mb-4 sm:mb-6 text-base sm:text-lg">
                 {paragraph}
               </p>
             ))}
@@ -304,19 +304,19 @@ export default function BlogDetailPage() {
                 <span className="text-sm text-muted-foreground">Share this article:</span>
                 <button
                   onClick={() => handleShare('facebook')}
-                  className="w-10 h-10 rounded-full bg-[#1877f2] text-white flex items-center justify-center hover:opacity-80 transition-opacity"
+                  className="w-11 h-11 rounded-full bg-[#1877f2] text-white flex items-center justify-center hover:opacity-80 transition-opacity"
                 >
                   <Facebook size={18} />
                 </button>
                 <button
                   onClick={() => handleShare('twitter')}
-                  className="w-10 h-10 rounded-full bg-[#1da1f2] text-white flex items-center justify-center hover:opacity-80 transition-opacity"
+                  className="w-11 h-11 rounded-full bg-[#1da1f2] text-white flex items-center justify-center hover:opacity-80 transition-opacity"
                 >
                   <Twitter size={18} />
                 </button>
                 <button
                   onClick={() => handleShare('linkedin')}
-                  className="w-10 h-10 rounded-full bg-[#0077b5] text-white flex items-center justify-center hover:opacity-80 transition-opacity"
+                  className="w-11 h-11 rounded-full bg-[#0077b5] text-white flex items-center justify-center hover:opacity-80 transition-opacity"
                 >
                   <Linkedin size={18} />
                 </button>
@@ -326,16 +326,16 @@ export default function BlogDetailPage() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-24 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4">
-          <h2 className="font-display text-2xl md:text-3xl text-center mb-12">
+      <section className="py-10 sm:py-16 lg:py-24 bg-gray-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <h2 className="font-display text-xl sm:text-2xl md:text-3xl text-center mb-8 sm:mb-12">
             Related <span className="text-[#17773c]">Articles</span>
           </h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-4 sm:gap-8">
             {relatedPosts.map((relatedPost, index) => (
               <motion.article
                 key={relatedPost.slug}
-                className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group"
+                className="bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -350,14 +350,14 @@ export default function BlogDetailPage() {
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                   </div>
-                  <div className="p-6">
-                    <span className="inline-block text-[#17773c] text-xs font-semibold mb-2 px-3 py-1 bg-[#17773c]/10 rounded-full">
+                  <div className="p-4 sm:p-6">
+                    <span className="inline-block text-[#17773c] text-xs font-semibold mb-1.5 sm:mb-2 px-2 sm:px-3 py-0.5 sm:py-1 bg-[#17773c]/10 rounded-full">
                       {relatedPost.category}
                     </span>
-                    <h3 className="font-display text-lg mb-2 group-hover:text-[#17773c] transition-colors">
+                    <h3 className="font-display text-base sm:text-lg mb-1.5 sm:mb-2 group-hover:text-[#17773c] transition-colors line-clamp-2">
                       {relatedPost.title}
                     </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
+                    <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed line-clamp-2">
                       {relatedPost.excerpt}
                     </p>
                   </div>

@@ -27,66 +27,66 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="bg-[#17773c] text-white text-sm py-2">
-        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
-          <div className="flex items-center gap-6">
+      <div className="bg-[#17773c] text-white text-xs sm:text-sm py-1.5 sm:py-2">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 flex justify-between items-center">
+          <div className="flex items-center gap-4 sm:gap-6">
             <a
               href="tel:+917024552084"
-              className="flex items-center gap-2 hover:text-white/80 transition-colors"
+              className="flex items-center gap-2 hover:text-white/80 transition-colors min-h-[44px] py-2"
               data-testid="link-phone"
             >
-              <Phone size={14} />
-              <span>+917024552084</span>
+              <Phone size={16} />
+              <span className="text-sm">7024552084</span>
             </a>
             <a
               href="mailto:info@avanyasingh.com"
-              className="hidden sm:flex items-center gap-2 hover:text-white/80 transition-colors"
+              className="hidden md:flex items-center gap-2 hover:text-white/80 transition-colors"
               data-testid="link-email"
             >
               <Mail size={14} />
               <span>avanyasinghclinic@gmail.com</span>
             </a>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center">
             <a
               href="#"
-              className="hover:text-white/80 transition-colors"
+              className="w-11 h-11 flex items-center justify-center hover:text-white/80 transition-colors"
               data-testid="link-facebook"
             >
-              <Facebook size={14} />
+              <Facebook size={16} />
             </a>
             <a
               href="#"
-              className="hover:text-white/80 transition-colors"
+              className="w-11 h-11 flex items-center justify-center hover:text-white/80 transition-colors"
               data-testid="link-twitter"
             >
-              <Twitter size={14} />
+              <Twitter size={16} />
             </a>
             <a
               href="#"
-              className="hover:text-white/80 transition-colors"
+              className="w-11 h-11 flex items-center justify-center hover:text-white/80 transition-colors"
               data-testid="link-instagram"
             >
-              <Instagram size={14} />
+              <Instagram size={16} />
             </a>
             <a
               href="#"
-              className="hover:text-white/80 transition-colors"
+              className="hidden sm:flex w-11 h-11 items-center justify-center hover:text-white/80 transition-colors"
               data-testid="link-linkedin"
             >
-              <Linkedin size={14} />
+              <Linkedin size={16} />
             </a>
           </div>
         </div>
       </div>
 
       <nav className="bg-white border-b border-gray-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex justify-between items-center">
           <Link href="/" className="flex items-center" data-testid="link-logo">
             <img
               src={logoImg}
               alt="Avanya Singh Psychologist"
-              className="h-10 sm:h-12 w-auto"
+              className="h-8 sm:h-10 md:h-12 w-auto"
             />
           </Link>
 

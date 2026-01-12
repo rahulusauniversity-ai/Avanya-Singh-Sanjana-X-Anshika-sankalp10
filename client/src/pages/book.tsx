@@ -140,29 +140,29 @@ export default function BookPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <section className="relative py-16 lg:py-10 overflow-hidden">
+      <section className="relative py-12 sm:py-16 lg:py-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
-        <div className="absolute top-20 right-20 w-72 h-72 bg-[#17773c]/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 left-20 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
-        <div className="max-w-6xl mx-auto px-4 relative z-10">
+        <div className="absolute top-10 right-10 sm:top-20 sm:right-20 w-48 sm:w-72 h-48 sm:h-72 bg-[#17773c]/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-10 left-10 sm:bottom-20 sm:left-20 w-64 sm:w-96 h-64 sm:h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
           <motion.div
             className="text-center"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#17773c]/10 rounded-full mb-6">
-              <Calendar className="w-4 h-4 text-[#17773c]" />
-              <span className="text-[#17773c] font-medium text-sm">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-[#17773c]/10 rounded-full mb-4 sm:mb-6">
+              <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#17773c]" />
+              <span className="text-[#17773c] font-medium text-xs sm:text-sm">
                 Book Appointment
               </span>
             </div>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-6">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-4 sm:mb-6">
               Schedule Your
               <br />
               <span className="text-[#17773c] italic">Session Today</span>
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg leading-relaxed px-4">
               Take the first step towards better mental health. Book your
               appointment in just a few clicks.
             </p>
@@ -170,16 +170,16 @@ export default function BookPage() {
         </div>
       </section>
 
-      <section className="py-12 lg:py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="grid lg:grid-cols-3 gap-10">
+      <section className="py-8 sm:py-12 lg:py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid lg:grid-cols-3 gap-8 lg:gap-10">
             <motion.div
-              className="lg:col-span-2"
+              className="lg:col-span-2 order-2 lg:order-1"
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h2 className="font-display text-2xl md:text-3xl mb-8">
+              <h2 className="font-display text-xl sm:text-2xl md:text-3xl mb-6 sm:mb-8">
                 Fill in Your <span className="text-[#17773c]">Details</span>
               </h2>
 
@@ -399,16 +399,16 @@ export default function BookPage() {
             </motion.div>
 
             <motion.div
-              className="lg:col-span-1"
+              className="lg:col-span-1 order-1 lg:order-2"
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              <h2 className="font-display text-2xl md:text-3xl mb-8">
+              <h2 className="font-display text-xl sm:text-2xl md:text-3xl mb-6 sm:mb-8">
                 Quick <span className="text-[#17773c]">Contact</span>
               </h2>
 
-              <div className="bg-[#17773c] rounded-2xl p-6 mb-6 text-white">
+              <div className="bg-[#17773c] rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6 text-white">
                 <h3 className="font-display text-xl mb-2">Prefer to Call?</h3>
                 <p className="text-white/80 text-sm mb-4">
                   For immediate assistance or to book your appointment directly,
@@ -424,10 +424,10 @@ export default function BookPage() {
                 </a>
               </div>
 
-              <div className="bg-gray-50 rounded-2xl p-6 mb-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <Clock className="w-5 h-5 text-[#17773c]" />
-                  <h3 className="font-display text-lg">Clinic Hours</h3>
+              <div className="bg-gray-50 rounded-xl sm:rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6">
+                <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                  <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-[#17773c]" />
+                  <h3 className="font-display text-base sm:text-lg">Clinic Hours</h3>
                 </div>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between">
@@ -447,10 +447,10 @@ export default function BookPage() {
                 </div>
               </div>
 
-              <div className="bg-gray-50 rounded-2xl p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <Calendar className="w-5 h-5 text-[#17773c]" />
-                  <h3 className="font-display text-lg">What to Expect</h3>
+              <div className="bg-gray-50 rounded-xl sm:rounded-2xl p-4 sm:p-6">
+                <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                  <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#17773c]" />
+                  <h3 className="font-display text-base sm:text-lg">What to Expect</h3>
                 </div>
                 <ul className="space-y-3 text-sm">
                   <li className="flex items-start gap-3">

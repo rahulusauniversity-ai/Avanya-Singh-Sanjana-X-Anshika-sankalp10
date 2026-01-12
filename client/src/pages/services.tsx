@@ -112,26 +112,26 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen">
-      <section className="relative py-14 lg:py-6 overflow-hidden">
+      <section className="relative py-10 sm:py-14 lg:py-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
-        <div className="absolute top-10 right-10 w-80 h-80 bg-[#17773c]/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
-        <div className="max-w-6xl mx-auto px-4 relative z-10">
+        <div className="absolute top-10 right-10 w-48 sm:w-80 h-48 sm:h-80 bg-[#17773c]/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-10 left-10 w-64 sm:w-96 h-64 sm:h-96 bg-[#17773c]/10 rounded-full blur-3xl"></div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#17773c]/10 rounded-full mb-1">
-              <Sparkles className="w-4 h-10 text-[#17773c]" />
-              <span className="text-[#17773c] font-medium text-lg">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-[#17773c]/10 rounded-full mb-1">
+              <Sparkles className="w-3.5 h-8 sm:w-4 sm:h-10 text-[#17773c]" />
+              <span className="text-[#17773c] font-medium text-base sm:text-lg">
                 Our Services
               </span>
             </div>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-6">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-4 sm:mb-6">
               Comprehensive Mental
               <br />
               <span className="text-transparent bg-clip-text bg-[#17773c] italic">
                 Health Care
               </span>
             </h1>
-            <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-gray-700 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed px-2">
               We offer a wide range of evidence-based therapeutic services to
               support your mental health journey.
             </p>
@@ -139,36 +139,36 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-4 lg:py-10 bg-white relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-4">
+      <section className="py-8 sm:py-12 lg:py-10 bg-white relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-10 sm:mb-16">
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight mb-3 sm:mb-4">
               Mental Health{" "}
               <span className="text-transparent bg-clip-text bg-[#17773c]">
                 Conditions We Treat
               </span>
             </h2>
-            <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-gray-900 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed px-2">
               Our experienced therapists are trained to help with a wide range
               of mental health challenges.
             </p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {mentalHealthConditions.map((condition, index) => (
               <div
                 key={index}
-                className="group relative bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 border border-gray-100 hover:border-[#17773c]/30 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 overflow-hidden"
+                className="group relative bg-gradient-to-br from-gray-50 to-white rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-gray-100 hover:border-[#17773c]/30 hover:shadow-xl transition-all duration-300 hover:-translate-y-2 overflow-hidden"
                 data-testid={`condition-card-${index}`}
               >
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#17773c]/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
+                <div className="absolute top-0 right-0 w-16 sm:w-24 h-16 sm:h-24 bg-[#17773c]/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
                 <div className="relative z-10">
-                  <div className="w-12 h-12 rounded-xl bg-[#17773c] items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg flex items-center justify-center">
-                    <condition.icon className="w-6 h-6 text-white" />
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-[#17773c] items-center justify-center mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg flex items-center justify-center">
+                    <condition.icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
-                  <h3 className="font-display text-lg mb-2 group-hover:text-[#17773c] transition-colors">
+                  <h3 className="font-display text-base sm:text-lg mb-1 sm:mb-2 group-hover:text-[#17773c] transition-colors">
                     {condition.name}
                   </h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
+                  <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
                     {condition.desc}
                   </p>
                 </div>
@@ -178,37 +178,37 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-6 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+      <section className="py-12 sm:py-20 lg:py-6 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-[#17773c]/20 to-transparent"></div>
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-10 sm:mb-16">
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight mb-3 sm:mb-4">
               Counselling &{" "}
               <span className="text-transparent bg-clip-text bg-[#17773c] to-brown">
                 Therapy Services
               </span>
             </h2>
-            <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-gray-900 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed px-2">
               Our therapeutic services are designed to meet you where you are in
               your mental health journey.
             </p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
             {counsellingServices.map((service, index) => (
               <div
                 key={index}
-                className="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100"
+                className="group bg-white rounded-xl sm:rounded-2xl p-5 sm:p-8 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100"
                 data-testid={`service-card-${index}`}
               >
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#17773c] to-[#0d5a2a] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                    <Users className="w-6 h-6 text-white" />
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-gradient-to-br from-[#17773c] to-[#0d5a2a] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                    <Users className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-display text-xl mb-2 group-hover:text-[#17773c] transition-colors">
+                    <h3 className="font-display text-lg sm:text-xl mb-1 sm:mb-2 group-hover:text-[#17773c] transition-colors">
                       {service.name}
                     </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
+                    <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
                       {service.desc}
                     </p>
                   </div>

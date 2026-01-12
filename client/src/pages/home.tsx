@@ -823,29 +823,29 @@ function Packages() {
   ];
 
   return (
-    <section id="packages" className="py-16 lg:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4">
+    <section id="packages" className="py-12 sm:py-16 lg:py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <p className="text-[#17773c] font-semibold mb-4 tracking-wide uppercase text-sm">
+          <p className="text-[#17773c] font-semibold mb-3 sm:mb-4 tracking-wide uppercase text-xs sm:text-sm">
             Our Packages
           </p>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight text-foreground">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight text-foreground">
             Choose the Right Plan
             <br />
             <span className="text-[#17773c]">For Your Needs</span>
           </h2>
         </motion.div>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
           {packages.map((pkg, index) => (
             <motion.div
               key={index}
-              className={`rounded-3xl p-8 ${pkg.popular ? "bg-[#17773c] text-white shadow-2xl scale-105 z-10" : "bg-white border border-gray-200"} relative overflow-hidden`}
+              className={`rounded-2xl sm:rounded-3xl p-6 sm:p-8 ${pkg.popular ? "bg-[#17773c] text-white shadow-2xl md:scale-105 z-10" : "bg-white border border-gray-200"} relative overflow-hidden`}
               data-testid={`package-card-${index}`}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -854,17 +854,17 @@ function Packages() {
               whileHover={{ y: -8 }}
             >
               {pkg.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-white text-[#17773c] text-sm px-4 py-2 rounded-full shadow-lg font-semibold flex items-center gap-2 mt-6">
-                  <Star size={14} className="fill-current" /> Recommended
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-white text-[#17773c] text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-lg font-semibold flex items-center gap-1 sm:gap-2 mt-6">
+                  <Star size={12} className="fill-current sm:w-3.5 sm:h-3.5" /> Recommended
                 </div>
               )}
-              <h3 className="font-display text-2xl mb-3 mt-4">{pkg.name}</h3>
+              <h3 className="font-display text-xl sm:text-2xl mb-2 sm:mb-3 mt-4">{pkg.name}</h3>
               <p
-                className={`text-sm mb-6 ${pkg.popular ? "text-white/80" : "text-muted-foreground"}`}
+                className={`text-xs sm:text-sm mb-4 sm:mb-6 ${pkg.popular ? "text-white/80" : "text-muted-foreground"}`}
               >
                 {pkg.description}
               </p>
-              <ul className="space-y-3 mb-8">
+              <ul className="space-y-2 sm:space-y-3 mb-6 sm:mb-8">
                 {pkg.features.map((feature, i) => (
                   <li key={i} className="flex items-center gap-3">
                     <div
@@ -942,62 +942,62 @@ function Testimonial() {
   };
 
   return (
-    <section className="py-16 lg:py-24 bg-[#17773c]">
-      <div className="max-w-7xl mx-auto px-4">
+    <section className="py-12 sm:py-16 lg:py-24 bg-[#17773c]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <p className="text-white/80 font-semibold mb-4 tracking-wide uppercase text-sm">
+          <p className="text-white/80 font-semibold mb-3 sm:mb-4 tracking-wide uppercase text-xs sm:text-sm">
             Testimonials
           </p>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight text-white">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight text-white">
             What Our Clients Say
           </h2>
         </motion.div>
 
         <div className="relative max-w-4xl mx-auto">
           <motion.div
-            className="bg-white rounded-3xl p-8 lg:p-12 shadow-xl"
+            className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-12 shadow-xl"
             key={currentIndex}
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <div className="flex items-center gap-1 mb-6 justify-center">
+            <div className="flex items-center gap-1 mb-4 sm:mb-6 justify-center">
               {[...Array(5)].map((_, i) => (
                 <Star
                   key={i}
-                  size={24}
-                  className="fill-[#17773c] text-[#17773c]"
+                  size={18}
+                  className="fill-[#17773c] text-[#17773c] sm:w-6 sm:h-6"
                 />
               ))}
             </div>
-            <p className="font-display text-xl lg:text-2xl mb-8 leading-relaxed text-center text-foreground">
+            <p className="font-display text-lg sm:text-xl lg:text-2xl mb-6 sm:mb-8 leading-relaxed text-center text-foreground">
               "{testimonials[currentIndex].quote}"
             </p>
-            <div className="flex items-center justify-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-[#17773c]/10 flex items-center justify-center">
-                <User className="w-6 h-6 text-[#17773c]" />
+            <div className="flex items-center justify-center gap-3 sm:gap-4">
+              <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-[#17773c]/10 flex items-center justify-center">
+                <User className="w-5 h-5 sm:w-6 sm:h-6 text-[#17773c]" />
               </div>
               <div className="text-left">
-                <p className="font-semibold text-foreground">
+                <p className="font-semibold text-foreground text-sm sm:text-base">
                   {testimonials[currentIndex].name}
                 </p>
-                <p className="text-muted-foreground text-sm">
+                <p className="text-muted-foreground text-xs sm:text-sm">
                   {testimonials[currentIndex].role}
                 </p>
               </div>
             </div>
           </motion.div>
 
-          <div className="flex justify-center items-center gap-4 mt-8">
+          <div className="flex justify-center items-center gap-3 sm:gap-4 mt-6 sm:mt-8">
             <motion.button
               onClick={prevSlide}
-              className="w-12 h-12 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
+              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               data-testid="button-testimonial-prev"
@@ -1156,19 +1156,19 @@ function Blog() {
   };
 
   return (
-    <section id="blog" className="py-16 lg:py-24 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4">
+    <section id="blog" className="py-12 sm:py-16 lg:py-24 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <p className="text-[#17773c] font-semibold mb-4 tracking-wide uppercase text-sm">
+          <p className="text-[#17773c] font-semibold mb-3 sm:mb-4 tracking-wide uppercase text-xs sm:text-sm">
             Our Blog
           </p>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight text-foreground">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight text-foreground">
             Stay Motivated, Read the
             <br />
             <span className="text-[#17773c]">Weekly Blog Articles</span>
@@ -1176,11 +1176,11 @@ function Blog() {
         </motion.div>
 
         <div className="relative">
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
             {visiblePosts.map((post, index) => (
               <motion.article
                 key={`${currentSlide}-${index}`}
-                className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group"
+                className="bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group"
                 data-testid={`blog-card-${index}`}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -1194,21 +1194,21 @@ function Blog() {
                       alt={post.title}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 text-xs font-semibold px-3 py-1 bg-[#17773c] text-white rounded-full">
+                    <span className="absolute top-2 left-2 sm:top-3 sm:left-3 text-xs font-semibold px-2 sm:px-3 py-0.5 sm:py-1 bg-[#17773c] text-white rounded-full">
                       {post.category}
                     </span>
                   </div>
                 </a>
-                <div className="p-6">
-                  <p className="text-[#17773c] text-sm font-medium mb-2">
+                <div className="p-4 sm:p-6">
+                  <p className="text-[#17773c] text-xs sm:text-sm font-medium mb-1 sm:mb-2">
                     {post.date}
                   </p>
                   <a href={`/blog/${post.slug}`}>
-                    <h3 className="font-display text-xl mb-3 group-hover:text-[#17773c] transition-colors">
+                    <h3 className="font-display text-lg sm:text-xl mb-2 sm:mb-3 group-hover:text-[#17773c] transition-colors line-clamp-2">
                       {post.title}
                     </h3>
                   </a>
-                  <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
+                  <p className="text-muted-foreground text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed line-clamp-2">
                     {post.excerpt}
                   </p>
                   <div className="flex items-center justify-between">

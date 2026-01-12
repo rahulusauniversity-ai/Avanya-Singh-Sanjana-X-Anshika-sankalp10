@@ -12,21 +12,21 @@ import logoImg from "@assets/Avanya_Singh_Psychologist_logo_updated-removebg-pre
 export default function Footer() {
   return (
     <footer className="bg-[#17773c] text-white">
-      <div className="max-w-7xl mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
-          <div>
-            <Link href="/" className="flex items-center mb-6">
+      <div className="max-w-7xl mx-auto px-4 py-10 sm:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <Link href="/" className="flex items-center mb-4 sm:mb-6">
               <img
                 src={logoImg}
                 alt="Avanya Singh Psychologist"
-                className="h-12 w-auto brightness-0 invert"
+                className="h-10 sm:h-12 w-auto brightness-0 invert"
               />
             </Link>
-            <p className="text-white/80 text-sm mb-6">
+            <p className="text-white/80 text-xs sm:text-sm mb-4 sm:mb-6">
               Professional psychological therapy to help you overcome challenges
               and achieve lasting positive change in your life.
             </p>
-            <div className="flex gap-4">
+            <div className="flex gap-3 sm:gap-4">
               {[
                 {
                   Icon: Facebook,
@@ -56,8 +56,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display text-lg mb-6">Quick Links</h4>
-            <ul className="space-y-3">
+            <h4 className="font-display text-base sm:text-lg mb-4 sm:mb-6">Quick Links</h4>
+            <ul className="space-y-2 sm:space-y-3">
               {[
                 { name: "About Us", href: "/about" },
                 { name: "Our Services", href: "/services" },
@@ -78,8 +78,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-display text-lg mb-6">Our Services</h4>
-            <ul className="space-y-3">
+            <h4 className="font-display text-base sm:text-lg mb-4 sm:mb-6">Our Services</h4>
+            <ul className="space-y-2 sm:space-y-3">
               {[
                 "Individual Therapy",
                 "Couples Counseling",
@@ -99,9 +99,9 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-display text-lg mb-6">Contact Info</h4>
-            <ul className="space-y-4">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <h4 className="font-display text-base sm:text-lg mb-4 sm:mb-6">Contact Info</h4>
+            <ul className="space-y-3 sm:space-y-4">
               <li className="flex items-start gap-3">
                 <Phone size={18} className="text-white mt-0.5 flex-shrink-0" />
                 <div>
