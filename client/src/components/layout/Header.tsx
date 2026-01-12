@@ -27,7 +27,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="bg-[#17773c] text-white text-xs sm:text-sm py-1.5 sm:py-2">
+      <div className="bg-[#17773c] text-white text-xs sm:text-sm ">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 flex justify-between items-center">
           <div className="flex items-center gap-4 sm:gap-6">
             <a
@@ -81,7 +81,7 @@ export default function Header() {
       </div>
 
       <nav className="bg-white border-b border-gray-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-2 flex justify-between items-center">
           <Link href="/" className="flex items-center" data-testid="link-logo">
             <img
               src={logoImg}

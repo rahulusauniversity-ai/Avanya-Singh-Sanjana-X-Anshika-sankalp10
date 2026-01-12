@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import psychologistImg from "@assets/generated_images/female_psychologist_portrait.png";
 import therapySessionImg from "@assets/ananya_1768216570363.jpeg";
-import heroBgImg from "@assets/generated_images/professional_indian_psychologist_portrait.png";
+import heroBgImg from "@assets/generated_images/avanya_hero.png";
 import relaxedWomanImg from "@assets/generated_images/ChatGPT Image Jan 9, 2026, 03_10_00 PM.png";
 import supportiveTherapyImg from "@assets/generated_images/avanaya2.png";
 import motherDaughterImg from "@assets/generated_images/mother_daughter_happiness.png";
