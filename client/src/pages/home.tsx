@@ -22,7 +22,7 @@ import {
   Users,
 } from "lucide-react";
 import psychologistImg from "@assets/generated_images/female_psychologist_portrait.png";
-import therapySessionImg from "@assets/generated_images/avanya_about1.jpg";
+import therapySessionImg from "@assets/generated_images/avanya.about.jpg";
 import heroBgImg from "@assets/generated_images/professional_indian_psychologist_portrait.png";
 import relaxedWomanImg from "@assets/generated_images/ChatGPT Image Jan 9, 2026, 03_10_00 PM.png";
 import supportiveTherapyImg from "@assets/generated_images/avanaya2.png";
@@ -855,10 +855,13 @@ function Packages() {
             >
               {pkg.popular && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-white text-[#17773c] text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-lg font-semibold flex items-center gap-1 sm:gap-2 mt-6">
-                  <Star size={12} className="fill-current sm:w-3.5 sm:h-3.5" /> Recommended
+                  <Star size={12} className="fill-current sm:w-3.5 sm:h-3.5" />{" "}
+                  Recommended
                 </div>
               )}
-              <h3 className="font-display text-xl sm:text-2xl mb-2 sm:mb-3 mt-4">{pkg.name}</h3>
+              <h3 className="font-display text-xl sm:text-2xl mb-2 sm:mb-3 mt-4">
+                {pkg.name}
+              </h3>
               <p
                 className={`text-xs sm:text-sm mb-4 sm:mb-6 ${pkg.popular ? "text-white/80" : "text-muted-foreground"}`}
               >
