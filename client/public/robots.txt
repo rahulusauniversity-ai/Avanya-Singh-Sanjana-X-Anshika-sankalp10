@@ -1,0 +1,28 @@
+# robots.txt for https://avanyasinghclinic.com/
+# Generated following Google best practices
+
+User-agent: *
+Allow: /
+
+# Allow all important pages
+Allow: /about
+Allow: /services
+Allow: /services/*
+Allow: /packages
+Allow: /blog
+Allow: /blog/*
+Allow: /contact
+Allow: /book
+
+# Block system and build files
+Disallow: /assets/
+Disallow: /*.js$
+Disallow: /*.css$
+Disallow: /*.map$
+
+# Block development files
+Disallow: /node_modules/
+Disallow: /.git/
+
+# Sitemap location
+Sitemap: https://avanyasinghclinic.com/sitemap.xml
