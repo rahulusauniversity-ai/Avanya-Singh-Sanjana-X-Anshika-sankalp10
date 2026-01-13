@@ -8,6 +8,7 @@ import {
   Quote,
   Sparkles,
 } from "lucide-react";
+import { SEO } from "../components/SEO";
 
 import therapistImg from "@assets/Avanya.png";
 import relaxedWomanImg from "@assets/generated_images/relaxed_happy_woman.png";
@@ -15,6 +16,10 @@ import relaxedWomanImg from "@assets/generated_images/relaxed_happy_woman.png";
 export default function AboutPage() {
   return (
     <div className="min-h-screen">
+      <SEO 
+        title="About Avanya Singh | Clinical Psychologist in Indore"
+        description="Meet Avanya Singh, trusted Indore clinical psychologist near Bajaj Mansion. Learn her compassionate therapy approach—schedule a consultation today."
+      />
       <section className="relative py-10 sm:py-14 lg:py-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
         <div className="absolute top-10 right-10 sm:top-20 sm:right-20 w-48 sm:w-72 h-48 sm:h-72 bg-[#17773c]/10 rounded-full blur-3xl"></div>
@@ -28,10 +33,10 @@ export default function AboutPage() {
               </span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-2">
-              Your Mental Health is
+              About Avanya Singh
               <br />
               <span className="text-transparent bg-clip-text bg-[#17773c] italic">
-                Our Priority
+                Clinical Psychologist in Indore
               </span>
             </h1>
             <p className="text-gray-700 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed px-2">

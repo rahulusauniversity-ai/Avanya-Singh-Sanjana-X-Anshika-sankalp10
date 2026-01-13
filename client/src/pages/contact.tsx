@@ -1,5 +1,6 @@
 import { Phone, Mail, MapPin, Clock, Send, MessageCircle } from "lucide-react";
 import { useState } from "react";
+import { SEO } from "../components/SEO";
 
 type ContactFormData = {
   firstName: string;
@@ -41,6 +42,10 @@ Looking forward to hearing from you. Thank you!`;
 
   return (
     <div className="min-h-screen">
+      <SEO 
+        title="Contact Avanya Singh Clinic | Psychologist in Indore"
+        description="Visit Bajaj Mansion Building, Indore or call 070245 52084 for appointments. Message us to start your healing journey today."
+      />
       <section className="relative py-10 sm:py-14 lg:py-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
         <div className="absolute top-10 right-10 sm:top-20 sm:right-20 w-48 sm:w-72 h-48 sm:h-72 bg-[#17773c]/10 rounded-full blur-3xl"></div>
@@ -52,10 +57,10 @@ Looking forward to hearing from you. Thank you!`;
               <span className="text-[#17773c] font-medium text-base sm:text-lg">Contact Us</span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-1">
-              We're Here to
+              Contact Avanya Singh Clinic
               <br />
               <span className="text-transparent bg-clip-text bg-[#17773c] italic">
-                Help You
+                Psychologist in Indore
               </span>
             </h1>
             <p className="text-gray-700 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed px-2">

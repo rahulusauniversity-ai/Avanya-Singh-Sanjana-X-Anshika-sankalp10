@@ -9,6 +9,7 @@ import {
   Leaf,
   Sun,
 } from "lucide-react";
+import { SEO } from "../components/SEO";
 
 import therapyImg from "@assets/image_1767950762197.png";
 
@@ -112,6 +113,10 @@ export default function ServicesPage() {
 
   return (
     <div className="min-h-screen">
+      <SEO 
+        title="Therapy & Counseling Services | Indore Psychologist"
+        description="Explore expert therapy services in Paraspar Nagar, Indore—from anxiety care to couples counseling. Call 070245 52084 to start healing now."
+      />
       <section className="relative py-10 sm:py-14 lg:py-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
         <div className="absolute top-10 right-10 w-48 sm:w-80 h-48 sm:h-80 bg-[#17773c]/10 rounded-full blur-3xl animate-pulse"></div>
@@ -125,10 +130,10 @@ export default function ServicesPage() {
               </span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-4 sm:mb-6">
-              Comprehensive Mental
+              Therapy & Counseling Services
               <br />
               <span className="text-transparent bg-clip-text bg-[#17773c] italic">
-                Health Care
+                in Indore
               </span>
             </h1>
             <p className="text-gray-700 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed px-2">

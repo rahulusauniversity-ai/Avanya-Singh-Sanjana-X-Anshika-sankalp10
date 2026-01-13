@@ -7,6 +7,7 @@ import {
   Sparkles,
   BookOpen,
 } from "lucide-react";
+import { SEO } from "../components/SEO";
 
 import relaxedWomanImg from "@assets/generated_images/relaxed_happy_woman.png";
 import motherDaughterImg from "@assets/generated_images/mother_daughter_happiness.png";
@@ -94,6 +95,10 @@ export default function BlogPage() {
 
   return (
     <div className="min-h-screen">
+      <SEO 
+        title="Mental Health Blog | Tips from Indore Psychologist"
+        description="Read expert counseling advice from Indore psychologist Avanya Singh. Explore wellbeing guides and book a supportive session today."
+      />
       <section className="relative py-14 lg:py-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
         <div className="absolute top-20 right-20 w-72 h-72 bg-[#17773c]/10 rounded-full blur-3xl"></div>
@@ -107,10 +112,10 @@ export default function BlogPage() {
               </span>
             </div>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-1">
-              Insights & Inspiration for
+              Mental Health Blog
               <br />
               <span className="text-transparent bg-clip-text bg-[#17773c] italic">
-                Your Mental Wellness
+                Tips from Indore Psychologist
               </span>
             </h1>
             <p className="text-gray-900 max-w-2xl mx-auto text-lg leading-relaxed">

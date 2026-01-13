@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { SEO } from "../components/SEO";
 
 type BookingFormData = {
   fullName: string;
@@ -94,6 +95,10 @@ Please confirm my appointment. Thank you!`;
 
   return (
     <div className="min-h-screen bg-white">
+      <SEO 
+        title="Book Therapy Appointment | Indore Psychologist"
+        description="Secure your counseling slot in Indore near Ring Road. Submit the booking form or call 070245 52084 for personalized support."
+      />
       <section className="relative py-12 sm:py-16 lg:py-10 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
         <div className="absolute top-10 right-10 sm:top-20 sm:right-20 w-48 sm:w-72 h-48 sm:h-72 bg-[#17773c]/10 rounded-full blur-3xl"></div>
@@ -112,9 +117,9 @@ Please confirm my appointment. Thank you!`;
               </span>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-4 sm:mb-6">
-              Schedule Your
+              Book Therapy Session
               <br />
-              <span className="text-[#17773c] italic">Session Today</span>
+              <span className="text-[#17773c] italic">in Indore</span>
             </h1>
             <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg leading-relaxed px-4">
               Take the first step towards better mental health. Book your

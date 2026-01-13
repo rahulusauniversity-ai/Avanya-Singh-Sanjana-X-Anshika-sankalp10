@@ -1,6 +1,7 @@
 import { useParams } from "wouter";
 import { ArrowRight, Check, Heart, Users, User, ArrowLeft, Phone, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
+import { SEO } from "../components/SEO";
 
 const WHATSAPP_NUMBER = "917024552084";
 
@@ -169,8 +170,30 @@ export default function ServiceDetailPage() {
 
   const IconComponent = service.icon;
 
+  const seoTitles: Record<string, string> = {
+    depression: "Depression Therapy in Indore | Avanya Singh Psychologist",
+    anxiety: "Anxiety Treatment in Indore | Expert Therapist",
+    trauma: "Trauma Therapy in Indore | PTSD Counseling Specialist",
+    relationship: "Relationship Counseling in Indore | Couples Therapy",
+    individual: "Individual Therapy in Indore | Personal Counseling",
+    family: "Family Therapy in Indore | Family Counseling Services",
+  };
+
+  const seoDescriptions: Record<string, string> = {
+    depression: "Get compassionate depression therapy in Indore with psychologist Avanya Singh. Evidence-based treatment near Bajaj Mansion. Book today!",
+    anxiety: "Expert anxiety treatment in Indore. Learn to manage stress and panic with proven techniques. Call 070245 52084 for a session.",
+    trauma: "Specialized trauma therapy and PTSD counseling in Indore. Safe, supportive healing with Avanya Singh near Ring Road.",
+    relationship: "Strengthen your relationship with expert couples counseling in Indore. Improve communication and resolve conflicts. Book now!",
+    individual: "Personalized individual therapy in Indore for personal growth and mental wellness. Schedule with Avanya Singh today.",
+    family: "Professional family therapy in Indore to improve dynamics and communication. Expert family counseling near Paraspar Nagar.",
+  };
+
   return (
     <div className="min-h-screen bg-white">
+      <SEO 
+        title={id ? seoTitles[id] || `${service.name} in Indore | Avanya Singh` : "Therapy Services in Indore"}
+        description={id ? seoDescriptions[id] || service.description : "Expert therapy services in Indore with Avanya Singh."}
+      />
       <section className="relative py-32 lg:py-40 bg-[#17773c] overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-20 w-64 h-64 border border-white rounded-full"></div>
@@ -194,7 +217,7 @@ export default function ServiceDetailPage() {
               </div>
             </div>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6">
-              {service.name}
+              {service.name} <span className="text-white/90">in Indore</span>
             </h1>
             <p className="text-white/90 text-xl max-w-2xl leading-relaxed">
               {service.description}

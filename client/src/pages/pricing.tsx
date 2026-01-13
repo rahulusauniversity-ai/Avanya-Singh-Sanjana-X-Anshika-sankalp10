@@ -1,5 +1,6 @@
 import { ArrowRight, Check, Sparkles, Star } from "lucide-react";
 import { motion } from "framer-motion";
+import { SEO } from "../components/SEO";
 
 export default function PricingPage() {
   const plans = [
@@ -62,6 +63,10 @@ export default function PricingPage() {
 
   return (
     <div className="min-h-screen">
+      <SEO 
+        title="Therapy Packages & Fees | Indore Counseling Clinic"
+        description="Review affordable therapy packages in Indore near Bajaj Mansion. Choose your plan and book a session with Avanya Singh now."
+      />
       <section className="relative py-14 lg:py-6 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-gray-50 via-white to-[#17773c]/5"></div>
         <div className="absolute top-20 right-20 w-72 h-72 bg-[#17773c]/10 rounded-full blur-3xl"></div>
@@ -78,9 +83,9 @@ export default function PricingPage() {
               <span className="text-[#17773c] font-medium text-lg">Our Packages</span>
             </div>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground mb-1">
-              Therapy Packages, Flexible
+              Therapy Packages in Indore
               <br />
-              <span className="text-[#17773c] italic">Options</span>
+              <span className="text-[#17773c] italic">Transparent Fees</span>
             </h1>
             <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
               Choose the package that works best for your needs. Contact us for detailed pricing information.

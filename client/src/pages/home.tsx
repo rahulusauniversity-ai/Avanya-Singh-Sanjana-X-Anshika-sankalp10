@@ -21,6 +21,7 @@ import {
   Heart,
   Users,
 } from "lucide-react";
+import { SEO } from "../components/SEO";
 import psychologistImg from "@assets/generated_images/female_psychologist_portrait.png";
 import therapySessionImg from "@assets/ananya_1768216570363.jpeg";
 import heroBgImg from "@assets/avanyahero1111_1768219656381.jpg";
@@ -249,11 +250,11 @@ function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            Transform Your
+            Best Psychologist in Indore
             <br />
-            <span className="italic text-[#17773c]">Mindset & Achieve</span>
+            <span className="italic text-[#17773c]">Transform Your Mind</span>
             <br />
-            Your Goals.
+            Achieve Your Goals
           </motion.h1>
           <motion.p
             className="text-white/90 text-lg md:text-xl mb-10 max-w-lg leading-relaxed"
@@ -1775,6 +1776,10 @@ function Footer() {
 export default function Home() {
   return (
     <div>
+      <SEO 
+        title="Best Psychologist in Indore | Avanya Singh Clinic"
+        description="Top-rated psychologist in Indore near Bajaj Mansion. Expert therapy for depression, anxiety & trauma. Book your appointment with Avanya Singh today!"
+      />
       <Hero />
       <Stats />
       <About />
