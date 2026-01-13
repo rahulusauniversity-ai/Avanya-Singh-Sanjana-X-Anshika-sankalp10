@@ -24,7 +24,7 @@ import {
 import { SEO } from "../components/SEO";
 import psychologistImg from "@assets/generated_images/female_psychologist_portrait.png";
 import therapySessionImg from "@assets/ananya_1768216570363.jpeg";
-import heroBgImg from "@assets/avanyahero1111_1768219656381.jpg";
+import heroBgImg from "@assets/Gemini_Generated_Image_ae45k2ae45k2ae45.png";
 import relaxedWomanImg from "@assets/generated_images/ChatGPT Image Jan 9, 2026, 03_10_00 PM.png";
 import supportiveTherapyImg from "@assets/generated_images/avanaya2.png";
 import motherDaughterImg from "@assets/generated_images/mother_daughter_happiness.png";
@@ -696,7 +696,7 @@ function Inspiration() {
 
 function Appointment() {
   return (
-    <section className="py-16 lg:py-24 bg-[#17773c] relative overflow-hidden">
+    <section className="py-14 lg:py-14 bg-[#17773c] relative overflow-hidden">
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-20 w-64 h-64 border border-white rounded-full"></div>
         <div className="absolute bottom-20 right-20 w-80 h-80 border border-white rounded-full"></div>
@@ -1340,7 +1340,7 @@ function BookingSection() {
         </div>
 
         <div className="bg-white p-8 lg:p-12 flex flex-col justify-center">
-          <form className="space-y-6">
+          {/* <form className="space-y-6">
             <div className="grid sm:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
@@ -1408,6 +1408,135 @@ function BookingSection() {
                 <input
                   type="date"
                   placeholder="mm/dd/yyyy"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] text-sm bg-white"
+                  data-testid="input-booking-date"
+                />
+              </div>
+            </div>
+
+            <motion.button
+              type="submit"
+              className="w-full bg-[#17773c] text-white py-4 rounded-lg font-medium hover:bg-[#125e30] transition-all uppercase tracking-widest text-sm"
+              data-testid="button-book-online"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              Book Online Now
+            </motion.button>
+          </form> */}
+
+          <form
+            className="space-y-6"
+            onSubmit={(e) => {
+              e.preventDefault();
+
+              const form = e.target;
+
+              const name = form.name.value;
+              const phone = form.phone.value;
+              const program = form.program.value;
+              const bookingType = form.bookingType.value;
+              const date = form.date.value;
+
+              const message = `
+          Hello 👋,
+
+          I would like to book an appointment with the following details:
+
+          👤 Name: ${name}
+          📞 Phone: ${phone}
+          🧠 Program: ${program}
+          👥 Booking For: ${bookingType}
+          📅 Preferred Date: ${date}
+
+          Please let me know the next steps.
+
+          Thank you.
+              `;
+
+              const whatsappURL = `https://wa.me/917024552084?text=${encodeURIComponent(
+                message,
+              )}`;
+
+              window.open(whatsappURL, "_blank");
+            }}
+          >
+            <div className="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Full Name*
+                </label>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Enter Full Name"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] text-sm bg-white"
+                  data-testid="input-booking-name"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Phone Number*
+                </label>
+                <input
+                  type="tel"
+                  name="phone"
+                  required
+                  placeholder="+91 XXXXX XXXXX"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] text-sm bg-white"
+                  data-testid="input-booking-phone"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-2">
+                Pick a program
+              </label>
+              <div className="relative">
+                <select
+                  name="program"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] bg-white text-sm appearance-none cursor-pointer pr-10"
+                  data-testid="select-booking-program"
+                >
+                  <option>Dating & Relationships</option>
+                  <option>Anxiety & Stress</option>
+                  <option>Family Therapy</option>
+                  <option>Personal Growth</option>
+                </select>
+                <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Booking For
+                </label>
+                <div className="relative">
+                  <select
+                    name="bookingType"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] bg-white text-sm appearance-none cursor-pointer pr-10"
+                    data-testid="select-booking-type"
+                  >
+                    <option>Individual Session</option>
+                    <option>Couple Session</option>
+                    <option>Family Session</option>
+                  </select>
+                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Pick a Date*
+                </label>
+                <input
+                  type="date"
+                  name="date"
+                  required
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#17773c] text-sm bg-white"
                   data-testid="input-booking-date"
                 />
@@ -1776,7 +1905,7 @@ function Footer() {
 export default function Home() {
   return (
     <div>
-      <SEO 
+      <SEO
         title="Best Psychologist in Indore | Avanya Singh Clinic"
         description="Top-rated psychologist in Indore near Bajaj Mansion. Expert therapy for depression, anxiety & trauma. Book your appointment with Avanya Singh today!"
       />

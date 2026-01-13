@@ -32,7 +32,7 @@ export default function Header() {
           <div className="flex items-center gap-4 sm:gap-6">
             <a
               href="tel:+917024552084"
-              className="flex items-center gap-2 hover:text-white/80 transition-colors min-h-[44px] py-2"
+              className="flex items-center gap-2 hover:text-white/80 transition-colors min-h-[24px]"
               data-testid="link-phone"
             >
               <Phone size={16} />

@@ -145,7 +145,17 @@ export default function Footer() {
             <p className="text-white/70 text-sm">
               © 2025 Avanya Singh. All rights reserved.
             </p>
-            <p className="text-white/70 text-sm">Made with ❤️ By UDM Techno</p>
+            <p className="text-white/70 text-sm">
+              Made with ❤️ By{" "}
+              <a
+                href="https://udmtechno.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                UDM Techno
+              </a>
+            </p>
           </div>
         </div>
       </div>

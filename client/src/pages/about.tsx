@@ -16,7 +16,7 @@ import relaxedWomanImg from "@assets/generated_images/relaxed_happy_woman.png";
 export default function AboutPage() {
   return (
     <div className="min-h-screen">
-      <SEO 
+      <SEO
         title="About Avanya Singh | Clinical Psychologist in Indore"
         description="Meet Avanya Singh, trusted Indore clinical psychologist near Bajaj Mansion. Learn her compassionate therapy approach—schedule a consultation today."
       />
@@ -63,7 +63,9 @@ export default function AboutPage() {
                 />
                 <div className="absolute -bottom-6 -right-2 sm:-bottom-14 sm:-right-8 bg-[#17773c] text-white p-4 sm:p-8 rounded-2xl sm:rounded-3xl shadow-xl">
                   <p className="font-display text-2xl sm:text-4xl">6+</p>
-                  <p className="text-xs sm:text-sm text-white/80">Years Experience</p>
+                  <p className="text-xs sm:text-sm text-white/80">
+                    Years Experience
+                  </p>
                 </div>
               </div>
             </div>
@@ -172,7 +174,9 @@ export default function AboutPage() {
                 >
                   <value.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
                 </div>
-                <h3 className="font-display text-lg sm:text-xl mb-2 sm:mb-3">{value.title}</h3>
+                <h3 className="font-display text-lg sm:text-xl mb-2 sm:mb-3">
+                  {value.title}
+                </h3>
                 <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
                   {value.desc}
                 </p>
