@@ -238,7 +238,7 @@ export default function AboutPage() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 border border-white rounded-full"></div>
         </div>
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6 text-white">
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-tight mb-6 text-black">
             Ready to Start Your Journey?
           </h2>
           <p className="text-white/80 mb-10 max-w-2xl mx-auto text-lg leading-relaxed">
